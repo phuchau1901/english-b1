@@ -1,5 +1,5 @@
 // English B1 - Nov 30 update 8. Network-first for pages; no lost answers.
-const CACHE = 'english-b1-iphone-v9-range-statistics';
+const CACHE = 'english-b1-iphone-v10-speaking-topic4';
 const CORE = ['./index.html'];
 const AUDIO = ['./listening-text2.mp3', './listening-text18.mp3'];
 const OPTIONAL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './apple-touch-icon.png'];
