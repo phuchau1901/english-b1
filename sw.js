@@ -1,4 +1,4 @@
-const CACHE = 'english-b1-iphone-v2-mobile-drawer';
+const CACHE = 'english-b1-iphone-v3-no-install-tip';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
