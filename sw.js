@@ -1,5 +1,5 @@
-// English B1 - Nov 30 update 4. Network-first for pages; no lost answers.
-const CACHE = 'english-b1-iphone-v7-accordion-audio';
+// English B1 - Nov 30 update 8. Network-first for pages; no lost answers.
+const CACHE = 'english-b1-iphone-v9-range-statistics';
 const CORE = ['./index.html'];
 const AUDIO = ['./listening-text2.mp3', './listening-text18.mp3'];
 const OPTIONAL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './apple-touch-icon.png'];
@@ -11,7 +11,12 @@ self.addEventListener('install', event => {
     await Promise.allSettled(OPTIONAL.map(asset => c.add(asset)));
     // Download audio separately. Do not delay HTML app installation on two large media files.
     // Offline listening becomes available as soon as both files are cached.
-    await Promise.allSettled(AUDIO.map(asset => c.add(asset)));
+    await Promise.allSettled(AUDIO.map(async asset => {
+      const request = new Request(new URL(asset, self.registration.scope).href);
+      const existing = await caches.match(request);
+      if (existing && existing.ok) await c.put(request, existing.clone());
+      else await c.add(request);
+    }));
     await self.skipWaiting();
   })());
 });

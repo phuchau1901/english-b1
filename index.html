@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172b50">
-<meta name="english-b1-version" content="2026.11.30-update7-accordion-fast-start">
+<meta name="english-b1-version" content="2026.11.30-update9-range-statistics">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English B1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -238,37 +238,119 @@ button:focus-visible,.opt:focus-within{outline:3px solid #85b8ff;outline-offset:
   body.mode-fi #range-panel,body.mode-tf #range-panel{display:none!important}
   #mobile-progress-screen .progress-drawer-title h3{white-space:normal;font-size:14px!important;line-height:1.25}
 }
-</style></head><body><header><div class="mobile-topbar"><button id="progress-open" type="button" aria-label="Mở menu phần thi và tiến độ" aria-controls="progress-sidebar" aria-expanded="false">☰</button><h1>English B1 · Luyện thi</h1></div><p>Vocabulary & Grammar · Sentence Transformation · Fill in the blanks · Listening · Signs · Speaking</p></header><button id="sidebar-scrim" type="button" aria-label="Đóng menu Tiến độ làm bài" tabindex="-1"></button><main><aside id="progress-sidebar" aria-label="Menu phần thi và Tiến độ làm bài">
+
+/* Tổng hợp tiến độ cho tất cả phần thi – không phụ thuộc phạm vi lọc hiện tại. */
+.study-progress{margin-top:12px;max-width:1120px}
+.study-progress-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#e7f1ff}
+.study-progress-heading strong{font-size:14px;color:#fff}
+#study-progress-value{font-variant-numeric:tabular-nums;font-weight:650}
+.study-progress-rail{height:12px;background:#466080;border:1px solid #6c86a5;border-radius:999px;margin-top:7px;overflow:hidden}
+.study-progress-fill{width:0%;height:100%;background:linear-gradient(90deg,#8fd7ff,#61dda3);border-radius:inherit;transition:width .22s ease}
+.study-progress-groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px}
+.study-progress-groups span{font-size:11px;color:#d6e7fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.speaking-practice-finish{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:13px 0;border:1px solid #b5d0ef;background:#f4f9ff;border-radius:12px;color:#234e87;font-weight:650;cursor:pointer}
+.speaking-practice-finish input{width:19px;height:19px;accent-color:#1b8b56;flex:none}
+@media(max-width:720px){
+  .study-progress{margin-top:7px}
+  .study-progress-heading{font-size:12px}
+  .study-progress-heading strong{font-size:12px}
+  .study-progress-rail{height:8px;margin-top:5px}
+  .study-progress-groups{display:none}
+}
+
+/* Thống kê: chỉ các câu trong phạm vi đã ÁP DỤNG; TEXT được chọn tính một lần. */
+.stats-toggle-area{max-width:1120px;margin:15px auto 0;padding:0 14px}
+.stats-toggle-button{display:inline-flex;align-items:center;gap:8px;border:1px solid #b2c8ec;border-radius:10px;background:#fff;color:#1f4f9b;padding:10px 16px;font:700 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px #19396714}
+.stats-toggle-button[aria-expanded="true"]{background:#e8f0ff;border-color:#2859c5}
+.stats-dashboard{max-width:1120px;margin:12px auto 16px;padding:18px;border:1px solid #cdd9ed;border-radius:16px;background:#fff;box-shadow:0 8px 24px #122d4e10;color:#1b2b49}
+.stats-dashboard[hidden]{display:none!important}
+.stats-dashboard h2{font-size:21px;margin:0 0 3px;color:#183c76}
+.stats-dashboard .stats-desc{font-size:13px;color:#62748b;margin:0 0 14px}
+.stats-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:auto}
+.stats-table th{color:#48617f;background:#eff4fc;text-align:left;font-size:12px;border-bottom:1px solid #d6e2f2;padding:11px 10px}
+.stats-table td{padding:11px 10px;border-bottom:1px solid #e7edf5;vertical-align:top}
+.stats-table th:last-child,.stats-table td:last-child{text-align:right}
+.stats-table .stat-title{font-weight:750;color:#193d78}
+.stats-table .stats-range{font-size:12px;color:#61758e;display:block;white-space:normal}
+.stats-table .stats-main-number{font-weight:800;color:#1d4b91;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats-table .stats-muted{color:#718199;font-size:12px}
+.stats-table tfoot td{border-top:2px solid #bacbe3;border-bottom:0;background:#f4f8ff;font-weight:800}
+.stats-totals{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:7px 15px;margin-top:15px;padding:14px 15px;border-radius:12px;background:#edf4ff;color:#153967}
+.stats-totals strong{font-size:23px;font-variant-numeric:tabular-nums;color:#1b50b3}
+.stats-note{margin-top:10px;font-size:12px;line-height:1.5;color:#5a708d}
+.stats-text-breakdown{font-size:11px;color:#647a93;line-height:1.55;margin-top:4px}
+.stats-text-breakdown b{color:#2d5795}
+.mobile-stat-badge{font-size:12px!important;font-weight:800!important;line-height:1.4!important;padding:3px 8px;border-radius:8px;background:#deebff;color:#1c4d9b!important;white-space:nowrap;margin-left:auto;flex:none}
+.mobile-stat-badge.pending{background:#eef1f6;color:#68778b!important}
+.mobile-stat-badge.complete{background:#d8f1e3;color:#14643d!important}
+#mobile-statistics-button{margin:14px 0 0;width:100%;display:none;align-items:center;justify-content:center;gap:7px;padding:12px 10px;border:1px solid #afc6eb;border-radius:11px;background:#e8f0ff;color:#1e519e;font-size:14px;font-weight:800}
+@media(max-width:720px){
+ .stats-toggle-area{margin:9px auto 0;padding:0 12px}
+ .stats-toggle-button{width:100%;justify-content:center;padding:10px}
+ .stats-dashboard{margin:8px 12px 12px;padding:14px 12px}
+ .stats-dashboard h2{font-size:18px}
+ .stats-table{display:block;table-layout:auto}
+ .stats-table thead{display:none}
+ .stats-table tbody{display:grid;gap:9px}
+ .stats-table tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:11px 12px;border:1px solid #dce6f4;border-radius:11px}
+ .stats-table td{border:none;padding:0}
+ .stats-table td:first-child{grid-column:1/-1}
+ .stats-table td:nth-child(2){grid-column:1;grid-row:2;color:#627894}
+ .stats-table td:nth-child(3){grid-column:2;grid-row:2;text-align:right;font-size:12px}
+ .stats-table td:nth-child(4){grid-column:1;grid-row:3;font-weight:800}
+ .stats-table td:nth-child(5){grid-column:2;grid-row:3}
+ .stats-table tfoot{display:none}
+ .stats-totals strong{font-size:20px}
+ #mobile-statistics-button{display:flex}
+ .mobile-section-list button .mobile-stat-badge{font-size:12px!important}
+ .mobile-section-list button .menu-chevron,.mobile-section-list button > span[aria-hidden="true"]{margin-left:2px;flex:none}
+ #mobile-menu-sections .mobile-submenu button .mobile-stat-badge{font-size:11px!important}
+}
+
+</style></head><body><header><div class="mobile-topbar"><button id="progress-open" type="button" aria-label="Mở menu phần thi và tiến độ" aria-controls="progress-sidebar" aria-expanded="false">☰</button><h1>English B1 · Luyện thi</h1></div><div id="study-progress" class="study-progress" role="group" aria-label="Thanh tiến độ luyện thi English B1">
+  <div class="study-progress-heading"><strong>Tiến độ luyện thi</strong><span id="study-progress-value" aria-live="polite">0/232 mục · 0%</span></div>
+  <div class="study-progress-rail" id="study-progress-rail" role="progressbar" aria-label="Tiến độ luyện tập tổng hợp" aria-valuemin="0" aria-valuemax="232" aria-valuenow="0"><div class="study-progress-fill" id="study-progress-fill"></div></div>
+  <div class="study-progress-groups" id="study-progress-groups" aria-label="Tiến độ từng phần"></div>
+</div></header>
+<div class="stats-toggle-area"><button id="stats-toggle" class="stats-toggle-button" type="button" aria-expanded="false" aria-controls="stats-dashboard">📊 Thống kê đúng / tổng theo phạm vi đã áp dụng <span aria-hidden="true">▾</span></button></div>
+<section id="stats-dashboard" class="stats-dashboard" hidden aria-label="Thống kê kết quả học tập">
+  <h2>📊 Thống kê kết quả từng phần</h2>
+  <p class="stats-desc">Dựa trên <b>phạm vi đã áp dụng</b> của mỗi phần. TEXT được chọn tính một lần trong tổng kết. Chỉ hiện số đúng sau khi nộp bài.</p>
+  <table class="stats-table"><thead><tr><th>Phần luyện thi</th><th>Phạm vi / TEXT</th><th>Đã trả lời</th><th>Đúng / tổng</th><th>Điểm luyện tập</th></tr></thead><tbody id="stats-rows"></tbody><tfoot id="stats-foot"></tfoot></table>
+  <div class="stats-totals" id="stats-totals" aria-live="polite"></div>
+  <p class="stats-note">Điểm luyện tập tính theo số câu trong phạm vi chọn: Ngữ pháp, Signs, Điền từ 1 điểm/câu; Viết lại câu 2 điểm/câu; Listening 0,5 điểm/câu. Đây <b>không phải điểm thi B1 trên thang 100</b>. Speaking đánh dấu hoàn thành thủ công, không chấm điểm.</p>
+</section><button id="sidebar-scrim" type="button" aria-label="Đóng menu Tiến độ làm bài" tabindex="-1"></button><main><aside id="progress-sidebar" aria-label="Menu phần thi và Tiến độ làm bài">
 <div id="mobile-menu-sections" class="mobile-menu-sections" aria-label="Chọn phần thi">
   <div class="progress-drawer-title"><h3>Chọn phần thi</h3><button id="menu-close" type="button" aria-label="Đóng menu">×</button></div>
   <p class="muted">Chọn một phần thi để xem Tiến độ làm bài và chuyển nhanh đến câu hỏi.</p>
   <nav id="mobile-section-list" class="mobile-section-list" aria-label="Danh sách các phần luyện thi">
-    <button type="button" data-mobile-mode="mc">Trắc nghiệm (100) <span aria-hidden="true">›</span></button>
-    <button type="button" data-mobile-mode="wr">Viết lại câu (30) <span aria-hidden="true">›</span></button>
-    <button type="button" class="mobile-accordion-trigger" data-expand="fi" aria-expanded="false" aria-controls="mobile-choices-fi">Fill in the blanks (3 TEXT) <span class="menu-chevron" aria-hidden="true">⌄</span></button>
+    <button type="button" data-mobile-mode="mc">Trắc nghiệm <span aria-hidden="true">›</span></button>
+    <button type="button" data-mobile-mode="wr">Viết lại câu <span aria-hidden="true">›</span></button>
+    <button type="button" class="mobile-accordion-trigger" data-expand="fi" aria-expanded="false" aria-controls="mobile-choices-fi">Fill in the blanks <span class="menu-chevron" aria-hidden="true">⌄</span></button>
     <div class="mobile-submenu" id="mobile-choices-fi" hidden>
       <button type="button" data-mobile-sub="fi:3">TEXT 3 <small>10 từ · 10 điểm</small></button>
       <button type="button" data-mobile-sub="fi:17">TEXT 17 <small>10 từ · 10 điểm</small></button>
       <button type="button" data-mobile-sub="fi:18">TEXT 18 <small>10 từ · 10 điểm</small></button>
     </div>
-    <button type="button" class="mobile-accordion-trigger" data-expand="tf" aria-expanded="false" aria-controls="mobile-choices-tf">Listening True/False (2 TEXT) <span class="menu-chevron" aria-hidden="true">⌄</span></button>
+    <button type="button" class="mobile-accordion-trigger" data-expand="tf" aria-expanded="false" aria-controls="mobile-choices-tf">Listening True/False <span class="menu-chevron" aria-hidden="true">⌄</span></button>
     <div class="mobile-submenu" id="mobile-choices-tf" hidden>
       <button type="button" data-mobile-sub="tf:2">TEXT 2 <small>10 câu · 5 điểm</small></button>
       <button type="button" data-mobile-sub="tf:18">TEXT 18 <small>10 câu · 5 điểm</small></button>
     </div>
-    <button type="button" class="mobile-accordion-trigger" data-expand="lm" aria-expanded="false" aria-controls="mobile-choices-lm">Multiple Choice (TEXT) <span class="menu-chevron" aria-hidden="true">⌄</span></button>
+    <button type="button" class="mobile-accordion-trigger" data-expand="lm" aria-expanded="false" aria-controls="mobile-choices-lm">Multiple Choice <span class="menu-chevron" aria-hidden="true">⌄</span></button>
     <div class="mobile-submenu" id="mobile-choices-lm" hidden>
       <button type="button" data-mobile-sub="lm:2">TEXT 2 <small>10 câu · 5 điểm</small></button>
     </div>
-    <button type="button" data-mobile-mode="sg">Signs (40) <span aria-hidden="true">›</span></button>
+    <button type="button" data-mobile-mode="sg">Signs <span aria-hidden="true">›</span></button>
     <button type="button" class="mobile-accordion-trigger" data-expand="sp" aria-expanded="false" aria-controls="mobile-choices-sp">Speaking <span class="menu-chevron" aria-hidden="true">⌄</span></button>
     <div class="mobile-submenu" id="mobile-choices-sp" hidden>
       <button type="button" data-mobile-sub="sp:warm">Warm-up <small>6 câu hỏi &amp; trả lời</small></button>
       <button type="button" data-mobile-sub="sp:topic">Bốc thăm Topic 3 <small>Bài nói &amp; 6 câu hỏi</small></button>
     </div>
   </nav>
+  <button type="button" id="mobile-statistics-button">📊 Xem thống kê kết quả các phần</button>
 </div>
-<div id="mobile-progress-screen"><div class="progress-drawer-title"><button id="progress-back" type="button" aria-label="Quay lại chọn phần thi">← Quay lại</button><h3>Tiến độ làm bài</h3><button id="progress-close" type="button" aria-label="Đóng menu">×</button></div><div id="status"></div><div class="track"><div class="fill" id="bar"></div></div><div id="nav"></div><p class="muted">Chọn số câu để di chuyển nhanh. Bài làm được lưu trên trình duyệt.</p><div class="actions sidebar-actions"><button class="primary" id="submit">Nộp phần này</button><button id="reset">Làm lại phần này</button></div></div></aside><section><div class="tabs"><button id="mc" class="active">Trắc nghiệm (100)</button><button id="wr">Viết lại câu (30)</button><button id="fi">Fill in the blanks (3 TEXT)</button><button id="tf">Listening True/False (2 TEXT)</button><button id="lm">Multiple Choice · TEXT 2 (10)</button><button id="sg">Signs (40)</button><button id="sp">Speaking (Warm-up + Topic 3)</button></div>
+<div id="mobile-progress-screen"><div class="progress-drawer-title"><button id="progress-back" type="button" aria-label="Quay lại chọn phần thi">← Quay lại</button><h3>Tiến độ làm bài</h3><button id="progress-close" type="button" aria-label="Đóng menu">×</button></div><div id="status"></div><div class="track"><div class="fill" id="bar"></div></div><div id="nav"></div><p class="muted">Chọn số câu để di chuyển nhanh. Bài làm được lưu trên trình duyệt.</p><div class="actions sidebar-actions"><button class="primary" id="submit">Nộp phần này</button><button id="reset">Làm lại phần này</button></div></div></aside><section><div class="tabs"><button id="mc" class="active">Trắc nghiệm</button><button id="wr">Viết lại câu</button><button id="fi">Fill in the blanks</button><button id="tf">Listening True/False</button><button id="lm">Multiple Choice</button><button id="sg">Signs</button><button id="sp">Speaking</button></div>
 <div id="range-panel" class="range-panel">
   <div class="range-heading"><h2>Chọn phạm vi câu hỏi</h2><span class="range-chosen" id="range-draft-count">100 câu</span></div>
   <div class="fill-text-range hidden" id="fill-text-range" role="group" aria-label="Chọn bài Fill in the blanks">
@@ -298,7 +380,7 @@ const listeningMC2=[{"id":"lmc2_1","no":1,"question":"Chọn từ hoặc cụm t
 const listeningMC2Passage=["Now here's an interesting story about the [[1]] of how memory works... or doesn't work.","Give Tatiana Cooley 100 faces and names to memorize and she can remember 70 of them 15 minutes later. Give her 4,000 numbers or [[2]] words and she'll repeat them better than most people. It's the same with a 54-line poem. So, why does Tatiana Cooley need sticky notes?","She says she's incredibly [[3]]! She recently defeated 16 challengers to keep her memory champion title, but when asked how many brothers and sisters she has, she replied, \"Six...er...seven...er six.\"","She keeps a daily To Do list and says she \"lives by reminder notes.\" According to Tatiana, the ability [[4]] things is different from remembering things on a daily basis. She says her memorizing is \"not on the same level as remembering to call people.\"","Tatiana [[5]] that she is not unique. She believes that anybody can train their mind to memorize. She uses two techniques: visualization and association. For visualization, she looks at material and mentally photographs it. For association, she makes up a story to [[6]] random numbers and words.","Tatiana noticed that her ability to memorize was better than average when she was studying in college. She found that taking [[7]] notes was enough to prepare for tests. She didn't have to do anything else.","Tatiana gives credit for her [[8]] to her mother and father. They only allowed her to watch news and educational programs on TV when she was growing up. They played games to help her memory and encouraged her to read and learn languages. She reads in Portuguese, Spanish, and French. She thinks [[9]] is fun. She says, \"I've always loved to learn. I've been like a sponge my whole life.\"","So, there you go, folks, it's reassuring to know that even a memory champion needs a little help [[10]] everyday things sometimes. And, our next story is..."];
 const KEY='b1_practice_101_200_51_80_blank_v2';let state={answers:{},submitted:{mc:false,wr:false,fi:false,sg:false}};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.answers&&s.submitted)state=s;else{const prev=JSON.parse(localStorage.getItem('b1_practice_101_200_51_80_v1'));if(prev&&prev.answers){for(const q of mc)if(prev.answers[q.id])state.answers[q.id]=prev.answers[q.id];state.submitted.mc=!!prev.submitted?.mc}else{const old=JSON.parse(localStorage.getItem('english_b1_101_160_answers_v1'));if(old&&typeof old==='object')state.answers=old}}}catch(e){}state.submitted.sg=!!state.submitted.sg;state.submitted.lm=!!state.submitted.lm;state.submitted.tf=!!state.submitted.tf;
 // Old answers and unrelated quiz progress remain saved under the existing storage key.
-let mode='mc',filter='all';const $=s=>document.querySelector(s),bank=()=>mode==='mc'?mc:mode==='wr'?wr:mode==='sg'?sg:mode==='tf'?listeningTF:mode==='lm'?listeningMC2:fi;
+let mode='mc',filter='all',statsReady=false;const $=s=>document.querySelector(s),bank=()=>mode==='mc'?mc:mode==='wr'?wr:mode==='sg'?sg:mode==='tf'?listeningTF:mode==='lm'?listeningMC2:fi;
 const num=q=>Number.isInteger(q.no)?q.no:Number(String(q.id).replace(/\D/g,''));
 const displayNo=q=>q.displayNo||num(q);
 const isChoiceMode=()=>['mc','sg','tf','lm'].includes(mode);
@@ -341,7 +423,7 @@ function displayedCorrectAnswer(q){
   return (visible?visible.letter:q.answer)+'. '+q.options[q.answer];
 }
 function get(){const c=settings(mode),base=bank().filter(q=>num(q)>=c.from&&num(q)<=c.to);if(!c.shuffle)return base;const map=new Map(base.map(q=>[String(q.id),q]));const sorted=c.order.map(id=>map.get(String(id))).filter(Boolean);const used=new Set(sorted.map(q=>String(q.id)));return [...sorted,...base.filter(q=>!used.has(String(q.id)))]}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}},saveRange=()=>{try{localStorage.setItem(RANGE_KEY,JSON.stringify(selections))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}if(statsReady)updateStudyProgress()},saveRange=()=>{try{localStorage.setItem(RANGE_KEY,JSON.stringify(selections))}catch(e){}if(statsReady)updateStatistics()};
 // Three independent grading states, keeping answers and past grades from earlier versions.
 if(!state.fillSubmitted || typeof state.fillSubmitted!=='object'){
   state.fillSubmitted={'3':false,'17':false,'18':false};
@@ -359,6 +441,142 @@ function setSubmitted(value){if(mode==='fi')state.fillSubmitted[String(currentFi
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function norm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\b(don't|doesn't|didn't|won't|wouldn't|couldn't|isn't|wasn't|weren't|i'm|i'll|i've)\b/g,x=>({"don't":"do not","doesn't":"does not","didn't":"did not","won't":"will not","wouldn't":"would not","couldn't":"could not","isn't":"is not","wasn't":"was not","weren't":"were not","i'm":"i am","i'll":"i will","i've":"i have"}[x])).replace(/[–—-]/g,' ').replace(/[.,!?;:'"…]/g,'').replace(/\s+/g,' ').trim()}
 function val(q){return String(state.answers[q.id]||'').trim()}function correct(q){return isChoiceMode()?val(q)===q.answer:q.answer.some(a=>norm(a)===norm(val(q)))}
+
+// Tổng quan: 100 trắc nghiệm + 30 viết lại + 30 điền từ + 30 Listening + 40 Signs.
+// Speaking có 2 bài tự đánh dấu hoàn thành; xem bài không tự tính là đã luyện.
+const STUDY_SPEAKING_KEY='english_b1_speaking_practice_done_v1';
+function readSpeakingProgress(){
+  try {const x=JSON.parse(localStorage.getItem(STUDY_SPEAKING_KEY)||'{}');return x&&typeof x==='object'?x:{}} catch(e){return {}}
+}
+function updateStudyProgress(){
+  const groups=[
+    ['Ngữ pháp',mc],['Viết lại',wr],['Điền từ',fi],
+    ['Listening',[...listeningTF,...listeningMC2]],['Signs',sg]
+  ];
+  const speaking=readSpeakingProgress();
+  const results=groups.map(([name,questions])=>[name,questions.filter(q=>String(state.answers[q.id]??'').trim()!=='').length,questions.length]);
+  const speakingDone=Number(speaking.warm===true)+Number(speaking.topic===true);
+  results.push(['Speaking',speakingDone,2]);
+  const done=results.reduce((sum,r)=>sum+r[1],0);
+  const total=results.reduce((sum,r)=>sum+r[2],0);
+  const percent=total?Number((done*100/total).toFixed(1)):0;
+  const bar=document.getElementById('study-progress-fill');
+  const rail=document.getElementById('study-progress-rail');
+  const value=document.getElementById('study-progress-value');
+  const detail=document.getElementById('study-progress-groups');
+  if(bar)bar.style.width=percent+'%';
+  if(rail){rail.setAttribute('aria-valuemax',String(total));rail.setAttribute('aria-valuenow',String(done));rail.setAttribute('aria-valuetext',percent+' phần trăm');}
+  if(value)value.textContent=done+'/'+total+' mục · '+percent+'%';
+  if(detail)detail.replaceChildren(...results.map(([name,n,t])=>{
+    const item=document.createElement('span');
+    item.textContent=name+' '+n+'/'+t;
+    item.title=name+': '+n+'/'+t+(name==='Speaking'?' bài đã tự đánh dấu':' câu đã trả lời');
+    return item;
+  }));
+  if(statsReady)updateStatistics();
+}
+
+
+// Thống kê theo PHẠM VI ĐÃ ÁP DỤNG, không dùng thông số đang kéo trên slider.
+// Với FI/TF: mỗi TEXT lưu kết quả riêng, nhưng chỉ TEXT đang được chọn vào tổng.
+const STAT_SECTIONS=[
+  {mode:'mc',name:'Vocabulary & Grammar',weight:1},
+  {mode:'wr',name:'Sentence Transformation',weight:2},
+  {mode:'fi',name:'Fill in the blanks',weight:1},
+  {mode:'tf',name:'Listening True/False',weight:0.5},
+  {mode:'lm',name:'Multiple Choice',weight:0.5},
+  {mode:'sg',name:'Signs',weight:1}
+];
+function statsFor(section, overrideStart){
+  const c=settings(section);
+  const from=overrideStart===undefined?c.from:overrideStart;
+  const to=overrideStart===undefined?c.to:overrideStart+9;
+  const list=bankFor(section).filter(q=>num(q)>=from&&num(q)<=to);
+  const text=section==='fi'?(from>=21?18:from>=11?17:3):section==='tf'?(from>=11?18:2):section==='lm'?2:null;
+  const submitted=section==='fi'?!!state.fillSubmitted?.[String(text)]:section==='tf'?!!state.tfSubmitted?.[String(text)]:!!state.submitted[section];
+  const answered=list.reduce((n,q)=>n+(String(state.answers[q.id]??'').trim()?1:0),0);
+  const choice=['mc','tf','lm','sg'].includes(section);
+  const valid=list.reduce((n,q)=>{
+    const value=String(state.answers[q.id]??'').trim();
+    return n+(value&&(choice?value===q.answer:Array.isArray(q.answer)&&q.answer.some(a=>norm(a)===norm(value)))?1:0);
+  },0);
+  return {section,from,to,text,submitted,answered,total:list.length,right:submitted?valid:null,weight:STAT_SECTIONS.find(s=>s.mode===section)?.weight||1};
+}
+const scoreText=n=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:1});
+const shortStat=s=>s.submitted?`${s.right}/${s.total}`:`—/${s.total}`;
+function updateStatistics(){
+  const rows=STAT_SECTIONS.map(s=>({...statsFor(s.mode),label:s.name}));
+  const speaking=readSpeakingProgress();
+  const speakingDone=Number(speaking.warm===true)+Number(speaking.topic===true);
+  const graded=rows.filter(x=>x.submitted);
+  const right=graded.reduce((n,x)=>n+x.right,0);
+  const count=rows.reduce((n,x)=>n+x.total,0);
+  const answered=rows.reduce((n,x)=>n+x.answered,0);
+  const earned=graded.reduce((n,x)=>n+x.right*x.weight,0);
+  const maximum=rows.reduce((n,x)=>n+x.total*x.weight,0);
+  const extras={fi:[statsFor('fi',1),statsFor('fi',11),statsFor('fi',21)],tf:[statsFor('tf',1),statsFor('tf',11)]};
+  const body=document.getElementById('stats-rows');
+  if(body){
+    body.innerHTML=rows.map(row=>{
+      const scope=row.text!==null?'TEXT '+row.text:
+        row.from===row.to?'Câu '+row.from:`Câu ${row.from}–${row.to}`;
+      const other=extras[row.section]||[];
+      const details=other.length?'<div class="stats-text-breakdown">'+other.map(x=>{
+        const shown=x.text===row.text;
+        return `${shown?'<b>':''}TEXT ${x.text}: ${shortStat(x)}${shown?' (đang chọn)</b>':''}`;
+      }).join(' &nbsp; · &nbsp; ')+'</div>':'';
+      const status=row.submitted?'Đã chấm':'Chưa nộp';
+      const ratio=row.submitted?`${row.right}/${row.total}`:`—/${row.total}`;
+      const points=row.submitted?`${scoreText(row.right*row.weight)}/${scoreText(row.total*row.weight)}`:`—/${scoreText(row.total*row.weight)}`;
+      return `<tr><td><span class="stat-title">${row.label}</span>${details}</td><td><span class="stats-range">${scope}</span></td><td>${row.answered}/${row.total}</td><td><span class="stats-main-number">${ratio}</span> <span class="stats-muted">${status}</span></td><td>${points}</td></tr>`;
+    }).join('')+`<tr><td><span class="stat-title">Speaking</span><span class="stats-text-breakdown">Warm-up: ${speaking.warm===true?'Đã luyện':'Chưa đánh dấu'} · Topic 3: ${speaking.topic===true?'Đã luyện':'Chưa đánh dấu'}</span></td><td><span class="stats-range">Tự đánh dấu</span></td><td>${speakingDone}/2 mục</td><td><span class="stats-main-number">${speakingDone}/2</span></td><td>—</td></tr>`;
+  }
+  const foot=document.getElementById('stats-foot');
+  if(foot)foot.innerHTML=`<tr><td>Tổng các phần</td><td>Đã áp dụng</td><td>${answered}/${count}</td><td>${right}/${count}</td><td>${scoreText(earned)}/${scoreText(maximum)}</td></tr>`;
+  const totals=document.getElementById('stats-totals');
+  if(totals)totals.innerHTML=`<span><b>Tổng câu đúng:</b> ${right}/${count}<br><small>Đã chấm ${graded.length}/6 phần · Speaking ${speakingDone}/2</small></span><span><b>Tổng điểm luyện tập</b><br><strong>${scoreText(earned)} / ${scoreText(maximum)}</strong></span>`;
+  function badge(button,text,submitted){
+    if(!button)return;
+    let element=button.querySelector('.mobile-stat-badge');
+    if(!element){element=document.createElement('span');element.className='mobile-stat-badge';
+      const deco=button.querySelector('span.menu-chevron, span[aria-hidden="true"]');
+      if(deco)button.insertBefore(element,deco);else button.appendChild(element);
+    }
+    element.textContent=text;
+    element.classList.toggle('pending',!submitted);
+    element.classList.toggle('complete',submitted);
+  }
+  for(const row of rows){
+    badge(document.querySelector(`[data-mobile-mode="${row.section}"]`)||document.querySelector(`[data-expand="${row.section}"]`),shortStat(row),row.submitted);
+  }
+  for(const [i,from] of [[3,1],[17,11],[18,21]]){
+    const x=statsFor('fi',from);badge(document.querySelector(`[data-mobile-sub="fi:${i}"]`),shortStat(x),x.submitted);
+  }
+  for(const [i,from] of [[2,1],[18,11]]){
+    const x=statsFor('tf',from);badge(document.querySelector(`[data-mobile-sub="tf:${i}"]`),shortStat(x),x.submitted);
+  }
+  const lm=statsFor('lm');badge(document.querySelector('[data-mobile-sub="lm:2"]'),shortStat(lm),lm.submitted);
+  badge(document.querySelector('[data-expand="sp"]'),speakingDone+'/2',speakingDone===2);
+  badge(document.querySelector('[data-mobile-sub="sp:warm"]'),speaking.warm===true?'✓ Xong':'Chưa xong',speaking.warm===true);
+  badge(document.querySelector('[data-mobile-sub="sp:topic"]'),speaking.topic===true?'✓ Xong':'Chưa xong',speaking.topic===true);
+}
+(function setupStatsDashboard(){
+  const trigger=document.getElementById('stats-toggle');
+  const panel=document.getElementById('stats-dashboard');
+  const mobile=document.getElementById('mobile-statistics-button');
+  function openPanel(){panel.hidden=false;trigger.setAttribute('aria-expanded','true');updateStatistics();
+    requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}));}
+  trigger.addEventListener('click',()=>{
+    if(panel.hidden){openPanel()}else{panel.hidden=true;trigger.setAttribute('aria-expanded','false')}});
+  mobile.addEventListener('click',()=>{
+    const drawer=document.getElementById('progress-sidebar');
+    document.body.classList.remove('mobile-sidebar-open');
+    document.getElementById('progress-open').setAttribute('aria-expanded','false');
+    drawer.classList.add('mobile-view-sections');
+    openPanel();
+  });
+})();
+
 function refresh(){const list=get(),done=list.filter(q=>val(q)).length,sub=isSubmitted(),right=list.filter(q=>correct(q)).length;$('#status').textContent=`${done}/${list.length} đã làm · ${list.length-done} chưa làm`;$('#bar').style.width=(list.length?100*done/list.length:0)+'%';$('#submit').disabled=$('#bottom').disabled=sub;for(const q of list){const b=document.getElementById('n'+q.id);if(b)b.className=sub?(correct(q)?'right':'wrong'):val(q)?'done':''}const r=$('#result');r.classList.toggle('hidden',!sub);if(sub)r.innerHTML=`<strong>${right}/${list.length}</strong> ${isChoiceMode()?'câu đúng':'câu khớp đáp án mẫu'} · ${(right/list.length*100).toFixed(1)}%<div>${list.length-done} chưa làm · ${done-right} ${isChoiceMode()?'sai':'chưa khớp'}</div>${(mode==='tf'||mode==='lm')?`<p class="muted"><b>Điểm quy đổi: ${(right*0.5).toFixed(1)}/5</b> · Mỗi câu đúng được 0,5 điểm.</p>`:''}${mode==='wr'?'<p class="muted">Chỉ chấm phần điền vào chỗ trống theo đáp án mẫu, bỏ qua hoa/thường, dấu câu thông thường và một số dạng viết tắt. Cách điền khác nhưng đúng ngữ pháp có thể cần tự kiểm tra. <b>Sau khi nộp, bạn vẫn có thể nhập hoặc sửa ô trống để luyện tập; điểm và màu đúng/sai cập nhật ngay.</b></p>':''}`;applyFilter()}
 function applyFilter(){if(mode==='fi'){for(const q of get()){const e=document.getElementById('wrap'+q.id);if(e)e.classList.toggle('fill-dim',!(filter==='all'||filter==='blank'&&!val(q)||filter==='wrong'&&isSubmitted()&&!correct(q)))}document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===filter);b.disabled=b.dataset.filter==='wrong'&&!isSubmitted()});return}for(const q of get()){const el=document.getElementById('q'+q.id);if(el)el.classList.toggle('hidden',!(filter==='all'||filter==='blank'&&!val(q)||filter==='wrong'&&isSubmitted()&&!correct(q)))}document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===filter);b.disabled=b.dataset.filter==='wrong'&&!isSubmitted()})}
 // Hai file MP3 đính kèm của người học được nhúng trực tiếp vào HTML (offline).
@@ -621,7 +839,19 @@ function renderSpeaking(){
  const nav=document.createElement('div');nav.className='speak-tabs';
  nav.innerHTML='<button id="btn-warm" type="button">Warm-up (6 câu)</button><button id="btn-topic" type="button">Bốc thăm chủ đề nói · Topic 3</button>';
  root.append(nav);
- nav.querySelector('#btn-warm').classList.toggle('active',speakingSection==='warm');
+  const practice=document.createElement('label');
+  practice.className='speaking-practice-finish';
+  const doneNow=readSpeakingProgress();
+  practice.innerHTML='<input type="checkbox" aria-label="Đánh dấu đã luyện xong phần Speaking này"><span>Đã luyện xong phần này</span>';
+  const practiceBox=practice.querySelector('input');
+  practiceBox.checked=doneNow[speakingSection]===true;
+  practiceBox.addEventListener('change',()=>{
+    const updated=readSpeakingProgress();updated[speakingSection]=practiceBox.checked;
+    try{localStorage.setItem(STUDY_SPEAKING_KEY,JSON.stringify(updated))}catch(e){}
+    updateStudyProgress();
+  });
+  root.append(practice);
+  nav.querySelector('#btn-warm').classList.toggle('active',speakingSection==='warm');
  nav.querySelector('#btn-topic').classList.toggle('active',speakingSection==='topic');
  nav.querySelector('#btn-warm').onclick=()=>{speakingSection='warm';renderSpeaking()};
  nav.querySelector('#btn-topic').onclick=()=>{speakingSection='topic';renderSpeaking()};
@@ -665,13 +895,13 @@ function renderSpeaking(){
    root.append(card);addSpeakingNav(i+1,card);
  });
 }
-function switchMode(m){mode=m;document.body.classList.remove('mode-mc','mode-wr','mode-fi','mode-tf','mode-lm','mode-sg','mode-sp');document.body.classList.add('mode-'+m);filter='all';syncListeningAudio();const sp=m==='sp';for(const el of document.querySelectorAll('.actions,.filters,footer'))el.classList.toggle('hidden',sp);$('#range-panel').classList.toggle('hidden',sp);$('#sp').classList.toggle('active',sp);if(sp)renderSpeaking();else{syncRangeUI();render()}window.scrollTo({top:0,behavior:'smooth'})}$('#sp').onclick=()=>switchMode('sp');$('#mc').onclick=()=>switchMode('mc');$('#wr').onclick=()=>switchMode('wr');$('#fi').onclick=()=>switchMode('fi');$('#sg').onclick=()=>switchMode('sg');$('#tf').onclick=()=>switchMode('tf');$('#lm').onclick=()=>switchMode('lm');function submit(){if(isSubmitted())return;const left=get().filter(q=>!val(q)).length;if(left&&!confirm(`Còn ${left} câu chưa làm. Nộp bài?`))return;setSubmitted(true);filter='all';save();render();window.scrollTo({top:0,behavior:'smooth'})}$('#submit').onclick=$('#bottom').onclick=submit;$('#reset').onclick=()=>{
+function switchMode(m){mode=m;document.body.classList.remove('mode-mc','mode-wr','mode-fi','mode-tf','mode-lm','mode-sg','mode-sp');document.body.classList.add('mode-'+m);filter='all';syncListeningAudio();const sp=m==='sp';for(const el of document.querySelectorAll('.actions,.filters,footer'))el.classList.toggle('hidden',sp);$('#range-panel').classList.toggle('hidden',sp);$('#sp').classList.toggle('active',sp);if(sp)renderSpeaking();else{syncRangeUI();render()}updateStatistics();window.scrollTo({top:0,behavior:'smooth'})}$('#sp').onclick=()=>switchMode('sp');$('#mc').onclick=()=>switchMode('mc');$('#wr').onclick=()=>switchMode('wr');$('#fi').onclick=()=>switchMode('fi');$('#sg').onclick=()=>switchMode('sg');$('#tf').onclick=()=>switchMode('tf');$('#lm').onclick=()=>switchMode('lm');function submit(){if(isSubmitted())return;const left=get().filter(q=>!val(q)).length;if(left&&!confirm(`Còn ${left} câu chưa làm. Nộp bài?`))return;setSubmitted(true);filter='all';save();render();window.scrollTo({top:0,behavior:'smooth'})}$('#submit').onclick=$('#bottom').onclick=submit;$('#reset').onclick=()=>{
  if(!confirm('Áp dụng phạm vi và chế độ trộn đang chọn, đồng thời xóa đáp án của các câu trong phạm vi mới để làm lại?'))return;
  if(mode!=='sp')applyRangeSelection({scroll:false});
  get().forEach(q=>delete state.answers[q.id]);
  setSubmitted(false);filter='all';save();render();updateRangeDisplay();
  window.scrollTo({top:0,behavior:'smooth'});
-};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;applyFilter()});syncRangeUI();render();
+};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;applyFilter()});syncRangeUI();render();statsReady=true;updateStudyProgress();updateStatistics();
 
 
 // iPhone: one-level accordion menu -> progress. Last exam and submenu are remembered.
