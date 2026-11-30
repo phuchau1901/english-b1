@@ -1,5 +1,5 @@
 // English B1 - Nov 30 update 4. Network-first for pages; no lost answers.
-const CACHE = 'english-b1-iphone-v5-mobile-sections';
+const CACHE = 'english-b1-iphone-v6-remember-fill';
 const CORE = ['./index.html'];
 const OPTIONAL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', event => {

@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172b50">
-<meta name="english-b1-version" content="2026.11.30-update5-mobile-menu">
+<meta name="english-b1-version" content="2026.11.30-update6-fill-nested-menu">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English B1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -223,7 +223,24 @@ button:focus-visible,.opt:focus-within{outline:3px solid #85b8ff;outline-offset:
  #progress-sidebar .mobile-section-list{max-height:none;overflow:visible}
  #progress-sidebar .progress-drawer-title{position:sticky;top:-5px;background:#fff;padding:4px 0 10px;z-index:2}
 }
-</style></head><body><header><div class="mobile-topbar"><button id="progress-open" type="button" aria-label="Mở Tiến độ làm bài" aria-controls="progress-sidebar" aria-expanded="false">☰</button><h1>English B1 · Luyện thi</h1></div><p>Vocabulary & Grammar · Sentence Transformation · Fill in the blanks · Listening · Signs · Speaking</p></header><button id="sidebar-scrim" type="button" aria-label="Đóng menu Tiến độ làm bài" tabindex="-1"></button><main><aside id="progress-sidebar" aria-label="Menu phần thi và Tiến độ làm bài">
+
+/* Mobile navigation: keep current progress when reopening, with a separate Fill TEXT picker. */
+.mobile-menu-fill{display:none}
+@media(max-width:720px){
+ #progress-sidebar.mobile-view-fill #mobile-menu-fill{display:block}
+ #progress-sidebar.mobile-view-fill #mobile-menu-sections,
+ #progress-sidebar.mobile-view-fill #mobile-progress-screen{display:none}
+ #mobile-menu-fill .muted{margin:4px 0 15px;font-size:13px;line-height:1.5}
+ #mobile-menu-fill .progress-drawer-title{gap:6px}
+ #mobile-menu-fill .progress-drawer-title h3{font-size:15px;text-align:center;flex:1;min-width:0}
+ #fill-back{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:43px;padding:8px 9px;background:#edf3ff;border:1px solid #b8ccee;color:#234e95;border-radius:9px;font-size:12px;font-weight:750}
+ #fill-close{display:inline-flex;align-items:center;justify-content:center;width:41px;height:41px;flex:none;padding:0;border:1px solid #cbd4e3;border-radius:10px;background:#f3f6fd;color:#1c3966;font-size:26px}
+ #mobile-menu-fill .mobile-text-info{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;flex:1;font-size:16px}
+ #mobile-menu-fill .mobile-text-info small{font-size:12px;font-weight:500;color:#607194}
+ #mobile-menu-fill .menu-chevron{font-size:24px;color:#5677ad;flex:none}
+ #mobile-menu-fill .mobile-section-list button.is-current small{color:#2859c5}
+}
+</style></head><body><header><div class="mobile-topbar"><button id="progress-open" type="button" aria-label="Mở menu phần thi và tiến độ" aria-controls="progress-sidebar" aria-expanded="false">☰</button><h1>English B1 · Luyện thi</h1></div><p>Vocabulary & Grammar · Sentence Transformation · Fill in the blanks · Listening · Signs · Speaking</p></header><button id="sidebar-scrim" type="button" aria-label="Đóng menu Tiến độ làm bài" tabindex="-1"></button><main><aside id="progress-sidebar" aria-label="Menu phần thi và Tiến độ làm bài">
 <div id="mobile-menu-sections" class="mobile-menu-sections" aria-label="Chọn phần thi">
   <div class="progress-drawer-title"><h3>Chọn phần thi</h3><button id="menu-close" type="button" aria-label="Đóng menu">×</button></div>
   <p class="muted">Chọn một phần thi để xem Tiến độ làm bài và chuyển nhanh đến câu hỏi.</p>
@@ -235,6 +252,15 @@ button:focus-visible,.opt:focus-within{outline:3px solid #85b8ff;outline-offset:
     <button type="button" data-mobile-mode="lm">Multiple Choice · TEXT 2 (10) <span>›</span></button>
     <button type="button" data-mobile-mode="sg">Signs (40) <span>›</span></button>
     <button type="button" data-mobile-mode="sp">Speaking (Warm-up + Topic 3) <span>›</span></button>
+  </nav>
+</div>
+<div id="mobile-menu-fill" class="mobile-menu-fill" aria-label="Chọn bài Fill in the blanks">
+  <div class="progress-drawer-title"><button id="fill-back" type="button" class="mobile-back" aria-label="Quay lại chọn phần thi">← Quay lại</button><h3>Fill in the blanks</h3><button id="fill-close" type="button" class="mobile-close" aria-label="Đóng menu">×</button></div>
+  <p class="muted">Chọn 1 bài để làm tiếp. Mỗi TEXT lưu đáp án và kết quả riêng.</p>
+  <nav class="mobile-section-list" aria-label="Chọn TEXT 3, 17 hoặc 18">
+    <button type="button" data-mobile-fill="3"><span class="mobile-text-info"><strong>TEXT 3</strong><small data-fill-progress="3">10 chỗ trống · 10 điểm</small></span><span class="menu-chevron">›</span></button>
+    <button type="button" data-mobile-fill="17"><span class="mobile-text-info"><strong>TEXT 17</strong><small data-fill-progress="17">10 chỗ trống · 10 điểm</small></span><span class="menu-chevron">›</span></button>
+    <button type="button" data-mobile-fill="18"><span class="mobile-text-info"><strong>TEXT 18</strong><small data-fill-progress="18">10 chỗ trống · 10 điểm</small></span><span class="menu-chevron">›</span></button>
   </nav>
 </div>
 <div id="mobile-progress-screen"><div class="progress-drawer-title"><button id="progress-back" type="button" aria-label="Quay lại chọn phần thi">← Quay lại</button><h3>Tiến độ làm bài</h3><button id="progress-close" type="button" aria-label="Đóng menu">×</button></div><div id="status"></div><div class="track"><div class="fill" id="bar"></div></div><div id="nav"></div><p class="muted">Chọn số câu để di chuyển nhanh. Bài làm được lưu trên trình duyệt.</p><div class="actions sidebar-actions"><button class="primary" id="submit">Nộp phần này</button><button id="reset">Làm lại phần này</button></div></div></aside><section><div class="tabs"><button id="mc" class="active">Trắc nghiệm (100)</button><button id="wr">Viết lại câu (30)</button><button id="fi">Fill in the blanks (3 TEXT)</button><button id="tf">Listening True/False (2 TEXT)</button><button id="lm">Multiple Choice · TEXT 2 (10)</button><button id="sg">Signs (40)</button><button id="sp">Speaking (Warm-up + Topic 3)</button></div>
@@ -646,32 +672,57 @@ function switchMode(m){mode=m;filter='all';syncListeningAudio();const sp=m==='sp
 };document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;applyFilter()});syncRangeUI();render();
 
 
-// Two-level iPhone menu: select the section, then see progress; back returns to section selection.
+// iPhone menu: sections → Fill TEXT picker (if needed) → progress; preserve last chosen view.
 (function setupMobileNavigation(){
  const openButton=document.getElementById('progress-open');
  const closeButton=document.getElementById('progress-close');
  const categoriesClose=document.getElementById('menu-close');
+ const fillClose=document.getElementById('fill-close');
+ const fillBack=document.getElementById('fill-back');
  const backButton=document.getElementById('progress-back');
  const scrim=document.getElementById('sidebar-scrim');
  const sidebar=document.getElementById('progress-sidebar');
  const goTop=document.getElementById('scroll-top');
+ const mobileStorageKey='english_b1_mobile_nav_v2';
  let lastFocus=null;
+ let menuView='sections';
  function isMobile(){return window.matchMedia('(max-width:720px)').matches}
+ function saveMobileLocation(){
+   if(!isMobile())return;
+   try{localStorage.setItem(mobileStorageKey,JSON.stringify({mode,view:menuView}))}catch(e){}
+ }
  function setView(view){
-   sidebar.classList.toggle('mobile-view-sections',view==='sections');
-   sidebar.classList.toggle('mobile-view-progress',view==='progress');
+   if(!['sections','fill','progress'].includes(view))view='sections';
+   menuView=view;
+   for(const name of ['sections','fill','progress'])sidebar.classList.toggle('mobile-view-'+name,name===view);
    sidebar.scrollTop=0;
    document.querySelectorAll('[data-mobile-mode]').forEach(button=>{
       button.classList.toggle('is-current',button.dataset.mobileMode===mode);
    });
+   document.querySelectorAll('[data-mobile-fill]').forEach(button=>{
+      button.classList.toggle('is-current',Number(button.dataset.mobileFill)===currentFillText());
+   });
+   if(view==='fill'){
+     for(const textNo of [3,17,18]){
+       const start=textNo===3?0:textNo===17?10:20;
+       const done=fi.slice(start,start+10).filter(q=>String(state.answers[q.id]??'').trim()!=='').length;
+       const submitted=!!(state.fillSubmitted&&state.fillSubmitted[String(textNo)]);
+       const status=document.querySelector(`[data-fill-progress="${textNo}"]`);
+       if(status)status.textContent=`${done}/10 đã làm${submitted?' · Đã nộp':''} · 10 điểm`;
+     }
+   }
+   const heading=document.querySelector('#mobile-progress-screen .progress-drawer-title h3');
+   if(heading)heading.textContent=mode==='fi'?`Tiến độ · TEXT ${currentFillText()}`:'Tiến độ làm bài';
+   saveMobileLocation();
  }
  function openDrawer(){
    if(!isMobile())return;
    lastFocus=document.activeElement;
-   setView('sections');
+   setView(menuView); // Do not reset to categories: return to the selected exam's progress.
    document.body.classList.add('mobile-sidebar-open');
    openButton.setAttribute('aria-expanded','true');
-   categoriesClose.focus({preventScroll:true});
+   const target=menuView==='progress'?backButton:menuView==='fill'?fillBack:categoriesClose;
+   target.focus({preventScroll:true});
  }
  function closeDrawer(restoreFocus=true){
    if(!document.body.classList.contains('mobile-sidebar-open'))return;
@@ -679,21 +730,42 @@ function switchMode(m){mode=m;filter='all';syncListeningAudio();const sp=m==='sp
    openButton.setAttribute('aria-expanded','false');
    if(restoreFocus&&lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});
  }
+ function goBack(){
+   if(menuView==='progress'&&mode==='fi'){setView('fill');fillBack.focus({preventScroll:true})}
+   else{setView('sections');categoriesClose.focus({preventScroll:true})}
+ }
  openButton.addEventListener('click',()=>document.body.classList.contains('mobile-sidebar-open')?closeDrawer():openDrawer());
  closeButton.addEventListener('click',()=>closeDrawer());
  categoriesClose.addEventListener('click',()=>closeDrawer());
- backButton.addEventListener('click',()=>{setView('sections');categoriesClose.focus({preventScroll:true})});
+ fillClose.addEventListener('click',()=>closeDrawer());
+ fillBack.addEventListener('click',()=>{setView('sections');categoriesClose.focus({preventScroll:true})});
+ backButton.addEventListener('click',goBack);
  scrim.addEventListener('click',()=>closeDrawer());
  document.addEventListener('keydown',e=>{
-   if(e.key!=='Escape')return;
-   if(sidebar.classList.contains('mobile-view-progress')&&document.body.classList.contains('mobile-sidebar-open')){
-     e.preventDefault();setView('sections');categoriesClose.focus({preventScroll:true});
-   }else closeDrawer();
+   if(e.key!=='Escape'||!document.body.classList.contains('mobile-sidebar-open'))return;
+   e.preventDefault();
+   if(menuView!=='sections')goBack();
+   else closeDrawer();
  });
  document.querySelectorAll('[data-mobile-mode]').forEach(button=>button.addEventListener('click',()=>{
-    switchMode(button.dataset.mobileMode);
-    setView('progress');
-    backButton.focus({preventScroll:true});
+   const next=button.dataset.mobileMode;
+   if(next==='fi'){
+     setView('fill');fillBack.focus({preventScroll:true});
+     return;
+   }
+   switchMode(next);
+   setView('progress');
+   backButton.focus({preventScroll:true});
+ }));
+ document.querySelectorAll('[data-mobile-fill]').forEach(button=>button.addEventListener('click',()=>{
+   const selected=Number(button.dataset.mobileFill);
+   if(![3,17,18].includes(selected))return;
+   const from=selected===3?1:selected===17?11:21;
+   selections.fi={from,to:from+9,shuffle:false,order:[]};
+   saveRange(); // Retain user answers, submitted state, and all other section selections.
+   switchMode('fi');
+   setView('progress');
+   backButton.focus({preventScroll:true});
  }));
  document.getElementById('nav').addEventListener('click',e=>{if(e.target.closest('button'))closeDrawer(false)});
  for(const id of ['submit','reset'])document.getElementById(id).addEventListener('click',()=>closeDrawer(false));
@@ -706,7 +778,14 @@ function switchMode(m){mode=m;filter='all';syncListeningAudio();const sp=m==='sp
  }
  goTop.addEventListener('click',()=>{closeDrawer(false);window.scrollTo({top:0,behavior:'smooth'})});
  window.addEventListener('scroll',syncTopButton,{passive:true});
- setView('sections');syncTopButton();
+ // Also restore the selected exam after the PWA is closed and relaunched.
+ let savedMobile=null;
+ try{savedMobile=JSON.parse(localStorage.getItem(mobileStorageKey)||'null')}catch(e){}
+ if(isMobile()&&savedMobile&&['mc','wr','fi','tf','lm','sg','sp'].includes(savedMobile.mode)){
+   switchMode(savedMobile.mode);
+   setView(['sections','fill','progress'].includes(savedMobile.view)?savedMobile.view:'progress');
+ }else setView('sections');
+ syncTopButton();
 })();
 
 // English B1 PWA: update the service worker when the application opens, without deleting saved answers.
