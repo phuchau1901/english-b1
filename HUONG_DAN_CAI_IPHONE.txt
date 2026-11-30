@@ -1,0 +1,30 @@
+ENGLISH B1 – CÀI TRÊN iPHONE 15 PRO MAX
+==========================================
+Đây là ứng dụng web PWA, không phải ứng dụng App Store (.ipa).
+Nội dung đã bao gồm 100 câu Vocabulary & Grammar, 30 câu viết lại, TEXT 3/17/18, 40 Signs,
+Listening True/False và Multiple Choice, Speaking Topic 3, cùng 2 file nghe MP3 được nhúng sẵn.
+
+CÁCH CÀI THẬT SỰ VÀO MÀN HÌNH CHÍNH
+1. Giải nén ZIP. Đưa toàn bộ thư mục web lên một địa chỉ HTTPS (GitHub Pages, Netlify hoặc Railway).
+   Không chỉ gửi/mở file index.html từ app Files của iPhone để cài PWA.
+2. Trên iPhone, mở địa chỉ HTTPS đó bằng SAFARI.
+3. Bấm nút Chia sẻ (biểu tượng hình vuông với mũi tên lên) → Thêm vào Màn hình chính.
+4. Nếu có, bật "Mở dưới dạng ứng dụng" → Thêm.
+5. Chạm vào biểu tượng English B1 mới xuất hiện trên màn hình chính.
+6. Lần đầu mở, hãy online cho web tải xong một lần. Sau đó web và 2 bài nghe được cache để dùng offline.
+
+CÁCH ĐĂNG MIỄN PHÍ VỚI GITHUB PAGES
+A. Tạo GitHub repository PUBLIC mới (ví dụ: english-b1-iphone).
+B. Upload NỘI DUNG bên trong thư mục English_B1_iPhone_PWA: index.html, manifest.webmanifest,
+   sw.js, apple-touch-icon.png và thư mục icons/. Đặt ở gốc repo.
+C. Vào Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save.
+D. Mở địa chỉ https://TEN_TAI_KHOAN.github.io/english-b1-iphone/ bằng Safari trên iPhone.
+   Nếu repo public thì ai có link cũng có thể xem đề; đáp án và tiến độ cá nhân lưu trong trình duyệt máy bạn.
+
+LƯU Ý
+- PWA không cần App Store hay tài khoản Apple Developer; chạy như một ứng dụng từ màn hình chính.
+- Nếu iPhone mở file HTML tải về từ Files, có thể xem nội dung nhưng KHÔNG được tính là PWA đã cài offline.
+- Tiến độ từ file HTML cũ trên máy tính KHÔNG tự chuyển sang ứng dụng trên iPhone.
+- Nếu bạn đổi domain/tên thư mục hay xóa dữ liệu Safari, tiến độ có thể mất.
+- Trong lần cài đầu, cần có Internet. Để cập nhật, hãy mở lại PWA khi có Internet.
+- Nếu Safari không thấy "Thêm vào Màn hình chính", cuộn cuối menu Chia sẻ hoặc chọn Sửa tác vụ.
