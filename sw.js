@@ -1,5 +1,5 @@
-// English B1 - Nov 30 update 8. Network-first for pages; no lost answers.
-const CACHE = 'english-b1-iphone-v11-speaking-voice';
+// English B1 - Dec 1 update 9. Network-first for pages; no lost answers.
+const CACHE = 'english-b1-iphone-v12-remove-signs-intro';
 const CORE = ['./index.html'];
 const AUDIO = ['./listening-text2.mp3', './listening-text18.mp3'];
 const OPTIONAL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './apple-touch-icon.png'];
