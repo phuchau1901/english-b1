@@ -1,8 +1,8 @@
 // English B1 PWA - fast start for iPhone; never touches saved quiz answers.
-const APP_CACHE='english-b1-iphone-v14-speaking-eye';
+const APP_CACHE='english-b1-iphone-v16-test10';
 const AUDIO_CACHE='english-b1-audio-v1';
 const HOME=new URL('./index.html',self.registration.scope).href;
-const MEDIA=['listening-text2.mp3','listening-text18.mp3'];
+const MEDIA=['listening-text2.mp3','listening-text18.mp3','listening-text7.mp3','listening-text10.mp3'];
 const audioUrl=name=>new URL('./'+name,self.registration.scope).href;
 
 // Install is quick: don't block activation by downloading both MP3 files.
