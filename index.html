@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172b50">
-<meta name="english-b1-version" content="2026.12.01-fast-start-iphone">
+<meta name="english-b1-version" content="2026.12.01-speaking-eye-toggle">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English B1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -317,6 +317,26 @@ button:focus-visible,.opt:focus-within{outline:3px solid #85b8ff;outline-offset:
 .tts-info{flex:1 1 100%;font-size:12px;color:#637692;line-height:1.45}
 .tts-playing{color:#216f43;font-weight:700}
 @media(max-width:550px){.tts-settings{padding:12px;gap:8px}.tts-field{flex:1 1 100%}.tts-settings button{flex:1 1 auto}.tts-info{font-size:12px}}
+
+/* Speaking: hide text for audio-only practice. Audio and playback controls remain available. */
+.speaking-visibility-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 16px;padding:12px 14px;border:1px solid #b4cbe7;border-radius:12px;background:#f7faff}
+.speaking-visibility-toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 14px;min-height:44px;font-weight:750;color:#153763;border:1px solid #90a9d3;background:#fff;border-radius:10px;cursor:pointer}
+.speaking-visibility-toolbar button[aria-pressed="true"]{background:#2759c4;color:#fff;border-color:#2759c4}
+.speaking-visibility-toolbar button svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.speaking-visibility-toolbar .speaking-visibility-note{font-size:13px;line-height:1.5;color:#516781;flex:1 1 190px}
+body.mode-sp.speaking-listen-only #questions .speaking-intro,
+body.mode-sp.speaking-listen-only #questions .topic-hero,
+body.mode-sp.speaking-listen-only #questions .topic-subtitle,
+body.mode-sp.speaking-listen-only #questions > p.muted,
+body.mode-sp.speaking-listen-only #questions article.card h3,
+body.mode-sp.speaking-listen-only #questions article.card p,
+body.mode-sp.speaking-listen-only #questions article.card .speaking-answer,
+body.mode-sp.speaking-listen-only #questions article.card .speaking-note,
+body.mode-sp.speaking-listen-only #questions article.card details{display:none!important}
+body.mode-sp.speaking-listen-only #questions article.card[data-listen-label]::before{content:attr(data-listen-label) " · Chế độ luyện nghe";display:block;margin-bottom:10px;font-size:14px;font-weight:750;color:#294d76}
+body.mode-sp.speaking-listen-only #questions article.card{padding-top:16px;padding-bottom:16px}
+body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-top:0}
+@media(max-width:720px){.speaking-visibility-toolbar{padding:10px 11px}.speaking-visibility-toolbar button{width:100%}.speaking-visibility-toolbar .speaking-visibility-note{font-size:12px}}
 </style></head><body><header><div class="mobile-topbar"><button id="progress-open" type="button" aria-label="Mở menu phần thi và tiến độ" aria-controls="progress-sidebar" aria-expanded="false">☰</button><h1>English B1 · Luyện thi</h1></div><div id="study-progress" class="study-progress" role="group" aria-label="Thanh tiến độ luyện thi English B1">
   <div class="study-progress-heading"><strong>Tiến độ luyện thi</strong><span id="study-progress-value" aria-live="polite">0/233 mục · 0%</span></div>
   <div class="study-progress-rail" id="study-progress-rail" role="progressbar" aria-label="Tiến độ luyện tập tổng hợp" aria-valuemin="0" aria-valuemax="233" aria-valuenow="0"><div class="study-progress-fill" id="study-progress-fill"></div></div>
@@ -902,6 +922,35 @@ Cầu lông là môn thể thao yêu thích của tôi. Cảm ơn đã lắng ng
 let topic4Edits={};try{topic4Edits=JSON.parse(localStorage.getItem(TOPIC4_KEY))||{}}catch(e){}
 function saveTopic4Edits(){try{localStorage.setItem(TOPIC4_KEY,JSON.stringify(topic4Edits))}catch(e){}}
 let speakingSection='warm';
+// Learner can conceal every speaking question/answer but still hear the audio.
+const SPEAKING_VISIBILITY_KEY='english_b1_speaking_listen_only_v1';
+let speakingTextHidden=false;
+try{speakingTextHidden=localStorage.getItem(SPEAKING_VISIBILITY_KEY)==='1'}catch(e){}
+const eyeVisibleSVG='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const eyeHiddenSVG='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a14.7 14.7 0 0 1-3.1 4.2M6 6.2C3.4 8 2 12 2 12s3.5 7 10 7c1.4 0 2.7-.3 3.8-.9"/><path d="M4 4l16 16M9.8 9.8a3 3 0 0 0 4.4 4.4"/></svg>';
+function refreshSpeakingVisibility(){
+ document.body.classList.toggle('speaking-listen-only',speakingTextHidden);
+ const b=document.getElementById('speaking-eye-toggle');
+ if(!b)return;
+ b.innerHTML=(speakingTextHidden?eyeHiddenSVG+' Hiện câu hỏi & trả lời':eyeVisibleSVG+' Ẩn câu hỏi & trả lời');
+ b.setAttribute('aria-pressed',String(speakingTextHidden));
+ b.setAttribute('aria-label',speakingTextHidden?'Hiện tất cả câu hỏi, câu trả lời và bài nói':'Ẩn tất cả câu hỏi, câu trả lời và bài nói để chỉ luyện nghe');
+ const note=document.getElementById('speaking-visibility-note');
+ if(note)note.textContent=speakingTextHidden?'Đang ẩn chữ. Nhấn các nút 🔊 để nghe câu hỏi, trả lời hoặc bài nói.':'Có thể ẩn toàn bộ chữ để tự luyện nghe, rồi hiện lại khi muốn xem đáp án.';
+}
+function createSpeakingVisibilityControl(root){
+ const row=document.createElement('div');
+ row.className='speaking-visibility-toolbar';
+ row.innerHTML='<button type="button" id="speaking-eye-toggle" aria-pressed="false"></button><span class="speaking-visibility-note" id="speaking-visibility-note"></span>';
+ root.append(row);
+ row.querySelector('button').addEventListener('click',()=>{
+  speakingTextHidden=!speakingTextHidden;
+  try{localStorage.setItem(SPEAKING_VISIBILITY_KEY,speakingTextHidden?'1':'0')}catch(e){}
+  refreshSpeakingVisibility();
+ });
+ refreshSpeakingVisibility();
+}
+
 let topicEdits={};try{topicEdits=JSON.parse(localStorage.getItem(TOPIC3_KEY))||{}}catch(e){}
 function saveTopicEdits(){try{localStorage.setItem(TOPIC3_KEY,JSON.stringify(topicEdits))}catch(e){}}
 // Web Speech uses the voices actually available on this device.
@@ -1029,7 +1078,7 @@ function renderTopic4(root){
   const tags=intro.querySelector('.topic-tags');
   topic4.tags.forEach(t=>{const span=document.createElement('span');span.textContent=t;tags.appendChild(span)});
   root.append(intro);
-  const article=document.createElement('article');article.className='card';article.id='topic4-speech';
+  const article=document.createElement('article');article.className='card';article.id='topic4-speech';article.dataset.listenLabel='Bài nói Topic 4';
   article.innerHTML='<h3>1. Bài nói hoàn chỉnh – Easy English</h3><p class="muted">Bài nói màu xanh có thể sửa. Bạn có thể nghe thường hoặc nghe chậm để luyện phát âm.</p><div id="topic4-article-text" class="speaking-answer topic-main" contenteditable="true" role="textbox" aria-label="Bài nói mẫu Topic 4"></div><div class="speak-tools"><button class="topic4-listen" type="button">🔊 Nghe bài nói</button><button class="topic4-slow" type="button">🐢 Nghe chậm</button><button class="topic4-reset" type="button">↺ Khôi phục bài mẫu</button></div><details><summary class="muted" style="cursor:pointer;margin-top:14px">Xem nghĩa tiếng Việt của bài nói</summary><div class="topic-vietnamese" id="topic4-viet"></div></details>';
   root.append(article);
   const speechEl=article.querySelector('#topic4-article-text');speechEl.textContent=topic4Edits.speech??topic4.speech;
@@ -1042,7 +1091,7 @@ function renderTopic4(root){
   const head=document.createElement('h2');head.className='topic-subtitle';head.textContent='2. Câu hỏi & trả lời mẫu (4 câu)';root.append(head);
   const sub=document.createElement('p');sub.className='muted';sub.textContent='Giữ phần trả lời ngắn và rõ. Bấm từng nút 🔊 để nghe câu hỏi và mẫu trả lời.';root.append(sub);
   topic4.questions.forEach((item,i)=>{
-    const card=document.createElement('article');card.className='card topic-qa';card.id='topic4-qa-'+(i+1);
+    const card=document.createElement('article');card.className='card topic-qa';card.id='topic4-qa-'+(i+1);card.dataset.listenLabel='Câu '+(i+1);
     card.innerHTML=`<h3>${i+1}. ${esc(item.q)}</h3><p class="muted">${esc(item.vi)}</p><div class="speaking-answer topic-answer" contenteditable="true" role="textbox" aria-label="Câu trả lời Topic 4 số ${i+1}"></div><p class="topic-note">Nghĩa: ${esc(item.v)}</p><div class="speak-tools"><button class="listen-question" type="button">🔊 Nghe câu hỏi</button><button class="listen-answer" type="button">🔊 Nghe câu trả lời</button></div>`;
     const a=card.querySelector('.topic-answer');a.textContent=topic4Edits['q'+i]??item.a;
     a.addEventListener('input',()=>{topic4Edits['q'+i]=a.textContent;saveTopic4Edits()});
@@ -1059,6 +1108,7 @@ function renderSpeaking(){
  const nav=document.createElement('div');nav.className='speak-tabs';
  nav.innerHTML='<button id="btn-warm" type="button">Warm-up (6 câu)</button><button id="btn-topic" type="button">Bốc thăm · Topic 3</button><button id="btn-topic4" type="button">Bốc thăm · Topic 4</button>';
  root.append(nav);
+ createSpeakingVisibilityControl(root);
   const practice=document.createElement('label');
   practice.className='speaking-practice-finish';
   const doneNow=readSpeakingProgress();
@@ -1083,7 +1133,7 @@ function renderSpeaking(){
   intro.innerHTML='<h2>Warm-up (1 minute)</h2><p>Giám khảo chọn ngẫu nhiên 2–3 câu hỏi. Luyện trả lời ngắn gọn, tự nhiên.</p><div class="rubric"><span>Content: 6</span><span>Grammar: 4</span><span>Pronunciation: 5</span><span>Fluency: 5</span><span>Total: 20</span></div><p class="muted">Câu trả lời màu xanh là mẫu luyện nói. Bấm vào để chỉnh sửa thông tin thật của bạn.</p>';
   root.append(intro);
   speaking.forEach((q,i)=>{
-   const card=document.createElement('article');card.className='card';card.id='speaking'+i;
+   const card=document.createElement('article');card.className='card';card.id='speaking'+i;card.dataset.listenLabel='Câu '+(i+1);
    card.innerHTML=`<p class="question">${i+1}. ${esc(q[0])}</p><p class="muted">${esc(q[2])}</p><div class="speaking-answer" contenteditable="true" role="textbox" aria-label="Câu trả lời mẫu ${i+1}"></div>${q[3]?'<div class="speaking-note">Câu trả lời gợi ý — chỉnh theo thông tin thực tế của bạn.</div>':''}<div class="speak-tools"><button class="listen-question" type="button">🔊 Nghe câu hỏi</button><button class="listen-answer" type="button">🔊 Nghe câu trả lời</button></div>`;
    const a=card.querySelector('.speaking-answer');a.textContent=speakingEdits[i]??q[1];
    a.addEventListener('input',()=>{speakingEdits[i]=a.textContent;try{localStorage.setItem(SPEAKKEY,JSON.stringify(speakingEdits))}catch(e){}});
@@ -1097,7 +1147,7 @@ function renderSpeaking(){
  const intro=document.createElement('div');intro.className='topic-hero';
  intro.innerHTML='<h2>🎉 Bốc thăm chủ đề nói – Topic 3</h2><p><b>Describe the party that you enjoyed.</b></p><p class="muted">Mô tả bữa tiệc mà bạn yêu thích · Bài mẫu dùng từ đơn giản, câu ngắn và dễ đọc, dựa theo gợi ý ở trang cuối PDF.</p><div class="topic-tags"><span>1. Birthday party</span><span>2. Friend’s house</span><span>3. Last month</span><span>4. Ten friends</span><span>5. Food · Songs · Games</span><span>6. Cake and fun</span></div><p class="muted">Đây là tình huống mẫu để luyện thi, không phải sự kiện cá nhân đã được xác nhận. Bạn có thể sửa nội dung theo trải nghiệm thật.</p>';
  root.append(intro);
- const article=document.createElement('article');article.className='card';article.id='topic3-speech';
+ const article=document.createElement('article');article.className='card';article.id='topic3-speech';article.dataset.listenLabel='Bài nói Topic 3';
  article.innerHTML='<h3>1. Bài nói hoàn chỉnh – Easy English</h3><p class="muted">Học theo từng đoạn ngắn. Chữ màu xanh là bài mẫu; có thể bấm vào để chỉnh sửa.</p><div id="topic3-article-text" class="speaking-answer topic-main" contenteditable="true" role="textbox" aria-label="Bài nói mẫu Topic 3"></div><div class="speak-tools"><button id="topic-listen" type="button">🔊 Nghe bài nói</button><button id="topic-slow" type="button">🐢 Nghe chậm</button><button id="topic-reset" type="button">↺ Khôi phục bài mẫu</button></div><details><summary class="muted" style="cursor:pointer;margin-top:14px">Xem nghĩa tiếng Việt của bài nói</summary><div class="topic-vietnamese" id="topic3-viet"></div></details>';
  root.append(article);
  const speechEl=article.querySelector('#topic3-article-text');speechEl.textContent=topicEdits.speech??topic3.speech;
@@ -1110,7 +1160,7 @@ function renderSpeaking(){
  const head=document.createElement('h2');head.className='topic-subtitle';head.textContent='2. Câu hỏi & trả lời mẫu (6 câu)';root.append(head);
  const sub=document.createElement('p');sub.className='muted';sub.textContent='Giám khảo có thể hỏi những câu này. Học các câu trả lời xanh ngắn gọn, dễ nhớ.';root.append(sub);
  topic3.questions.forEach((item,i)=>{
-   const card=document.createElement('article');card.className='card topic-qa';card.id='topic3-qa-'+(i+1);
+   const card=document.createElement('article');card.className='card topic-qa';card.id='topic3-qa-'+(i+1);card.dataset.listenLabel='Câu '+(i+1);
    card.innerHTML=`<h3>${i+1}. ${esc(item.q)}</h3><p class="muted">${esc(item.vi)}</p><div class="speaking-answer topic-answer" contenteditable="true" role="textbox" aria-label="Câu trả lời Topic 3 số ${i+1}"></div><p class="topic-note">Nghĩa: ${esc(item.v)}</p><div class="speak-tools"><button class="listen-question" type="button">🔊 Nghe câu hỏi</button><button class="listen-answer" type="button">🔊 Nghe câu trả lời</button></div>`;
    const a=card.querySelector('.topic-answer');a.textContent=topicEdits['q'+i]??item.a;
    a.addEventListener('input',()=>{topicEdits['q'+i]=a.textContent;saveTopicEdits()});
