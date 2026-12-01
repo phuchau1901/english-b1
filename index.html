@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172b50">
-<meta name="english-b1-version" content="2026.11.30-update9-range-statistics">
+<meta name="english-b1-version" content="2026.11.30-update11-speaking-voice">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English B1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -307,6 +307,16 @@ button:focus-visible,.opt:focus-within{outline:3px solid #85b8ff;outline-offset:
  #mobile-menu-sections .mobile-submenu button .mobile-stat-badge{font-size:11px!important}
 }
 
+
+/* Speaking: selectable high-quality device voices and smoother pacing. */
+.tts-settings{display:flex;flex-wrap:wrap;align-items:end;gap:11px;padding:15px;margin:4px 0 18px;border:1px solid #bbd2ed;border-radius:13px;background:#f8fbff}
+.tts-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 200px;font-size:13px;font-weight:700;color:#28466f}
+.tts-field select{display:block;min-height:43px;max-width:100%;width:100%;border:1px solid #a8bfe0;border-radius:8px;background:#fff;color:#172b50;padding:8px 10px;font:600 15px system-ui,sans-serif}
+.tts-settings button{min-height:43px;padding:8px 12px;font-size:14px;white-space:nowrap}
+.tts-settings #tts-stop{border-color:#d4a4a4;color:#9b2424}
+.tts-info{flex:1 1 100%;font-size:12px;color:#637692;line-height:1.45}
+.tts-playing{color:#216f43;font-weight:700}
+@media(max-width:550px){.tts-settings{padding:12px;gap:8px}.tts-field{flex:1 1 100%}.tts-settings button{flex:1 1 auto}.tts-info{font-size:12px}}
 </style></head><body><header><div class="mobile-topbar"><button id="progress-open" type="button" aria-label="Mở menu phần thi và tiến độ" aria-controls="progress-sidebar" aria-expanded="false">☰</button><h1>English B1 · Luyện thi</h1></div><div id="study-progress" class="study-progress" role="group" aria-label="Thanh tiến độ luyện thi English B1">
   <div class="study-progress-heading"><strong>Tiến độ luyện thi</strong><span id="study-progress-value" aria-live="polite">0/233 mục · 0%</span></div>
   <div class="study-progress-rail" id="study-progress-rail" role="progressbar" aria-label="Tiến độ luyện tập tổng hợp" aria-valuemin="0" aria-valuemax="233" aria-valuenow="0"><div class="study-progress-fill" id="study-progress-fill"></div></div>
@@ -859,11 +869,120 @@ function saveTopic4Edits(){try{localStorage.setItem(TOPIC4_KEY,JSON.stringify(to
 let speakingSection='warm';
 let topicEdits={};try{topicEdits=JSON.parse(localStorage.getItem(TOPIC3_KEY))||{}}catch(e){}
 function saveTopicEdits(){try{localStorage.setItem(TOPIC3_KEY,JSON.stringify(topicEdits))}catch(e){}}
-function speakEnglish(t,slow=false){
- if(!('speechSynthesis' in window)){alert('Trình duyệt không hỗ trợ đọc tiếng Anh.');return}
- const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?0.67:0.85;
- window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+// Web Speech uses the voices actually available on this device.
+// Prefer clearer English voices and give learners a manual choice.
+const B1_TTS_PREF='b1_speaking_tts_preferences_v2';
+let ttsPrefs={voice:'auto',rate:'0.95'};
+try{ttsPrefs={...ttsPrefs,...JSON.parse(localStorage.getItem(B1_TTS_PREF)||'{}')}}catch(e){}
+let ttsRun=0,ttsQueue=[],ttsCurrent=null,ttsTimer=null,ttsVoices=[],ttsVoiceReady=false;
+function saveTTSPrefs(){try{localStorage.setItem(B1_TTS_PREF,JSON.stringify(ttsPrefs))}catch(e){}}
+function noteTTS(message,isPlaying=false){
+ const status=document.getElementById('tts-info');
+ if(status){status.textContent=message;status.classList.toggle('tts-playing',isPlaying)}
 }
+function englishVoices(){
+ if(!('speechSynthesis' in window))return [];
+ try{return window.speechSynthesis.getVoices().filter(v=>/^en(?:-|$)/i.test(v.lang||''));}catch(e){return []}
+}
+function voiceKey(v){return v.voiceURI||v.name+'|'+v.lang}
+function rankVoice(v){
+ const name=(v.name||'').toLowerCase(),lang=(v.lang||'').toLowerCase();
+ let score=0;
+ if(/en-us/.test(lang))score+=30;
+ else if(/en-gb|en-au/.test(lang))score+=23;
+ else score+=8;
+ if(/premium|enhanced|natural|neural|expressive/.test(name))score+=60;
+ if(/ava|samantha|allison|serena|karen|daniel|siri/.test(name))score+=20;
+ if(/novelty|bad news|good news|bubbles|boing|whisper|cellos|organ|trinoids|zarvox|bells|robot/.test(name))score-=90;
+ if(v.localService)score+=7;
+ if(v.default)score+=4;
+ return score;
+}
+function preferredVoice(){
+ const voices=ttsVoices.length?ttsVoices:englishVoices();
+ if(ttsPrefs.voice!=='auto'){
+  const chosen=voices.find(v=>voiceKey(v)===ttsPrefs.voice);
+  if(chosen)return chosen;
+ }
+ return [...voices].sort((a,b)=>rankVoice(b)-rankVoice(a))[0]||null;
+}
+function updateVoiceSelector(){
+ ttsVoices=englishVoices();
+ const selector=document.getElementById('tts-voice');if(!selector)return;
+ const former=ttsPrefs.voice;
+ selector.innerHTML='';
+ const auto=document.createElement('option');auto.value='auto';auto.textContent='Tự động – ưu tiên giọng tiếng Anh rõ';selector.append(auto);
+ const sorted=[...ttsVoices].sort((a,b)=>rankVoice(b)-rankVoice(a)||a.name.localeCompare(b.name));
+ for(const v of sorted){const opt=document.createElement('option');opt.value=voiceKey(v);opt.textContent=v.name+' ('+v.lang+')'+(v.default?' · mặc định':'');selector.append(opt)}
+ if(former==='auto'||sorted.some(v=>voiceKey(v)===former)) selector.value=former;
+ else {selector.value='auto';ttsPrefs.voice='auto';saveTTSPrefs()}
+ noteTTS(sorted.length?'Chọn giọng và bấm “Nghe thử”. Giọng phụ thuộc vào iPhone hoặc máy tính.':'Chưa tìm thấy danh sách giọng. Thử “Nghe thử” hoặc mở lại ứng dụng.');
+}
+function stopSpeaking(){
+ ttsRun++;ttsQueue=[];ttsCurrent=null;
+ if(ttsTimer){clearTimeout(ttsTimer);ttsTimer=null}
+ if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}
+ noteTTS('Đã dừng đọc.');
+}
+function speakingSegments(raw){
+ return String(raw||'').replace(/\r/g,'').split(/\n\s*\n/)
+  .flatMap(p=>p.replace(/\s*\n\s*/g,' ').match(/[^.!?]+(?:[.!?]+|$)/g)||[])
+  .map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
+}
+function speakEnglish(text,slow=false){
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+   alert('iPhone hoặc trình duyệt chưa hỗ trợ đọc giọng máy.');return;
+ }
+ const parts=speakingSegments(text);if(!parts.length)return;
+ stopSpeaking();
+ const token=ttsRun,selectedVoice=preferredVoice(),total=parts.length;
+ const speed=Math.max(.75,Math.min(1.15,Number(ttsPrefs.rate)||.95));
+ let index=0;
+ function speakNext(){
+  if(token!==ttsRun)return;
+  if(index>=total){ttsCurrent=null;noteTTS('Đã đọc xong. Bạn có thể nghe lại hoặc đổi giọng.');return}
+  const phrase=parts[index++];
+  const u=new SpeechSynthesisUtterance(phrase);u.lang=(selectedVoice&&selectedVoice.lang)||'en-US';
+  if(selectedVoice)u.voice=selectedVoice;
+  u.rate=slow?Math.min(.82,speed):speed;u.pitch=1;u.volume=1;
+  ttsCurrent=u;
+  u.onstart=()=>{if(token===ttsRun)noteTTS('Đang đọc '+index+'/'+total+(slow?' · chậm':''),true)};
+  u.onend=()=>{if(token!==ttsRun)return;ttsCurrent=null;ttsTimer=setTimeout(speakNext,90)};
+  u.onerror=ev=>{
+    if(token!==ttsRun)return;
+    const why=ev&&ev.error||'không xác định';
+    if(why==='canceled'||why==='interrupted')return;
+    ttsCurrent=null;
+    noteTTS('Không đọc được ('+why+'). Hãy chọn giọng khác và bấm Nghe thử.');
+  };
+  try{window.speechSynthesis.speak(u)}catch(e){noteTTS('Không phát được tiếng Anh. Hãy chọn giọng khác.');}
+ }
+ // Speak synchronously from the user click to satisfy iPhone playback rules.
+ speakNext();
+}
+function createTTSPanel(root){
+ const el=document.createElement('section');el.className='tts-settings';
+ el.setAttribute('aria-label','Thiết lập giọng đọc Speaking');
+ el.innerHTML='<label class="tts-field" for="tts-voice">🎙️ Giọng tiếng Anh<select id="tts-voice"><option value="auto">Tự động – giọng rõ</option></select></label>'+
+ '<label class="tts-field" for="tts-rate">Tốc độ đọc<select id="tts-rate"><option value="0.85">Dễ nghe · 0.85×</option><option value="0.95">Tự nhiên · 0.95×</option><option value="1">Bình thường · 1×</option><option value="1.1">Nhanh · 1.1×</option></select></label>'+
+ '<button id="tts-preview" type="button">▶ Nghe thử</button><button id="tts-stop" type="button">■ Dừng đọc</button>'+
+ '<div class="tts-info" id="tts-info" aria-live="polite">Chọn giọng và nghe thử để tìm giọng dễ nghe nhất.</div>';
+ root.append(el);
+ const v=el.querySelector('#tts-voice'),r=el.querySelector('#tts-rate');
+ r.value=String(ttsPrefs.rate);if(!r.value)r.value='0.95';
+ v.onchange=()=>{ttsPrefs.voice=v.value;saveTTSPrefs();stopSpeaking();noteTTS('Đã chọn giọng mới. Bấm Nghe thử để nghe.')};
+ r.onchange=()=>{ttsPrefs.rate=r.value;saveTTSPrefs();stopSpeaking();noteTTS('Đã cập nhật tốc độ đọc.')};
+ el.querySelector('#tts-preview').onclick=()=>speakEnglish('Hello! Welcome to English B1. Today, let us practice speaking together.');
+ el.querySelector('#tts-stop').onclick=stopSpeaking;
+ updateVoiceSelector();
+ // Safari can return an empty voice list on the first call.
+ if(!ttsVoiceReady && 'speechSynthesis' in window){
+  ttsVoiceReady=true;
+  if('addEventListener' in window.speechSynthesis)window.speechSynthesis.addEventListener('voiceschanged',updateVoiceSelector);
+ }
+ setTimeout(updateVoiceSelector,350);
+}
+
 function addSpeakingNav(label,element){
  const b=document.createElement('button');b.textContent=label;b.title=element.id;
  b.onclick=()=>element.scrollIntoView({behavior:'smooth',block:'start'});
@@ -917,6 +1036,7 @@ function renderSpeaking(){
     updateStudyProgress();
   });
   root.append(practice);
+  createTTSPanel(root);
   nav.querySelector('#btn-warm').classList.toggle('active',speakingSection==='warm');
  nav.querySelector('#btn-topic').classList.toggle('active',speakingSection==='topic');
   nav.querySelector('#btn-topic4').classList.toggle('active',speakingSection==='topic4');
@@ -964,7 +1084,7 @@ function renderSpeaking(){
    root.append(card);addSpeakingNav(i+1,card);
  });
 }
-function switchMode(m){mode=m;document.body.classList.remove('mode-mc','mode-wr','mode-fi','mode-tf','mode-lm','mode-sg','mode-sp');document.body.classList.add('mode-'+m);filter='all';syncListeningAudio();const sp=m==='sp';for(const el of document.querySelectorAll('.actions,.filters,footer'))el.classList.toggle('hidden',sp);$('#range-panel').classList.toggle('hidden',sp);$('#sp').classList.toggle('active',sp);if(sp)renderSpeaking();else{syncRangeUI();render()}updateStatistics();window.scrollTo({top:0,behavior:'smooth'})}$('#sp').onclick=()=>switchMode('sp');$('#mc').onclick=()=>switchMode('mc');$('#wr').onclick=()=>switchMode('wr');$('#fi').onclick=()=>switchMode('fi');$('#sg').onclick=()=>switchMode('sg');$('#tf').onclick=()=>switchMode('tf');$('#lm').onclick=()=>switchMode('lm');function submit(){if(isSubmitted())return;const left=get().filter(q=>!val(q)).length;if(left&&!confirm(`Còn ${left} câu chưa làm. Nộp bài?`))return;setSubmitted(true);filter='all';save();render();window.scrollTo({top:0,behavior:'smooth'})}$('#submit').onclick=$('#bottom').onclick=submit;$('#reset').onclick=()=>{
+function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.body.classList.remove('mode-mc','mode-wr','mode-fi','mode-tf','mode-lm','mode-sg','mode-sp');document.body.classList.add('mode-'+m);filter='all';syncListeningAudio();const sp=m==='sp';for(const el of document.querySelectorAll('.actions,.filters,footer'))el.classList.toggle('hidden',sp);$('#range-panel').classList.toggle('hidden',sp);$('#sp').classList.toggle('active',sp);if(sp)renderSpeaking();else{syncRangeUI();render()}updateStatistics();window.scrollTo({top:0,behavior:'smooth'})}$('#sp').onclick=()=>switchMode('sp');$('#mc').onclick=()=>switchMode('mc');$('#wr').onclick=()=>switchMode('wr');$('#fi').onclick=()=>switchMode('fi');$('#sg').onclick=()=>switchMode('sg');$('#tf').onclick=()=>switchMode('tf');$('#lm').onclick=()=>switchMode('lm');function submit(){if(isSubmitted())return;const left=get().filter(q=>!val(q)).length;if(left&&!confirm(`Còn ${left} câu chưa làm. Nộp bài?`))return;setSubmitted(true);filter='all';save();render();window.scrollTo({top:0,behavior:'smooth'})}$('#submit').onclick=$('#bottom').onclick=submit;$('#reset').onclick=()=>{
  if(!confirm('Áp dụng phạm vi và chế độ trộn đang chọn, đồng thời xóa đáp án của các câu trong phạm vi mới để làm lại?'))return;
  if(mode!=='sp')applyRangeSelection({scroll:false});
  get().forEach(q=>delete state.answers[q.id]);
