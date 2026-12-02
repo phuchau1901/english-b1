@@ -372,6 +372,8 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
       <button type="button" data-mobile-sub="lm:2">TEXT 2 <small>10 câu · 5 điểm</small></button>
       <button type="button" data-mobile-sub="lm:7">TEXT 7 <small>10 câu · 5 điểm</small></button>
       <button type="button" data-mobile-sub="lm:10">TEXT 10 <small>10 câu · 5 điểm</small></button>
+      <button type="button" data-mobile-sub="lm:33">TEXT 33 <small>5 câu · 2,5 điểm</small></button>
+      <button type="button" data-mobile-sub="lm:34">TEXT 34 <small>5 câu · 2,5 điểm</small></button>
     </div>
     <button type="button" data-mobile-mode="sg">Signs <span aria-hidden="true">›</span></button>
     <button type="button" class="mobile-accordion-trigger" data-expand="sp" aria-expanded="false" aria-controls="mobile-choices-sp">Speaking <span class="menu-chevron" aria-hidden="true">⌄</span></button>
@@ -401,6 +403,8 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
     <label class="fill-text-choice"><input type="radio" name="lm-text-choice" value="2" checked><span><b>TEXT 2</b><small>Memory works · 10 câu</small></span></label>
     <label class="fill-text-choice"><input type="radio" name="lm-text-choice" value="7"><span><b>TEXT 7</b><small>Adventure &amp; Exploration · 10 câu</small></span></label>
     <label class="fill-text-choice"><input type="radio" name="lm-text-choice" value="10"><span><b>TEXT 10</b><small>Work advice · 10 câu</small></span></label>
+    <label class="fill-text-choice"><input type="radio" name="lm-text-choice" value="33"><span><b>TEXT 33</b><small>Daily routine · 5 câu</small></span></label>
+    <label class="fill-text-choice"><input type="radio" name="lm-text-choice" value="34"><span><b>TEXT 34</b><small>Movie date · 5 câu</small></span></label>
   </div>
   <div class="range-inputs"><label for="range-from-number">Từ câu <input id="range-from-number" type="number" min="101" max="200" value="101"></label><label for="range-to-number">Đến câu <input id="range-to-number" type="number" min="101" max="200" value="200"></label></div>
   <div class="range-slider" id="range-slider" aria-label="Thanh trượt chọn câu từ đến"><div class="range-rail"></div><input id="range-from" type="range" min="101" max="200" value="101" aria-label="Kéo chọn câu bắt đầu"><input id="range-to" type="range" min="101" max="200" value="200" aria-label="Kéo chọn câu kết thúc"></div>
@@ -418,23 +422,30 @@ const listeningTF=[{"id":"ltf2_1","no":1,"displayNo":1,"question":"Tatiana can r
 const listeningMC2=[{"id":"lmc2_1","no":1,"question":"Chọn từ hoặc cụm từ cho chỗ trống (1) trong đoạn văn TEXT 2.","options":{"A":"history","B":"theory","C":"mystery","D":"phenomenon"},"answer":"C"},{"id":"lmc2_2","no":2,"question":"Chọn từ hoặc cụm từ cho chỗ trống (2) trong đoạn văn TEXT 2.","options":{"A":"500","B":"900","C":"100","D":"50"},"answer":"A"},{"id":"lmc2_3","no":3,"question":"Chọn từ hoặc cụm từ cho chỗ trống (3) trong đoạn văn TEXT 2.","options":{"A":"open-minded","B":"absent-minded","C":"strong-minded","D":"wrong-minded"},"answer":"B"},{"id":"lmc2_4","no":4,"question":"Chọn từ hoặc cụm từ cho chỗ trống (4) trong đoạn văn TEXT 2.","options":{"A":"to recognize","B":"to realize","C":"to clarify","D":"to memorize"},"answer":"D"},{"id":"lmc2_5","no":5,"question":"Chọn từ hoặc cụm từ cho chỗ trống (5) trong đoạn văn TEXT 2.","options":{"A":"consists","B":"exists","C":"insists","D":"emits"},"answer":"C"},{"id":"lmc2_6","no":6,"question":"Chọn từ hoặc cụm từ cho chỗ trống (6) trong đoạn văn TEXT 2.","options":{"A":"link","B":"think","C":"bring","D":"click"},"answer":"A"},{"id":"lmc2_7","no":7,"question":"Chọn từ hoặc cụm từ cho chỗ trống (7) trong đoạn văn TEXT 2.","options":{"A":"letter","B":"lecture","C":"better","D":"whatever"},"answer":"B"},{"id":"lmc2_8","no":8,"question":"Chọn từ hoặc cụm từ cho chỗ trống (8) trong đoạn văn TEXT 2.","options":{"A":"family","B":"facilities","C":"abilities","D":"variety"},"answer":"C"},{"id":"lmc2_9","no":9,"question":"Chọn từ hoặc cụm từ cho chỗ trống (9) trong đoạn văn TEXT 2.","options":{"A":"memorization","B":"visualization","C":"association","D":"modernization"},"answer":"A"},{"id":"lmc2_10","no":10,"question":"Chọn từ hoặc cụm từ cho chỗ trống (10) trong đoạn văn TEXT 2.","options":{"A":"memorizing","B":"realizing","C":"recognizing","D":"remembering"},"answer":"D"}];
 const listeningMC7=[{"id":"lmc7_1","no":11,"displayNo":1,"question":"Who is the interviewer talking to?","options":{"A":"Amundsen","B":"Shackleton","C":"Lewis","D":"Annelise"},"answer":"D","text":7},{"id":"lmc7_2","no":12,"displayNo":2,"question":"What is the topic today?","options":{"A":"Adventure and exploration","B":"Vacation and relaxation","C":"Excitement and entertainment","D":"Mountains and oceans"},"answer":"A","text":7},{"id":"lmc7_3","no":13,"displayNo":3,"question":"What hasn’t Annelise Morgan done?","options":{"A":"She has climbed mountains.","B":"She has sailed across the Pacific Ocean.","C":"She has walked across deserts.","D":"She has flown to the moon."},"answer":"D","text":7},{"id":"lmc7_4","no":14,"displayNo":4,"question":"When did she start her exploration?","options":{"A":"When she was a child.","B":"When she was six.","C":"When she was sick.","D":"When she was a sixteen."},"answer":"A","text":7},{"id":"lmc7_5","no":15,"displayNo":5,"question":"Who was she interested in?","options":{"A":"Only men explorers","B":"Only women explorers","C":"All the famous explorers","D":"Those who love explorers"},"answer":"C","text":7},{"id":"lmc7_6","no":16,"displayNo":6,"question":"Why did women explorers use to wear men’s clothing?","options":{"A":"To hide other explorers","B":"To protect themselves","C":"To disguise themselves","D":"To look stranger than others"},"answer":"C","text":7},{"id":"lmc7_7","no":17,"displayNo":7,"question":"What didn’t old explorers have?","options":{"A":"The difficulty","B":"High-tech equipment","C":"The hardship","D":"Heavy clothes"},"answer":"B","text":7},{"id":"lmc7_8","no":18,"displayNo":8,"question":"What doesn’t she mention about modern explorers?","options":{"A":"Fabric and clothes","B":"Light-weight equipment","C":"Satellite phones","D":"Slow transportation"},"answer":"D","text":7},{"id":"lmc7_9","no":19,"displayNo":9,"question":"What keeps explorers warm and dry?","options":{"A":"Fabric and clothes","B":"Fire","C":"Blankets","D":"Animal skin"},"answer":"A","text":7},{"id":"lmc7_10","no":20,"displayNo":10,"question":"What makes the exploration more impressive?","options":{"A":"High-tech","B":"Difficulties and hardship","C":"Light-weight","D":"Satellite phones"},"answer":"B","text":7}];
 const listeningMC10=[{"id":"lmc10_1","no":21,"displayNo":1,"question":"Who are Alicia and Ryan?","options":{"A":"They are the callers.","B":"They are the audience.","C":"They are the consultants.","D":"They are the viewers."},"answer":"C","text":10},{"id":"lmc10_2","no":22,"displayNo":2,"question":"Who is the first caller?","options":{"A":"Cassie","B":"Larry","C":"Ryan","D":"Mitch"},"answer":"B","text":10},{"id":"lmc10_3","no":23,"displayNo":3,"question":"What is the first question about?","options":{"A":"Personal e-mail at work","B":"Personal computer at home","C":"Personal computer at work","D":"Personal problem with the boss"},"answer":"A","text":10},{"id":"lmc10_4","no":24,"displayNo":4,"question":"The first problem is that ________.","options":{"A":"one friend doesn’t have enough work to do","B":"bosses don’t allow sending e-mail at work","C":"no friends send e-mail at work","D":"one friend keeps sending e-mail at work"},"answer":"D","text":10},{"id":"lmc10_5","no":25,"displayNo":5,"question":"Where does Cassie work?","options":{"A":"In a big office","B":"In a big shop","C":"In a big store","D":"In a big hotel"},"answer":"A","text":10},{"id":"lmc10_6","no":26,"displayNo":6,"question":"What makes Cassie uncomfortable?","options":{"A":"The atmosphere at work","B":"The gossip at work","C":"The relationship at work","D":"Her job"},"answer":"B","text":10},{"id":"lmc10_7","no":27,"displayNo":7,"question":"What does Alicia advise Cassie to do to solve the problem?","options":{"A":"To keep quiet","B":"To stay out of it","C":"To leave the office","D":"To try to do something about the problem"},"answer":"D","text":10},{"id":"lmc10_8","no":28,"displayNo":8,"question":"Why is Mitch frustrated?","options":{"A":"Because of his own son","B":"Because of his owner’s son","C":"Because of his friend’s son","D":"Because of his job"},"answer":"B","text":10},{"id":"lmc10_9","no":29,"displayNo":9,"question":"What does Alicia advise Mitch to do?","options":{"A":"To do what he wants","B":"To leave his job","C":"To look for another job","D":"To face it"},"answer":"D","text":10},{"id":"lmc10_10","no":30,"displayNo":10,"question":"What does Ryan think about Alicia’s idea?","options":{"A":"He agrees with her.","B":"He asks Mitch to leave his job.","C":"He thinks the boss is right.","D":"He doesn’t agree with her."},"answer":"A","text":10}];
+const listeningMC33=[{"id":"lmc33_1","no":31,"displayNo":1,"question":"What time does the man get up?","options":{"A":"At 5:00 a.m.","B":"At 6:00 a.m.","C":"At 7:00 a.m."},"answer":"A","text":33},{"id":"lmc33_2","no":32,"displayNo":2,"question":"What time does he get to work?","options":{"A":"At 7:00 a.m.","B":"At 8:00 a.m.","C":"At 9:00 a.m."},"answer":"B","text":33},{"id":"lmc33_3","no":33,"displayNo":3,"question":"What does he do with his family around 6:30 p.m.?","options":{"A":"They read books together.","B":"They play games.","C":"They eat dinner."},"answer":"C","text":33},{"id":"lmc33_4","no":34,"displayNo":4,"question":"What do the man and his wife do after the kids go to bed?","options":{"A":"They watch TV.","B":"They clean the house.","C":"They listen to music."},"answer":"A","text":33},{"id":"lmc33_5","no":35,"displayNo":5,"question":"What is one thing the man does NOT say about his wife?","options":{"A":"She has to take their children to school.","B":"She helps the kids with their homework.","C":"She goes shopping for food."},"answer":"B","text":33}];
+const listeningMC34=[{"id":"lmc34_1","no":36,"displayNo":1,"question":"What kind of movie is the girl going to see on her date?","options":{"A":"Horror","B":"Romance","C":"Science fiction"},"answer":"C","text":34},{"id":"lmc34_2","no":37,"displayNo":2,"question":"At what theater is the movie playing?","options":{"A":"Central Palace","B":"Campus Plaza","C":"Common Plex"},"answer":"B","text":34},{"id":"lmc34_3","no":38,"displayNo":3,"question":"How is the girl getting to the movie?","options":{"A":"She is getting a ride with her brother.","B":"Her date is coming to pick her up.","C":"She is going by bus and will meet her date there."},"answer":"B","text":34},{"id":"lmc34_4","no":39,"displayNo":4,"question":"What time does the movie begin?","options":{"A":"7:30 p.m.","B":"8:00 p.m.","C":"8:30 p.m."},"answer":"A","text":34},{"id":"lmc34_5","no":40,"displayNo":5,"question":"What time does she have to be home?","options":{"A":"10:00 p.m.","B":"10:30 p.m.","C":"11:00 p.m."},"answer":"C","text":34}];
+// Five independent Multiple Choice TEXTs; 33/34 have only 5 questions and 3 options.
+const LM_SPECS=[{text:2,from:1,length:10},{text:7,from:11,length:10},{text:10,from:21,length:10},{text:33,from:31,length:5},{text:34,from:36,length:5}];
+const lmByText=n=>LM_SPECS.find(s=>s.text===Number(n))||LM_SPECS[0];
+const lmByFrom=n=>[...LM_SPECS].reverse().find(s=>Number(n)>=s.from)||LM_SPECS[0];
+const lmAll=()=>[...listeningMC2,...listeningMC7,...listeningMC10,...listeningMC33,...listeningMC34];
 const listeningMC2Passage=["Now here's an interesting story about the [[1]] of how memory works... or doesn't work.","Give Tatiana Cooley 100 faces and names to memorize and she can remember 70 of them 15 minutes later. Give her 4,000 numbers or [[2]] words and she'll repeat them better than most people. It's the same with a 54-line poem. So, why does Tatiana Cooley need sticky notes?","She says she's incredibly [[3]]! She recently defeated 16 challengers to keep her memory champion title, but when asked how many brothers and sisters she has, she replied, \"Six...er...seven...er six.\"","She keeps a daily To Do list and says she \"lives by reminder notes.\" According to Tatiana, the ability [[4]] things is different from remembering things on a daily basis. She says her memorizing is \"not on the same level as remembering to call people.\"","Tatiana [[5]] that she is not unique. She believes that anybody can train their mind to memorize. She uses two techniques: visualization and association. For visualization, she looks at material and mentally photographs it. For association, she makes up a story to [[6]] random numbers and words.","Tatiana noticed that her ability to memorize was better than average when she was studying in college. She found that taking [[7]] notes was enough to prepare for tests. She didn't have to do anything else.","Tatiana gives credit for her [[8]] to her mother and father. They only allowed her to watch news and educational programs on TV when she was growing up. They played games to help her memory and encouraged her to read and learn languages. She reads in Portuguese, Spanish, and French. She thinks [[9]] is fun. She says, \"I've always loved to learn. I've been like a sponge my whole life.\"","So, there you go, folks, it's reassuring to know that even a memory champion needs a little help [[10]] everyday things sometimes. And, our next story is..."];
 const KEY='b1_practice_101_200_51_80_blank_v2';let state={answers:{},submitted:{mc:false,wr:false,fi:false,sg:false}};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.answers&&s.submitted)state=s;else{const prev=JSON.parse(localStorage.getItem('b1_practice_101_200_51_80_v1'));if(prev&&prev.answers){for(const q of mc)if(prev.answers[q.id])state.answers[q.id]=prev.answers[q.id];state.submitted.mc=!!prev.submitted?.mc}else{const old=JSON.parse(localStorage.getItem('english_b1_101_160_answers_v1'));if(old&&typeof old==='object')state.answers=old}}}catch(e){}state.submitted.sg=!!state.submitted.sg;state.submitted.lm=!!state.submitted.lm;state.submitted.tf=!!state.submitted.tf;
 // Old answers and unrelated quiz progress remain saved under the existing storage key.
-let mode='mc',filter='all',statsReady=false;const $=s=>document.querySelector(s),bank=()=>mode==='mc'?mc:mode==='wr'?wr:mode==='sg'?sg:mode==='tf'?listeningTF:mode==='lm'?[...listeningMC2,...listeningMC7,...listeningMC10]:fi;
+let mode='mc',filter='all',statsReady=false;const $=s=>document.querySelector(s),bank=()=>mode==='mc'?mc:mode==='wr'?wr:mode==='sg'?sg:mode==='tf'?listeningTF:mode==='lm'?lmAll():fi;
 const num=q=>Number.isInteger(q.no)?q.no:Number(String(q.id).replace(/\D/g,''));
 const displayNo=q=>q.displayNo||num(q);
 const isChoiceMode=()=>['mc','sg','tf','lm'].includes(mode);
 const RANGE_KEY='b1_range_shuffle_by_section_v1';let selections={};try{const saved=JSON.parse(localStorage.getItem(RANGE_KEY));if(saved&&typeof saved==='object')selections=saved}catch(e){}
-function bankFor(m){return m==='mc'?mc:m==='wr'?wr:m==='sg'?sg:m==='tf'?listeningTF:m==='lm'?[...listeningMC2,...listeningMC7,...listeningMC10]:fi}
+function bankFor(m){return m==='mc'?mc:m==='wr'?wr:m==='sg'?sg:m==='tf'?listeningTF:m==='lm'?lmAll():fi}
 function bounds(m){const a=bankFor(m).map(num);return [Math.min(...a),Math.max(...a)]}
 function settings(m){
   const [min,max]=bounds(m),raw=selections[m]||{};
   // Fill is always one complete ten-word passage; migrate any old numeric window to its text.
   if(m==='tf'){const from=Number(raw.from);const start=from>=26?26:from>=21?21:from>=11?11:1;return {from:start,to:start+(start>=21?4:9),shuffle:false,order:[]}}
   if(m==='lm'){
-    const start=Number(raw.from)>=21?21:Number(raw.from)>=11?11:1;
-    return {from:start,to:start+9,shuffle:!!raw.shuffle,order:Array.isArray(raw.order)?raw.order:[],shuffleAnswers:!!raw.shuffleAnswers,answerOrders:raw.answerOrders&&typeof raw.answerOrders==='object'&&!Array.isArray(raw.answerOrders)?raw.answerOrders:{}};
+    const spec=lmByFrom(raw.from);
+    return {from:spec.from,to:spec.from+spec.length-1,shuffle:!!raw.shuffle,order:Array.isArray(raw.order)?raw.order:[],shuffleAnswers:!!raw.shuffleAnswers,answerOrders:raw.answerOrders&&typeof raw.answerOrders==='object'&&!Array.isArray(raw.answerOrders)?raw.answerOrders:{}};
   }
   if(m==='fi'){
     const start=Number(raw.from)>=21?21:Number(raw.from)>=11?11:1;
@@ -445,7 +456,7 @@ function settings(m){
 function fillTextNumber(start){return start>=21?18:start>=11?17:3}
 function currentFillText(){return fillTextNumber(settings('fi').from)}
 function currentTFText(){const from=settings('tf').from;return from>=26?55:from>=21?54:from>=11?18:2}
-function currentLMText(){const start=settings('lm').from;return start>=21?10:start>=11?7:2}
+function currentLMText(){return lmByFrom(settings('lm').from).text}
 function randomize(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 // Store the shuffle as displayed-label -> ORIGINAL option key. Existing saved answers stay valid.
 const canShuffleAnswers=m=>['mc','sg','lm'].includes(m);
@@ -498,7 +509,7 @@ if(!state.tfSubmitted || typeof state.tfSubmitted!=='object'){
   save();
 }
 if(!state.lmSubmitted||typeof state.lmSubmitted!=='object'){
-  state.lmSubmitted={'2':!!state.submitted.lm,'7':false,'10':false};
+  state.lmSubmitted={'2':!!state.submitted.lm,'7':false,'10':false,'33':false,'34':false};
   save();
 }
 function isSubmitted(){return mode==='fi'?!!state.fillSubmitted[String(currentFillText())]:mode==='tf'?!!state.tfSubmitted[String(currentTFText())]:mode==='lm'?!!state.lmSubmitted[String(currentLMText())]:!!state.submitted[mode]}
@@ -508,7 +519,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function norm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\b(don't|doesn't|didn't|won't|wouldn't|couldn't|isn't|wasn't|weren't|i'm|i'll|i've)\b/g,x=>({"don't":"do not","doesn't":"does not","didn't":"did not","won't":"will not","wouldn't":"would not","couldn't":"could not","isn't":"is not","wasn't":"was not","weren't":"were not","i'm":"i am","i'll":"i will","i've":"i have"}[x])).replace(/[–—-]/g,' ').replace(/[.,!?;:'"…]/g,'').replace(/\s+/g,' ').trim()}
 function val(q){return String(state.answers[q.id]||'').trim()}function correct(q){return isChoiceMode()?val(q)===q.answer:q.answer.some(a=>norm(a)===norm(val(q)))}
 
-// Tổng quan: 100 trắc nghiệm + 30 viết lại + 30 điền từ + 60 Listening (30 True/False + 30 Multiple Choice) + 40 Signs.
+// Tổng quan: 100 trắc nghiệm + 30 viết lại + 30 điền từ + 70 Listening (30 True/False + 40 Multiple Choice) + 40 Signs.
 // Speaking có 3 bài tự đánh dấu hoàn thành; xem bài không tự tính là đã luyện.
 const STUDY_SPEAKING_KEY='english_b1_speaking_practice_done_v1';
 function readSpeakingProgress(){
@@ -556,9 +567,9 @@ const STAT_SECTIONS=[
 function statsFor(section, overrideStart){
   const c=settings(section);
   const from=overrideStart===undefined?c.from:overrideStart;
-  const to=overrideStart===undefined?c.to:overrideStart+(section==='tf'&&overrideStart>=21?4:9);
+  const to=overrideStart===undefined?c.to:overrideStart+(section==='tf'&&overrideStart>=21?4:section==='lm'?lmByFrom(overrideStart).length-1:9);
   const list=bankFor(section).filter(q=>num(q)>=from&&num(q)<=to);
-  const text=section==='fi'?(from>=21?18:from>=11?17:3):section==='tf'?(from>=26?55:from>=21?54:from>=11?18:2):section==='lm'?(from>=21?10:from>=11?7:2):null;
+  const text=section==='fi'?(from>=21?18:from>=11?17:3):section==='tf'?(from>=26?55:from>=21?54:from>=11?18:2):section==='lm'?lmByFrom(from).text:null;
   const submitted=section==='fi'?!!state.fillSubmitted?.[String(text)]:section==='tf'?!!state.tfSubmitted?.[String(text)]:section==='lm'?!!state.lmSubmitted?.[String(text)]:!!state.submitted[section];
   const answered=list.reduce((n,q)=>n+(String(state.answers[q.id]??'').trim()?1:0),0);
   const choice=['mc','tf','lm','sg'].includes(section);
@@ -580,7 +591,7 @@ function updateStatistics(){
   const answered=rows.reduce((n,x)=>n+x.answered,0);
   const earned=graded.reduce((n,x)=>n+x.right*x.weight,0);
   const maximum=rows.reduce((n,x)=>n+x.total*x.weight,0);
-  const extras={fi:[statsFor('fi',1),statsFor('fi',11),statsFor('fi',21)],tf:[statsFor('tf',1),statsFor('tf',11),statsFor('tf',21),statsFor('tf',26)],lm:[statsFor('lm',1),statsFor('lm',11),statsFor('lm',21)]};
+  const extras={fi:[statsFor('fi',1),statsFor('fi',11),statsFor('fi',21)],tf:[statsFor('tf',1),statsFor('tf',11),statsFor('tf',21),statsFor('tf',26)],lm:LM_SPECS.map(t=>statsFor('lm',t.from))};
   const body=document.getElementById('stats-rows');
   if(body){
     body.innerHTML=rows.map(row=>{
@@ -621,7 +632,7 @@ function updateStatistics(){
   for(const [i,from] of [[2,1],[18,11],[54,21],[55,26]]){
     const x=statsFor('tf',from);badge(document.querySelector(`[data-mobile-sub="tf:${i}"]`),shortStat(x),x.submitted);
   }
-  for(const [t,from] of [[2,1],[7,11],[10,21]]){const x=statsFor('lm',from);badge(document.querySelector(`[data-mobile-sub="lm:${t}"]`),shortStat(x),x.submitted);}
+  for(const {text,from} of LM_SPECS){const x=statsFor('lm',from);badge(document.querySelector(`[data-mobile-sub="lm:${text}"]`),shortStat(x),x.submitted);}
   badge(document.querySelector('[data-expand="sp"]'),speakingDone+'/3',speakingDone===3);
   badge(document.querySelector('[data-mobile-sub="sp:warm"]'),speaking.warm===true?'✓ Xong':'Chưa xong',speaking.warm===true);
   badge(document.querySelector('[data-mobile-sub="sp:topic"]'),speaking.topic===true?'✓ Xong':'Chưa xong',speaking.topic===true);
@@ -647,7 +658,7 @@ function updateStatistics(){
 function refresh(){const list=get(),done=list.filter(q=>val(q)).length,sub=isSubmitted(),right=list.filter(q=>correct(q)).length;$('#status').textContent=`${done}/${list.length} đã làm · ${list.length-done} chưa làm`;$('#bar').style.width=(list.length?100*done/list.length:0)+'%';$('#submit').disabled=$('#bottom').disabled=sub;for(const q of list){const b=document.getElementById('n'+q.id);if(b)b.className=sub?(correct(q)?'right':'wrong'):val(q)?'done':''}const r=$('#result');r.classList.toggle('hidden',!sub);if(sub)r.innerHTML=`<strong>${right}/${list.length}</strong> ${isChoiceMode()?'câu đúng':'câu khớp đáp án mẫu'} · ${(right/list.length*100).toFixed(1)}%<div>${list.length-done} chưa làm · ${done-right} ${isChoiceMode()?'sai':'chưa khớp'}</div>${(mode==='tf'||mode==='lm')?`<p class="muted"><b>Điểm quy đổi: ${(right*0.5).toLocaleString('vi-VN',{maximumFractionDigits:1})}/${(list.length*0.5).toLocaleString('vi-VN',{maximumFractionDigits:1})}</b> · Mỗi câu đúng được 0,5 điểm.</p>`:''}${mode==='wr'?'<p class="muted">Chỉ chấm phần điền vào chỗ trống theo đáp án mẫu, bỏ qua hoa/thường, dấu câu thông thường và một số dạng viết tắt. Cách điền khác nhưng đúng ngữ pháp có thể cần tự kiểm tra. <b>Sau khi nộp, bạn vẫn có thể nhập hoặc sửa ô trống để luyện tập; điểm và màu đúng/sai cập nhật ngay.</b></p>':''}`;applyFilter()}
 function applyFilter(){if(mode==='fi'){for(const q of get()){const e=document.getElementById('wrap'+q.id);if(e)e.classList.toggle('fill-dim',!(filter==='all'||filter==='blank'&&!val(q)||filter==='wrong'&&isSubmitted()&&!correct(q)))}document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===filter);b.disabled=b.dataset.filter==='wrong'&&!isSubmitted()});return}for(const q of get()){const el=document.getElementById('q'+q.id);if(el)el.classList.toggle('hidden',!(filter==='all'||filter==='blank'&&!val(q)||filter==='wrong'&&isSubmitted()&&!correct(q)))}document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===filter);b.disabled=b.dataset.filter==='wrong'&&!isSubmitted()})}
 // Hai file MP3 đính kèm của người học được nhúng trực tiếp vào HTML (offline).
-const LISTENING_AUDIO_DATA = {'2':'./listening-text2.mp3','18':'./listening-text18.mp3','54':'./listening-text54.mp3','55':'./listening-text55.mp3','7':'./listening-text7.mp3','10':'./listening-text10.mp3'};
+const LISTENING_AUDIO_DATA = {'2':'./listening-text2.mp3','18':'./listening-text18.mp3','54':'./listening-text54.mp3','55':'./listening-text55.mp3','7':'./listening-text7.mp3','10':'./listening-text10.mp3','33':'./listening-text33.mp3','34':'./listening-text34.mp3'};
 let listeningTrackLoaded=null;
 function syncListeningAudio() {
   const player=document.getElementById('listening-audio');
@@ -655,10 +666,10 @@ function syncListeningAudio() {
   const track=mode==='tf'?String(currentTFText()):mode==='lm'?String(currentLMText()):null;
   panel.classList.toggle('hidden',!track);
   if(!track){player.pause();return}
-  document.getElementById('listening-track-title').textContent=track==='7'?'🎧 Audio Test 7 · Adventure & Exploration':track==='10'?'🎧 Audio TEXT 10 · Work Advice':'🎧 Bài nghe Listening – TEXT '+track;
-  document.getElementById('listening-track-length').textContent=track==='2'?'2:40 phút':track==='7'?'2:42 phút':track==='10'?'3:45 phút':track==='54'?'0:44 phút':track==='55'?'0:43 phút':'1:46 phút';
+  document.getElementById('listening-track-title').textContent=track==='7'?'🎧 Audio Test 7 · Adventure & Exploration':track==='10'?'🎧 Audio TEXT 10 · Work Advice':track==='33'?'🎧 Audio TEXT 33 · Daily routine':track==='34'?'🎧 Audio TEXT 34 · Movie date':'🎧 Bài nghe Listening – TEXT '+track;
+  document.getElementById('listening-track-length').textContent=track==='2'?'2:40 phút':track==='7'?'2:42 phút':track==='10'?'3:45 phút':track==='33'?'1:18 phút':track==='34'?'1:16 phút':track==='54'?'0:44 phút':track==='55'?'0:43 phút':'1:46 phút';
   const leadAudio=panel.querySelector('.audio-heading p');
-  if(leadAudio)leadAudio.textContent=track==='7'?'Nghe bài phỏng vấn Annelise Morgan về khám phá và phiêu lưu, sau đó chọn A/B/C/D cho 10 câu hỏi.':track==='10'?'Nghe đoạn hội thoại về công việc của Alicia, Ryan và ba người gọi Larry, Cassie, Mitch, rồi chọn đáp án cho 10 câu hỏi bên dưới.':'Nghe trực tiếp đoạn MP3 đã gửi, sau đó trả lời câu hỏi bên dưới.';
+  if(leadAudio)leadAudio.textContent=track==='7'?'Nghe bài phỏng vấn Annelise Morgan về khám phá và phiêu lưu, sau đó chọn A/B/C/D cho 10 câu hỏi.':track==='10'?'Nghe đoạn hội thoại về công việc của Alicia, Ryan và ba người gọi Larry, Cassie, Mitch, rồi chọn đáp án cho 10 câu hỏi bên dưới.':track==='33'?'Nghe về lịch sinh hoạt hằng ngày rồi chọn A/B/C cho 5 câu.':track==='34'?'Nghe cuộc trò chuyện về một buổi hẹn xem phim rồi chọn A/B/C cho 5 câu.':'Nghe trực tiếp đoạn MP3 đã gửi, sau đó trả lời câu hỏi bên dưới.';
   if(listeningTrackLoaded!==track){
     player.pause();player.preload="none";player.src=LISTENING_AUDIO_DATA[track];
     listeningTrackLoaded=track;
@@ -728,8 +739,9 @@ $('#questions').innerHTML=lead;$('#nav').innerHTML='';for(const q of list){const
 function updateRangeDisplay(){
  if(mode==='lm'){
    const picked=document.querySelector('input[name="lm-text-choice"]:checked')?.value||String(currentLMText());
-   $('#range-draft-count').textContent=`TEXT ${picked} · 10 câu`;
-   $('#range-current').textContent=`Đang làm: Multiple Choice TEXT ${currentLMText()} (10 câu, 5 điểm)`;
+   const proposed=lmByText(picked),active=lmByText(currentLMText());
+   $('#range-draft-count').textContent=`TEXT ${proposed.text} · ${proposed.length} câu`;
+   $('#range-current').textContent=`Đang làm: Multiple Choice TEXT ${active.text} (${active.length} câu, ${scoreText(active.length*0.5)} điểm)`;
    return;
  }
  if(mode==='tf'){
@@ -762,6 +774,9 @@ function syncRangeUI(){
    if(selected)selected.checked=true;
    $('#shuffle-toggle').checked=settings('lm').shuffle;
    $('#shuffle-answers-toggle').checked=settings('lm').shuffleAnswers;
+   const label=$('#range-shuffle-answers-label');
+   const textNode=[...label.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);
+   if(textNode)textNode.textContent=lmByText(currentLMText()).text>=33?' Trộn đáp án A/B/C':' Trộn đáp án A/B/C/D';
    updateRangeDisplay();return;
  }
  if(isTF){
@@ -783,7 +798,7 @@ function applyRangeSelection({scroll=true}={}){
  if(mode==='sp')return;
  if(mode==='lm'){
    const which=document.querySelector('input[name="lm-text-choice"]:checked')?.value||String(currentLMText());
-   const from=which==='10'?21:which==='7'?11:1,to=from+9,prev=settings('lm');
+   const spec=lmByText(which),from=spec.from,to=from+spec.length-1,prev=settings('lm');
    const shuffle=$('#shuffle-toggle').checked,shuffleAnswers=$('#shuffle-answers-toggle').checked;
    const qs=bankFor('lm').filter(q=>num(q)>=from&&num(q)<=to);
    const answerOrders=shuffleAnswers?{...prev.answerOrders}:{};
@@ -1343,9 +1358,9 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
       const from=which==='55'?26:which==='54'?21:which==='18'?11:1;
       selections.tf={from,to:from+(from>=21?4:9),shuffle:false,order:[]};saveRange();
       switchMode('tf');
-    }else if(section==='lm'&&['2','7','10'].includes(which)){
-       const prev=settings('lm'),from=which==='10'?21:which==='7'?11:1;
-       selections.lm={...prev,from,to:from+9,order:[]};saveRange();
+    }else if(section==='lm'&&LM_SPECS.some(item=>String(item.text)===which)){
+       const prev=settings('lm'),spec=lmByText(which),from=spec.from;
+       selections.lm={...prev,from,to:from+spec.length-1,order:[]};saveRange();
        switchMode('lm');
    }else if(section==='sp'&&['warm','topic','topic4'].includes(which)){
       speakingSection=which;
