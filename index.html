@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172b50">
-<meta name="english-b1-version" content="2026.12.03-cloze-8-17-19-20">
+<meta name="english-b1-version" content="2026.12.03-reading-16-22-24-25">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English B1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -336,9 +336,12 @@ body.mode-sp.speaking-listen-only #questions article.card{padding-top:16px;paddi
 .cloze-reading{background:#fff;line-height:1.85}.cloze-reading h2{font-size:20px;margin:0 0 10px;color:#1d355a}.cloze-reading p{font-size:16px;margin:10px 0}.cloze-blank{display:inline-block;color:#2159b9;font-weight:800;text-decoration:none;border-bottom:2px solid #3b6dca;padding:0 4px;white-space:nowrap}.cloze-blank:focus-visible{outline:2px solid #2859c5;outline-offset:3px}.cl-text-range{grid-template-columns:repeat(2,minmax(0,1fr))}
 body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-top:0}
 @media(max-width:720px){.speaking-visibility-toolbar{padding:10px 11px}.speaking-visibility-toolbar button{width:100%}.speaking-visibility-toolbar .speaking-visibility-note{font-size:12px}}
+
+.reading-source{margin:8px 0 14px;color:#526987;font-size:14px;line-height:1.6}.reading-source a{color:#2859c5;font-weight:700;text-underline-offset:3px}.reading-title{font-size:18px;margin:0 0 5px;color:#203a62}
+@media(max-width:720px){#rd-text-range{display:none!important}}
 </style></head><body><header><div class="mobile-topbar"><button id="progress-open" type="button" aria-label="Mở menu phần thi và tiến độ" aria-controls="progress-sidebar" aria-expanded="false">☰</button><h1>English B1 · Luyện thi</h1></div><div id="study-progress" class="study-progress" role="group" aria-label="Thanh tiến độ luyện thi English B1">
-  <div class="study-progress-heading"><strong>Tiến độ luyện thi</strong><span id="study-progress-value" aria-live="polite">0/263 mục · 0%</span></div>
-  <div class="study-progress-rail" id="study-progress-rail" role="progressbar" aria-label="Tiến độ luyện tập tổng hợp" aria-valuemin="0" aria-valuemax="263" aria-valuenow="0"><div class="study-progress-fill" id="study-progress-fill"></div></div>
+  <div class="study-progress-heading"><strong>Tiến độ luyện thi</strong><span id="study-progress-value" aria-live="polite">0/334 mục · 0%</span></div>
+  <div class="study-progress-rail" id="study-progress-rail" role="progressbar" aria-label="Tiến độ luyện tập tổng hợp" aria-valuemin="0" aria-valuemax="334" aria-valuenow="0"><div class="study-progress-fill" id="study-progress-fill"></div></div>
   <div class="study-progress-groups" id="study-progress-groups" aria-label="Tiến độ từng phần"></div>
 </div></header>
 <div class="stats-toggle-area"><button id="stats-toggle" class="stats-toggle-button" type="button" aria-expanded="false" aria-controls="stats-dashboard">📊 Thống kê đúng / tổng theo phạm vi đã áp dụng <span aria-hidden="true">▾</span></button></div>
@@ -347,7 +350,7 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
   <p class="stats-desc">Dựa trên <b>phạm vi đã áp dụng</b> của mỗi phần. TEXT được chọn tính một lần trong tổng kết. Chỉ hiện số đúng sau khi nộp bài.</p>
   <table class="stats-table"><thead><tr><th>Phần luyện thi</th><th>Phạm vi / TEXT</th><th>Đã trả lời</th><th>Đúng / tổng</th><th>Điểm luyện tập</th></tr></thead><tbody id="stats-rows"></tbody><tfoot id="stats-foot"></tfoot></table>
   <div class="stats-totals" id="stats-totals" aria-live="polite"></div>
-  <p class="stats-note">Điểm luyện tập tính theo số câu trong phạm vi chọn: Ngữ pháp, Signs, Điền từ 1 điểm/câu; Viết lại câu 2 điểm/câu; Listening 0,5 điểm/câu. Đây <b>không phải điểm thi B1 trên thang 100</b>. Speaking đánh dấu hoàn thành thủ công, không chấm điểm.</p>
+  <p class="stats-note">Điểm luyện tập tính theo số câu trong phạm vi chọn: Ngữ pháp, Signs, Điền từ, Cloze Text, Reading Comprehension 1 điểm/câu; Viết lại câu 2 điểm/câu; Listening 0,5 điểm/câu. Đây <b>không phải điểm thi B1 trên thang 100</b>. Speaking đánh dấu hoàn thành thủ công, không chấm điểm.</p>
 </section><button id="sidebar-scrim" type="button" aria-label="Đóng menu Tiến độ làm bài" tabindex="-1"></button><main><aside id="progress-sidebar" aria-label="Menu phần thi và Tiến độ làm bài">
 <div id="mobile-menu-sections" class="mobile-menu-sections" aria-label="Chọn phần thi">
   <div class="progress-drawer-title"><h3>Chọn phần thi</h3><button id="menu-close" type="button" aria-label="Đóng menu">×</button></div>
@@ -367,6 +370,13 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
       <button type="button" data-mobile-sub="cl:17">TEXT 17 <small>The History of Shoes</small></button>
       <button type="button" data-mobile-sub="cl:19">TEXT 19 <small>Grass</small></button>
       <button type="button" data-mobile-sub="cl:20">TEXT 20 <small>Honey</small></button>
+    </div>
+    <button type="button" class="mobile-accordion-trigger" data-expand="rd" aria-expanded="false" aria-controls="mobile-choices-rd">Reading Comprehension <span class="menu-chevron" aria-hidden="true">⌄</span></button>
+    <div class="mobile-submenu" id="mobile-choices-rd" hidden>
+      <button type="button" data-mobile-sub="rd:16">TEXT 16 <small>Giving Back to the People</small></button>
+      <button type="button" data-mobile-sub="rd:22">TEXT 22 <small>Basketball Player</small></button>
+      <button type="button" data-mobile-sub="rd:24">TEXT 24 <small>My Canadian Trip</small></button>
+      <button type="button" data-mobile-sub="rd:25">TEXT 25 <small>Starting His Own Business</small></button>
     </div>
     <button type="button" class="mobile-accordion-trigger" data-expand="tf" aria-expanded="false" aria-controls="mobile-choices-tf">Listening True/False <span class="menu-chevron" aria-hidden="true">⌄</span></button>
     <div class="mobile-submenu" id="mobile-choices-tf" hidden>
@@ -394,7 +404,7 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
   </nav>
   <button type="button" id="mobile-statistics-button">📊 Xem thống kê kết quả các phần</button>
 </div>
-<div id="mobile-progress-screen"><div class="progress-drawer-title"><button id="progress-back" type="button" aria-label="Quay lại chọn phần thi">← Quay lại</button><h3>Tiến độ làm bài</h3><button id="progress-close" type="button" aria-label="Đóng menu">×</button></div><div id="status"></div><div class="track"><div class="fill" id="bar"></div></div><div id="nav"></div><p class="muted">Chọn số câu để di chuyển nhanh. Bài làm được lưu trên trình duyệt.</p><div class="actions sidebar-actions"><button class="primary" id="submit">Nộp phần này</button><button id="reset">Làm lại phần này</button></div></div></aside><section><div class="tabs"><button id="mc" class="active">Trắc nghiệm</button><button id="wr">Viết lại câu</button><button id="fi">Fill in the blanks</button><button id="cl">Cloze Text</button><button id="tf">Listening True/False</button><button id="lm">Multiple Choice</button><button id="sg">Signs</button><button id="sp">Speaking</button></div>
+<div id="mobile-progress-screen"><div class="progress-drawer-title"><button id="progress-back" type="button" aria-label="Quay lại chọn phần thi">← Quay lại</button><h3>Tiến độ làm bài</h3><button id="progress-close" type="button" aria-label="Đóng menu">×</button></div><div id="status"></div><div class="track"><div class="fill" id="bar"></div></div><div id="nav"></div><p class="muted">Chọn số câu để di chuyển nhanh. Bài làm được lưu trên trình duyệt.</p><div class="actions sidebar-actions"><button class="primary" id="submit">Nộp phần này</button><button id="reset">Làm lại phần này</button></div></div></aside><section><div class="tabs"><button id="mc" class="active">Trắc nghiệm</button><button id="wr">Viết lại câu</button><button id="fi">Fill in the blanks</button><button id="cl">Cloze Text</button><button id="rd">Reading Comprehension</button><button id="tf">Listening True/False</button><button id="lm">Multiple Choice</button><button id="sg">Signs</button><button id="sp">Speaking</button></div>
 <div id="range-panel" class="range-panel">
   <div class="range-heading"><h2>Chọn phạm vi câu hỏi</h2><span class="range-chosen" id="range-draft-count">100 câu</span></div>
   <div class="fill-text-range hidden" id="fill-text-range" role="group" aria-label="Chọn bài Fill in the blanks">
@@ -407,6 +417,12 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
     <label class="fill-text-choice"><input type="radio" name="cl-text-choice" value="17"><span><b>TEXT 17</b><small>10 câu · 10 điểm</small></span></label>
     <label class="fill-text-choice"><input type="radio" name="cl-text-choice" value="19"><span><b>TEXT 19</b><small>10 câu · 10 điểm</small></span></label>
     <label class="fill-text-choice"><input type="radio" name="cl-text-choice" value="20"><span><b>TEXT 20</b><small>10 câu · 10 điểm</small></span></label>
+  </div>
+  <div class="fill-text-range cl-text-range hidden" id="rd-text-range" role="group" aria-label="Chọn bài Reading Comprehension">
+    <label class="fill-text-choice"><input type="radio" name="rd-text-choice" value="16" checked><span><b>TEXT 16</b><small>Giving Back to the People</small></span></label>
+    <label class="fill-text-choice"><input type="radio" name="rd-text-choice" value="22"><span><b>TEXT 22</b><small>Basketball Player</small></span></label>
+    <label class="fill-text-choice"><input type="radio" name="rd-text-choice" value="24"><span><b>TEXT 24</b><small>My Canadian Trip</small></span></label>
+    <label class="fill-text-choice"><input type="radio" name="rd-text-choice" value="25"><span><b>TEXT 25</b><small>Starting His Own Business</small></span></label>
   </div>
   <div class="fill-text-range tf-text-range hidden" id="tf-text-range" role="group" aria-label="Chọn bài Listening True False">
     <label class="fill-text-choice"><input type="radio" name="tf-text-choice" value="2" checked><span><b>TEXT 2</b><small>10 câu · 5 điểm</small></span></label>
@@ -447,16 +463,20 @@ const lmAll=()=>[...listeningMC2,...listeningMC7,...listeningMC10,...listeningMC
 const listeningMC2Passage=["Now here's an interesting story about the [[1]] of how memory works... or doesn't work.","Give Tatiana Cooley 100 faces and names to memorize and she can remember 70 of them 15 minutes later. Give her 4,000 numbers or [[2]] words and she'll repeat them better than most people. It's the same with a 54-line poem. So, why does Tatiana Cooley need sticky notes?","She says she's incredibly [[3]]! She recently defeated 16 challengers to keep her memory champion title, but when asked how many brothers and sisters she has, she replied, \"Six...er...seven...er six.\"","She keeps a daily To Do list and says she \"lives by reminder notes.\" According to Tatiana, the ability [[4]] things is different from remembering things on a daily basis. She says her memorizing is \"not on the same level as remembering to call people.\"","Tatiana [[5]] that she is not unique. She believes that anybody can train their mind to memorize. She uses two techniques: visualization and association. For visualization, she looks at material and mentally photographs it. For association, she makes up a story to [[6]] random numbers and words.","Tatiana noticed that her ability to memorize was better than average when she was studying in college. She found that taking [[7]] notes was enough to prepare for tests. She didn't have to do anything else.","Tatiana gives credit for her [[8]] to her mother and father. They only allowed her to watch news and educational programs on TV when she was growing up. They played games to help her memory and encouraged her to read and learn languages. She reads in Portuguese, Spanish, and French. She thinks [[9]] is fun. She says, \"I've always loved to learn. I've been like a sponge my whole life.\"","So, there you go, folks, it's reassuring to know that even a memory champion needs a little help [[10]] everyday things sometimes. And, our next story is..."];
 const CLOZE_TEXTS=[{"text":8,"title":"The driest place on Earth","passage":"The Atacama Desert in Chile is known as the driest place on Earth. It is almost 1,000 kilometers [[1]] length, lying between the Pacific Ocean and the Andes mountains. Under a centimeter of rain [[2]] annually, and the center is so dry [[3]] scientists have never recorded [[4]] rain there.\n\nOver a million people [[5]] live in the Atacama today. Most live on the coast, which is also home to teams of astronomers who are there to [[6]] advantage of the clear skies. In the north, farmers grow tomatoes with water they have collected from underground rocks. However, for [[7]] who have their farms on higher ground, the water comes from melting snow.\n\nPeople generally seem to [[8]] knowledge about what the desert has to offer, but in [[9]], there is plenty to do – from seeing the amazing natural sights to playing golf, one of the more recent activities [[10]] tourists to the region.","from":1},{"text":17,"title":"The History of Shoes","passage":"In the past, importance was not given to shoes being comfortable or fashionable. These early foot coverings were probably animal skins, [[1]] people tied round their ankles during cold [[2]]. We still use leather today, but [[3]] materials such as silk, plastic, or cotton are also popular, [[4]] on what is in fashion.\n\nIt was only one hundred and fifty years [[5]] that people began to wear a different shoe on each foot. Formerly, the two shoes had been straight instead of shaped and [[6]] be worn on the left or the right foot. All shoes used to be made by hand, but now, [[7]] there are shoemakers still using their [[8]] skills, most shoes are now machine-made in large factories. The introduction of sewing machines [[9]] the shoe industry to produce large [[10]] of cheaper shoes for a wider range of buyers.","from":11},{"text":19,"title":"Grass","passage":"Grass is probably the most successful living plant in the world. There are over 9,000 different types of grasses and they are [[1]] in every region on the earth. They are the [[2]] flowering plants that can exist in the freezing [[3]] of the Arctic and the Antarctic.\n\nGrasslands support a wide range of animal life, from tiny insects and birds to huge animals like cows and lions. All of them [[4]] on grass in one way or another.\n\nGrass [[5]] very quickly after it is cut or [[6]]. Unlike other plants, the new leaves grow from [[7]] the soil, not from the top of the plant. That is [[8]] large families of animals are able to live together in one area. As [[9]] as they have eaten all the grass there, a fresh meal is always [[10]] because the plants start to grow again.","from":21},{"text":20,"title":"HONEY","passage":"Honey is a sweet liquid made by bees. It [[1]] of water and sugars. Bees may travel as [[2]] as seventy-five thousand kilometres and visit over two million flowers to produce just half a kilo of honey. The colour and flavour of honey depend [[3]] the type of flower visited. In [[4]] there are more than three hundred [[5]] of honey.\n\nThe lighter-coloured ones are generally milder in flavour than darker honey. In ancient [[6]] honey was the main sweet food, as sugar was very [[7]]. Honey was of great [[8]] to the ancient Egyptians, who used it as payment.\n\nToday, honey is produced and eaten in [[9]] part of the world. Research suggests that it prevents tiredness and improves athletic performance. However, honey is not just food - it [[10]] be taken for sore throats and is used in many skin and hair-care products.","from":31}];
 const clozeQuestions=[{"id":"cl8_1","no":1,"displayNo":1,"question":"Chọn từ phù hợp với chỗ trống (1) trong TEXT 8.","options":{"A":"by","B":"at","C":"to","D":"in"},"answer":"D","text":8},{"id":"cl8_2","no":2,"displayNo":2,"question":"Chọn từ phù hợp với chỗ trống (2) trong TEXT 8.","options":{"A":"pours","B":"falls","C":"sinks","D":"lowers"},"answer":"B","text":8},{"id":"cl8_3","no":3,"displayNo":3,"question":"Chọn từ phù hợp với chỗ trống (3) trong TEXT 8.","options":{"A":"as","B":"that","C":"when","D":"than"},"answer":"B","text":8},{"id":"cl8_4","no":4,"displayNo":4,"question":"Chọn từ phù hợp với chỗ trống (4) trong TEXT 8.","options":{"A":"any","B":"no","C":"some","D":"little"},"answer":"A","text":8},{"id":"cl8_5","no":5,"displayNo":5,"question":"Chọn từ phù hợp với chỗ trống (5) trong TEXT 8.","options":{"A":"totally","B":"exactly","C":"actually","D":"finally"},"answer":"C","text":8},{"id":"cl8_6","no":6,"displayNo":6,"question":"Chọn từ phù hợp với chỗ trống (6) trong TEXT 8.","options":{"A":"have","B":"make","C":"get","D":"take"},"answer":"D","text":8},{"id":"cl8_7","no":7,"displayNo":7,"question":"Chọn từ phù hợp với chỗ trống (7) trong TEXT 8.","options":{"A":"those","B":"these","C":"them","D":"they"},"answer":"A","text":8},{"id":"cl8_8","no":8,"displayNo":8,"question":"Chọn từ phù hợp với chỗ trống (8) trong TEXT 8.","options":{"A":"fail","B":"lose","C":"miss","D":"lack"},"answer":"D","text":8},{"id":"cl8_9","no":9,"displayNo":9,"question":"Chọn từ phù hợp với chỗ trống (9) trong TEXT 8.","options":{"A":"case","B":"turn","C":"fact","D":"time"},"answer":"C","text":8},{"id":"cl8_10","no":10,"displayNo":10,"question":"Chọn từ phù hợp với chỗ trống (10) trong TEXT 8.","options":{"A":"arriving","B":"attracting","C":"approaching","D":"arranging"},"answer":"B","text":8},{"id":"cl17_1","no":11,"displayNo":1,"question":"Chọn từ phù hợp với chỗ trống (1) trong TEXT 17.","options":{"A":"who","B":"why","C":"which","D":"where"},"answer":"C","text":17},{"id":"cl17_2","no":12,"displayNo":2,"question":"Chọn từ phù hợp với chỗ trống (2) trong TEXT 17.","options":{"A":"weather","B":"climate","C":"temperature","D":"condition"},"answer":"A","text":17},{"id":"cl17_3","no":13,"displayNo":3,"question":"Chọn từ phù hợp với chỗ trống (3) trong TEXT 17.","options":{"A":"either","B":"both","C":"another","D":"other"},"answer":"D","text":17},{"id":"cl17_4","no":14,"displayNo":4,"question":"Chọn từ phù hợp với chỗ trống (4) trong TEXT 17.","options":{"A":"turning","B":"depending","C":"resting","D":"taking"},"answer":"B","text":17},{"id":"cl17_5","no":15,"displayNo":5,"question":"Chọn từ phù hợp với chỗ trống (5) trong TEXT 17.","options":{"A":"before","B":"beyond","C":"ago","D":"after"},"answer":"C","text":17},{"id":"cl17_6","no":16,"displayNo":6,"question":"Chọn từ phù hợp với chỗ trống (6) trong TEXT 17.","options":{"A":"must","B":"could","C":"ought","D":"might"},"answer":"B","text":17},{"id":"cl17_7","no":17,"displayNo":7,"question":"Chọn từ phù hợp với chỗ trống (7) trong TEXT 17.","options":{"A":"although","B":"if","C":"unless","D":"since"},"answer":"A","text":17},{"id":"cl17_8","no":18,"displayNo":8,"question":"Chọn từ phù hợp với chỗ trống (8) trong TEXT 17.","options":{"A":"typical","B":"usual","C":"model","D":"traditional"},"answer":"D","text":17},{"id":"cl17_9","no":19,"displayNo":9,"question":"Chọn từ phù hợp với chỗ trống (9) trong TEXT 17.","options":{"A":"let","B":"allowed","C":"gave","D":"got"},"answer":"B","text":17},{"id":"cl17_10","no":20,"displayNo":10,"question":"Chọn từ phù hợp với chỗ trống (10) trong TEXT 17.","options":{"A":"quantities","B":"totals","C":"sums","D":"sizes"},"answer":"A","text":17},{"id":"cl19_1","no":21,"displayNo":1,"question":"Chọn từ phù hợp với chỗ trống (1) trong TEXT 19.","options":{"A":"noticed","B":"realised","C":"caught","D":"found"},"answer":"D","text":19},{"id":"cl19_2","no":22,"displayNo":2,"question":"Chọn từ phù hợp với chỗ trống (2) trong TEXT 19.","options":{"A":"single","B":"one","C":"only","D":"special"},"answer":"C","text":19},{"id":"cl19_3","no":23,"displayNo":3,"question":"Chọn từ phù hợp với chỗ trống (3) trong TEXT 19.","options":{"A":"environment","B":"scene","C":"situation","D":"background"},"answer":"A","text":19},{"id":"cl19_4","no":24,"displayNo":4,"question":"Chọn từ phù hợp với chỗ trống (4) trong TEXT 19.","options":{"A":"depend","B":"build","C":"turn","D":"hang"},"answer":"A","text":19},{"id":"cl19_5","no":25,"displayNo":5,"question":"Chọn từ phù hợp với chỗ trống (5) trong TEXT 19.","options":{"A":"repeats","B":"recovers","C":"reduces","D":"remains"},"answer":"B","text":19},{"id":"cl19_6","no":26,"displayNo":6,"question":"Chọn từ phù hợp với chỗ trống (6) trong TEXT 19.","options":{"A":"hurt","B":"broken","C":"injured","D":"damaged"},"answer":"D","text":19},{"id":"cl19_7","no":27,"displayNo":7,"question":"Chọn từ phù hợp với chỗ trống (7) trong TEXT 19.","options":{"A":"beside","B":"behind","C":"below","D":"beyond"},"answer":"C","text":19},{"id":"cl19_8","no":28,"displayNo":8,"question":"Chọn từ phù hợp với chỗ trống (8) trong TEXT 19.","options":{"A":"why","B":"where","C":"what","D":"when"},"answer":"A","text":19},{"id":"cl19_9","no":29,"displayNo":9,"question":"Chọn từ phù hợp với chỗ trống (9) trong TEXT 19.","options":{"A":"fast","B":"soon","C":"quickly","D":"often"},"answer":"B","text":19},{"id":"cl19_10","no":30,"displayNo":10,"question":"Chọn từ phù hợp với chỗ trống (10) trong TEXT 19.","options":{"A":"available","B":"present","C":"free","D":"complete"},"answer":"A","text":19},{"id":"cl20_1","no":31,"displayNo":1,"question":"Chọn từ phù hợp với chỗ trống (1) trong TEXT 20.","options":{"A":"involves","B":"contains","C":"includes","D":"consists"},"answer":"D","text":20},{"id":"cl20_2","no":32,"displayNo":2,"question":"Chọn từ phù hợp với chỗ trống (2) trong TEXT 20.","options":{"A":"well","B":"long","C":"soon","D":"far"},"answer":"D","text":20},{"id":"cl20_3","no":33,"displayNo":3,"question":"Chọn từ phù hợp với chỗ trống (3) trong TEXT 20.","options":{"A":"to","B":"on","C":"for","D":"with"},"answer":"B","text":20},{"id":"cl20_4","no":34,"displayNo":4,"question":"Chọn từ phù hợp với chỗ trống (4) trong TEXT 20.","options":{"A":"case","B":"order","C":"fact","D":"place"},"answer":"C","text":20},{"id":"cl20_5","no":35,"displayNo":5,"question":"Chọn từ phù hợp với chỗ trống (5) trong TEXT 20.","options":{"A":"varieties","B":"collections","C":"sets","D":"differences"},"answer":"A","text":20},{"id":"cl20_6","no":36,"displayNo":6,"question":"Chọn từ phù hợp với chỗ trống (6) trong TEXT 20.","options":{"A":"seasons","B":"times","C":"years","D":"dates"},"answer":"B","text":20},{"id":"cl20_7","no":37,"displayNo":7,"question":"Chọn từ phù hợp với chỗ trống (7) trong TEXT 20.","options":{"A":"distant","B":"rare","C":"small","D":"slim"},"answer":"B","text":20},{"id":"cl20_8","no":38,"displayNo":8,"question":"Chọn từ phù hợp với chỗ trống (8) trong TEXT 20.","options":{"A":"cost","B":"price","C":"value","D":"charge"},"answer":"C","text":20},{"id":"cl20_9","no":39,"displayNo":9,"question":"Chọn từ phù hợp với chỗ trống (9) trong TEXT 20.","options":{"A":"all","B":"some","C":"most","D":"every"},"answer":"D","text":20},{"id":"cl20_10","no":40,"displayNo":10,"question":"Chọn từ phù hợp với chỗ trống (10) trong TEXT 20.","options":{"A":"shall","B":"need","C":"can","D":"ought"},"answer":"C","text":20}];
+const READING_TEXTS=[{"text":16,"title":"Giving Back to the People","from":1,"sourceUrl":"https://losan.ai/exam/reading-texts-16-17-choose-the-correct-answer-a-b-c-or-d-JSJwZj"},{"text":22,"title":"Basketball Player","from":6,"sourceUrl":"https://www.easyenglishcenter.es/wp-content/uploads/2020/05/PET-EXAM-2.pdf#page=3"},{"text":24,"title":"My Canadian Trip","from":11,"sourceUrl":"https://www.easyenglishcenter.es/wp-content/uploads/2020/05/PET-EXAM-4.pdf#page=3"},{"text":25,"title":"Steve Cummins Talks About Starting His Own Business","from":16,"sourceUrl":"https://englishpracticetest.net/steve-cummins-talks-about-starting-his-own-business-b1-english-reading-test/"}];
+const readingQuestions=[{"id":"rd16_1","no":1,"displayNo":1,"question":"Madonna’s career...","options":{"A":"is steadily in decline since her first appearance in the eighties.","B":"has not been limited to the pop scene.","C":"has been down to luck rather than talent.","D":"is the result of a lifetime of opportunities."},"answer":"B","text":16},{"id":"rd16_2","no":2,"displayNo":2,"question":"As a child, Madonna was probably...","options":{"A":"happiest during her school days.","B":"lonely and without anyone to talk to.","C":"unhappy in New York.","D":"made stronger due to difficult events."},"answer":"D","text":16},{"id":"rd16_3","no":3,"displayNo":3,"question":"What does the writer say about Madonna’s success?","options":{"A":"She is the best-selling artist alive.","B":"She earned a lot of money early on in her career.","C":"Her success is mainly due to luck.","D":"Her move to New York didn’t help much with her career."},"answer":"A","text":16},{"id":"rd16_4","no":4,"displayNo":4,"question":"According to the text Raising Malawi...","options":{"A":"has earned Madonna a lot of money.","B":"is a charity that helps poor African families.","C":"tries to make a difference in the lives of many children in Malawi.","D":"has failed to attract others’ attention to the issues it deals with."},"answer":"C","text":16},{"id":"rd16_5","no":5,"displayNo":5,"question":"How would the writer probably describe Madonna?","options":{"A":"“She is a woman that may seem to care for others but in fact only does so for herself.”","B":"“She has failed to achieve what she could have because of a life of hardship that eventually brought her down.”","C":"“Her success doesn’t mean much to her as she always wants to become better and better.”","D":"“What she is truly passionate about is helping those in need have a better future.”"},"answer":"D","text":16},{"id":"rd22_1","no":6,"displayNo":1,"question":"What does Luka say about his childhood?","options":{"A":"He had a great interest in basketball.","B":"He enjoyed watching his father play basketball.","C":"He felt proud of his father's success at basketball.","D":"He knew he wanted to become a basketball player."},"answer":"C","text":22},{"id":"rd22_2","no":7,"displayNo":2,"question":"How did Luka feel before his first match at secondary school?","options":{"A":"He wasn't sure that he would do well.","B":"He was pleased that his parents would be there.","C":"He wasn't happy about his teacher's attitude.","D":"He was delighted to be part of the team."},"answer":"A","text":22},{"id":"rd22_3","no":8,"displayNo":3,"question":"Luka thinks the most difficult thing about moving to the USA was","options":{"A":"learning a new language.","B":"being away from his family.","C":"getting a good coach.","D":"missing his friends."},"answer":"B","text":22},{"id":"rd22_4","no":9,"displayNo":4,"question":"What did Luka have to do before he became a professional player?","options":{"A":"complete his studies","B":"find a suitable team","C":"reach a certain height","D":"put on weight"},"answer":"D","text":22},{"id":"rd22_5","no":10,"displayNo":5,"question":"What would be a good way to introduce this article?","options":{"A":"Luka Horvat has always been as interested in reading as in basketball. Here, in his own words, he explains why.","B":"Luka Horvat tells us how he became the latest member of a sporting family to become a professional basketball player.","C":"Professional basketball player Luka Horvat explains how luck has been so much more important than hard work in his career.","D":"Even though he only started playing basketball as a teenager, Luka Horvat still managed to become a professional by the age of eighteen."},"answer":"B","text":22},{"id":"rd24_1","no":11,"displayNo":1,"question":"Why was Louise keen to go on the trip to Canada?","options":{"A":"She liked the idea of spending time in a boat.","B":"She knew her brother wanted her to accompany him.","C":"She had wanted to travel there for a long time.","D":"She had heard from some relatives who lived there."},"answer":"C","text":24},{"id":"rd24_2","no":12,"displayNo":2,"question":"Just before their departure, Louise","options":{"A":"began to wonder how they would deal with bad weather.","B":"was confident that they were fully prepared for the trip.","C":"wished she could help her brother more.","D":"felt she was better organized than usual."},"answer":"B","text":24},{"id":"rd24_3","no":13,"displayNo":3,"question":"On the first morning of the trip, Louise says she admired","options":{"A":"the way the sea around them looked.","B":"the wildlife which their boats attracted.","C":"the homes that people had built in the area.","D":"the views of islands they were passing."},"answer":"A","text":24},{"id":"rd24_4","no":14,"displayNo":4,"question":"During the trip, Louise enjoyed","options":{"A":"learning the names of the fish she saw.","B":"not having to cook regular meals.","C":"spending the nights in comfort.","D":"not having to worry about time."},"answer":"D","text":24},{"id":"rd24_5","no":15,"displayNo":5,"question":"What would Louise write in her diary during the trip?","options":{"A":"There are wonderful pools along the coast, left behind by the sea. I wish we had the time to look at them more carefully.","B":"I can't believe I'm in the same place I saw on that programme ages ago. Our great-grandparents would be amazed!","C":"We've brought a lot of stuff with us in the boats - I'm sure it's not all necessary. It's surprising they don't sink!","D":"It'll be hard to say goodbye to the place at the end, but I can't wait to get back to work - I've really missed it."},"answer":"B","text":24},{"id":"rd25_1","no":16,"displayNo":1,"question":"Why did Steve leave his job?","options":{"A":"He didn't like attending meetings.","B":"He wanted more control of his work.","C":"He had a great idea for a product.","D":"He wanted to earn more money."},"answer":"B","text":25},{"id":"rd25_2","no":17,"displayNo":2,"question":"Steve’s greatest pleasure so far has been","options":{"A":"getting his first customer.","B":"not having to drive to work.","C":"having his own office.","D":"not having to answer the telephone."},"answer":"A","text":25},{"id":"rd25_3","no":18,"displayNo":3,"question":"What does Steve say is the most difficult about working for himself?","options":{"A":"working hard enough","B":"not having a regular salary","C":"feeling lonely","D":"working at the weekend"},"answer":"A","text":25},{"id":"rd25_4","no":19,"displayNo":4,"question":"In the next year, Steve thinks","options":{"A":"he will get an office job.","B":"he will earn less money.","C":"he might not need to work in his kitchen.","D":"there will be much more competition."},"answer":"C","text":25},{"id":"rd25_5","no":20,"displayNo":5,"question":"What would be a good introduction to this article?","options":{"A":"In this article, Steve Cummins explains the problems of starting your own business and dealing with difficult customers.","B":"Thinking of starting your own business? Steve Cummins did just that and now wishes he had done it sooner.","C":"Steve Cummins made a big decision last year to leave his job. Read on to find out about the ups and downs of being your own boss.","D":"Steve Cummins explains below how he dealt with not enjoying his job by leaving his employer and starting his own business."},"answer":"C","text":25}];
+const readingByText=n=>READING_TEXTS.find(x=>x.text===Number(n))||READING_TEXTS[0];
+const readingByFrom=n=>[...READING_TEXTS].reverse().find(x=>Number(n)>=x.from)||READING_TEXTS[0];
 const clozeByText=n=>CLOZE_TEXTS.find(s=>s.text===Number(n))||CLOZE_TEXTS[0];
 const clozeByFrom=n=>[...CLOZE_TEXTS].reverse().find(s=>Number(n)>=s.from)||CLOZE_TEXTS[0];
 const KEY='b1_practice_101_200_51_80_blank_v2';let state={answers:{},submitted:{mc:false,wr:false,fi:false,sg:false}};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.answers&&s.submitted)state=s;else{const prev=JSON.parse(localStorage.getItem('b1_practice_101_200_51_80_v1'));if(prev&&prev.answers){for(const q of mc)if(prev.answers[q.id])state.answers[q.id]=prev.answers[q.id];state.submitted.mc=!!prev.submitted?.mc}else{const old=JSON.parse(localStorage.getItem('english_b1_101_160_answers_v1'));if(old&&typeof old==='object')state.answers=old}}}catch(e){}state.submitted.sg=!!state.submitted.sg;state.submitted.lm=!!state.submitted.lm;state.submitted.tf=!!state.submitted.tf;
 // Old answers and unrelated quiz progress remain saved under the existing storage key.
-let mode='mc',filter='all',statsReady=false;const $=s=>document.querySelector(s),bank=()=>mode==='mc'?mc:mode==='wr'?wr:mode==='sg'?sg:mode==='tf'?listeningTF:mode==='lm'?lmAll():mode==='cl'?clozeQuestions:fi;
+let mode='mc',filter='all',statsReady=false;const $=s=>document.querySelector(s),bank=()=>mode==='mc'?mc:mode==='wr'?wr:mode==='sg'?sg:mode==='tf'?listeningTF:mode==='lm'?lmAll():mode==='cl'?clozeQuestions:mode==='rd'?readingQuestions:fi;
 const num=q=>Number.isInteger(q.no)?q.no:Number(String(q.id).replace(/\D/g,''));
 const displayNo=q=>q.displayNo||num(q);
-const isChoiceMode=()=>['mc','sg','tf','lm','cl'].includes(mode);
+const isChoiceMode=()=>['mc','sg','tf','lm','cl','rd'].includes(mode);
 const RANGE_KEY='b1_range_shuffle_by_section_v1';let selections={};try{const saved=JSON.parse(localStorage.getItem(RANGE_KEY));if(saved&&typeof saved==='object')selections=saved}catch(e){}
-function bankFor(m){return m==='mc'?mc:m==='wr'?wr:m==='sg'?sg:m==='tf'?listeningTF:m==='lm'?lmAll():m==='cl'?clozeQuestions:fi}
+function bankFor(m){return m==='mc'?mc:m==='wr'?wr:m==='sg'?sg:m==='tf'?listeningTF:m==='lm'?lmAll():m==='cl'?clozeQuestions:m==='rd'?readingQuestions:fi}
 function bounds(m){const a=bankFor(m).map(num);return [Math.min(...a),Math.max(...a)]}
 function settings(m){
   const [min,max]=bounds(m),raw=selections[m]||{};
@@ -465,6 +485,10 @@ function settings(m){
   if(m==='lm'){
     const spec=lmByFrom(raw.from);
     return {from:spec.from,to:spec.from+spec.length-1,shuffle:!!raw.shuffle,order:Array.isArray(raw.order)?raw.order:[],shuffleAnswers:!!raw.shuffleAnswers,answerOrders:raw.answerOrders&&typeof raw.answerOrders==='object'&&!Array.isArray(raw.answerOrders)?raw.answerOrders:{}};
+  }
+  if(m==='rd'){
+    const spec=readingByFrom(raw.from);
+    return {from:spec.from,to:spec.from+4,shuffle:!!raw.shuffle,order:Array.isArray(raw.order)?raw.order:[],shuffleAnswers:!!raw.shuffleAnswers,answerOrders:raw.answerOrders&&typeof raw.answerOrders==='object'&&!Array.isArray(raw.answerOrders)?raw.answerOrders:{}};
   }
   if(m==='cl'){
     const spec=clozeByFrom(raw.from);
@@ -481,9 +505,10 @@ function currentFillText(){return fillTextNumber(settings('fi').from)}
 function currentTFText(){const from=settings('tf').from;return from>=26?55:from>=21?54:from>=11?18:2}
 function currentLMText(){return lmByFrom(settings('lm').from).text}
 function currentClozeText(){return clozeByFrom(settings('cl').from).text}
+function currentReadingText(){return readingByFrom(settings('rd').from).text}
 function randomize(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 // Store the shuffle as displayed-label -> ORIGINAL option key. Existing saved answers stay valid.
-const canShuffleAnswers=m=>['mc','sg','lm','cl'].includes(m);
+const canShuffleAnswers=m=>['mc','sg','lm','cl','rd'].includes(m);
 function randomizedAnswerOrder(keys){
   if(keys.length<2)return keys.slice();
   const shuffled=randomize(keys);
@@ -533,12 +558,13 @@ if(!state.tfSubmitted || typeof state.tfSubmitted!=='object'){
   save();
 }
 if(!state.clSubmitted||typeof state.clSubmitted!=='object')state.clSubmitted={};
+if(!state.rdSubmitted||typeof state.rdSubmitted!=='object')state.rdSubmitted={};
 if(!state.lmSubmitted||typeof state.lmSubmitted!=='object'){
   state.lmSubmitted={'2':!!state.submitted.lm,'7':false,'10':false,'33':false,'34':false};
   save();
 }
-function isSubmitted(){return mode==='fi'?!!state.fillSubmitted[String(currentFillText())]:mode==='tf'?!!state.tfSubmitted[String(currentTFText())]:mode==='lm'?!!state.lmSubmitted[String(currentLMText())]:mode==='cl'?!!state.clSubmitted[String(currentClozeText())]:!!state.submitted[mode]}
-function setSubmitted(value){if(mode==='fi')state.fillSubmitted[String(currentFillText())]=!!value;else if(mode==='tf')state.tfSubmitted[String(currentTFText())]=!!value;else if(mode==='lm')state.lmSubmitted[String(currentLMText())]=!!value;else if(mode==='cl')state.clSubmitted[String(currentClozeText())]=!!value;else state.submitted[mode]=!!value}
+function isSubmitted(){return mode==='fi'?!!state.fillSubmitted[String(currentFillText())]:mode==='tf'?!!state.tfSubmitted[String(currentTFText())]:mode==='lm'?!!state.lmSubmitted[String(currentLMText())]:mode==='cl'?!!state.clSubmitted[String(currentClozeText())]:mode==='rd'?!!state.rdSubmitted[String(currentReadingText())]:!!state.submitted[mode]}
+function setSubmitted(value){if(mode==='fi')state.fillSubmitted[String(currentFillText())]=!!value;else if(mode==='tf')state.tfSubmitted[String(currentTFText())]=!!value;else if(mode==='lm')state.lmSubmitted[String(currentLMText())]=!!value;else if(mode==='cl')state.clSubmitted[String(currentClozeText())]=!!value;else if(mode==='rd')state.rdSubmitted[String(currentReadingText())]=!!value;else state.submitted[mode]=!!value}
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function norm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\b(don't|doesn't|didn't|won't|wouldn't|couldn't|isn't|wasn't|weren't|i'm|i'll|i've)\b/g,x=>({"don't":"do not","doesn't":"does not","didn't":"did not","won't":"will not","wouldn't":"would not","couldn't":"could not","isn't":"is not","wasn't":"was not","weren't":"were not","i'm":"i am","i'll":"i will","i've":"i have"}[x])).replace(/[–—-]/g,' ').replace(/[.,!?;:'"…]/g,'').replace(/\s+/g,' ').trim()}
@@ -552,7 +578,7 @@ function readSpeakingProgress(){
 }
 function updateStudyProgress(){
   const groups=[
-    ['Ngữ pháp',mc],['Viết lại',wr],['Điền từ',fi],['Cloze Text',clozeQuestions],
+    ['Ngữ pháp',mc],['Viết lại',wr],['Điền từ',fi],['Cloze Text',clozeQuestions],['Reading',readingQuestions],
     ['Listening',[...listeningTF,...lmAll()]],['Signs',sg]
   ];
   const speaking=readSpeakingProgress();
@@ -586,6 +612,7 @@ const STAT_SECTIONS=[
   {mode:'wr',name:'Sentence Transformation',weight:2},
   {mode:'fi',name:'Fill in the blanks',weight:1},
   {mode:'cl',name:'Cloze Text',weight:1},
+  {mode:'rd',name:'Reading Comprehension',weight:1},
   {mode:'tf',name:'Listening True/False',weight:0.5},
   {mode:'lm',name:'Multiple Choice',weight:0.5},
   {mode:'sg',name:'Signs',weight:1}
@@ -593,12 +620,12 @@ const STAT_SECTIONS=[
 function statsFor(section, overrideStart){
   const c=settings(section);
   const from=overrideStart===undefined?c.from:overrideStart;
-  const to=overrideStart===undefined?c.to:overrideStart+(section==='tf'&&overrideStart>=21?4:section==='lm'?lmByFrom(overrideStart).length-1:9);
+  const to=overrideStart===undefined?c.to:overrideStart+(section==='tf'&&overrideStart>=21?4:section==='lm'?lmByFrom(overrideStart).length-1:section==='rd'?4:9);
   const list=bankFor(section).filter(q=>num(q)>=from&&num(q)<=to);
-  const text=section==='fi'?(from>=21?18:from>=11?17:3):section==='tf'?(from>=26?55:from>=21?54:from>=11?18:2):section==='lm'?lmByFrom(from).text:section==='cl'?clozeByFrom(from).text:null;
-  const submitted=section==='fi'?!!state.fillSubmitted?.[String(text)]:section==='tf'?!!state.tfSubmitted?.[String(text)]:section==='lm'?!!state.lmSubmitted?.[String(text)]:section==='cl'?!!state.clSubmitted?.[String(text)]:!!state.submitted[section];
+  const text=section==='fi'?(from>=21?18:from>=11?17:3):section==='tf'?(from>=26?55:from>=21?54:from>=11?18:2):section==='lm'?lmByFrom(from).text:section==='cl'?clozeByFrom(from).text:section==='rd'?readingByFrom(from).text:null;
+  const submitted=section==='fi'?!!state.fillSubmitted?.[String(text)]:section==='tf'?!!state.tfSubmitted?.[String(text)]:section==='lm'?!!state.lmSubmitted?.[String(text)]:section==='cl'?!!state.clSubmitted?.[String(text)]:section==='rd'?!!state.rdSubmitted?.[String(text)]:!!state.submitted[section];
   const answered=list.reduce((n,q)=>n+(String(state.answers[q.id]??'').trim()?1:0),0);
-  const choice=['mc','tf','lm','sg','cl'].includes(section);
+  const choice=['mc','tf','lm','sg','cl','rd'].includes(section);
   const valid=list.reduce((n,q)=>{
     const value=String(state.answers[q.id]??'').trim();
     return n+(value&&(choice?value===q.answer:Array.isArray(q.answer)&&q.answer.some(a=>norm(a)===norm(value)))?1:0);
@@ -617,7 +644,7 @@ function updateStatistics(){
   const answered=rows.reduce((n,x)=>n+x.answered,0);
   const earned=graded.reduce((n,x)=>n+x.right*x.weight,0);
   const maximum=rows.reduce((n,x)=>n+x.total*x.weight,0);
-  const extras={fi:[statsFor('fi',1),statsFor('fi',11),statsFor('fi',21)],tf:[statsFor('tf',1),statsFor('tf',11),statsFor('tf',21),statsFor('tf',26)],lm:LM_SPECS.map(t=>statsFor('lm',t.from)),cl:CLOZE_TEXTS.map(t=>statsFor('cl',t.from))};
+  const extras={fi:[statsFor('fi',1),statsFor('fi',11),statsFor('fi',21)],tf:[statsFor('tf',1),statsFor('tf',11),statsFor('tf',21),statsFor('tf',26)],lm:LM_SPECS.map(t=>statsFor('lm',t.from)),cl:CLOZE_TEXTS.map(t=>statsFor('cl',t.from)),rd:READING_TEXTS.map(t=>statsFor('rd',t.from))};
   const body=document.getElementById('stats-rows');
   if(body){
     body.innerHTML=rows.map(row=>{
@@ -659,6 +686,7 @@ function updateStatistics(){
     const x=statsFor('tf',from);badge(document.querySelector(`[data-mobile-sub="tf:${i}"]`),shortStat(x),x.submitted);
   }
   for(const {text,from} of CLOZE_TEXTS){const x=statsFor('cl',from);badge(document.querySelector(`[data-mobile-sub="cl:${text}"]`),shortStat(x),x.submitted);}
+  for(const {text,from} of READING_TEXTS){const x=statsFor('rd',from);badge(document.querySelector(`[data-mobile-sub="rd:${text}"]`),shortStat(x),x.submitted);}
   for(const {text,from} of LM_SPECS){const x=statsFor('lm',from);badge(document.querySelector(`[data-mobile-sub="lm:${text}"]`),shortStat(x),x.submitted);}
   badge(document.querySelector('[data-expand="sp"]'),speakingDone+'/4',speakingDone===4);
   badge(document.querySelector('[data-mobile-sub="sp:warm"]'),speaking.warm===true?'✓ Xong':'Chưa xong',speaking.warm===true);
@@ -746,13 +774,17 @@ function render(){
     });
     return;
   }
-  syncListeningAudio();if(mode==='fi'){renderFill();return}const list=get(),sub=isSubmitted();$('#mc').classList.toggle('active',mode==='mc');$('#wr').classList.toggle('active',mode==='wr');$('#fi').classList.remove('active');$('#sg').classList.toggle('active',mode==='sg');$('#tf').classList.toggle('active',mode==='tf');$('#lm').classList.toggle('active',mode==='lm');$('#cl').classList.toggle('active',mode==='cl');
+  syncListeningAudio();if(mode==='fi'){renderFill();return}const list=get(),sub=isSubmitted();$('#mc').classList.toggle('active',mode==='mc');$('#wr').classList.toggle('active',mode==='wr');$('#fi').classList.remove('active');$('#sg').classList.toggle('active',mode==='sg');$('#tf').classList.toggle('active',mode==='tf');$('#lm').classList.toggle('active',mode==='lm');$('#cl').classList.toggle('active',mode==='cl');$('#rd').classList.toggle('active',mode==='rd');
 let lead='';
 // Listening True/False: no explanatory card above questions.
 if(mode==='cl'){
   const unit=clozeByText(currentClozeText());
   const paras=unit.passage.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\[\[(\d+)\]\]/g,(_m,i)=>`<a class="cloze-blank" href="#qcl${unit.text}_${i}" title="Tới câu ${i}">(${i}) ______</a>`)+'</p>').join('');
   lead=`<article class="card cloze-reading"><h2>TEXT ${unit.text} · ${esc(unit.title)}</h2>${paras}</article>`;
+}
+if(mode==='rd'){
+  const unit=readingByText(currentReadingText());
+  lead=`<div class="reading-source"><strong>TEXT ${unit.text} · ${esc(unit.title)}</strong><div>Ảnh đề chỉ có câu hỏi, chưa có đoạn văn. <a href="${esc(unit.sourceUrl)}" target="_blank" rel="noopener noreferrer">Mở bài đọc nguồn ↗</a> (cần Internet). Đáp án chấm là đáp án tham khảo đã đối chiếu bài đọc nguồn.</div></div>`;
 }
 if(mode==='lm' && currentLMText()===2){
   const title='TEXT 2 · How memory works';
@@ -770,6 +802,13 @@ $('#questions').innerHTML=lead;$('#nav').innerHTML='';for(const q of list){const
       refresh();
     }));const b=document.createElement('button');b.id='n'+q.id;b.textContent=displayNo(q);b.onclick=()=>{filter='all';applyFilter();card.scrollIntoView({behavior:'smooth',block:'start'})};$('#nav').append(b)}refresh()}
 function updateRangeDisplay(){
+ if(mode==='rd'){
+   const selected=document.querySelector('input[name="rd-text-choice"]:checked')?.value||String(currentReadingText());
+   const proposed=readingByText(selected),active=readingByText(currentReadingText());
+   $('#range-draft-count').textContent=`TEXT ${proposed.text} · 5 câu`;
+   $('#range-current').textContent=`Đang làm: Reading Comprehension TEXT ${active.text} · 5 câu / 5 điểm`;
+   return;
+ }
  if(mode==='cl'){
    const picked=document.querySelector('input[name="cl-text-choice"]:checked')?.value||String(currentClozeText());
    const t=clozeByText(picked);
@@ -802,15 +841,23 @@ function updateRangeDisplay(){
  const [low,high]=bounds(mode),from=Number($('#range-from').value),to=Number($('#range-to').value),n=to-from+1;const a=100*(from-low)/(high-low||1),b=100*(to-low)/(high-low||1);$('#range-slider').style.setProperty('--left',a+'%');$('#range-slider').style.setProperty('--right',b+'%');$('#range-from-number').value=from;$('#range-to-number').value=to;$('#range-draft-count').textContent=n+' câu';const c=settings(mode);$('#range-current').textContent=`Đang làm: câu ${c.from}–${c.to} (${get().length} câu)${c.shuffle?' · đã trộn câu':''}${canShuffleAnswers(mode)&&c.shuffleAnswers?' · đã trộn đáp án A/B/C/D':''}`}
 function syncRangeUI(){
  if(mode==='sp')return;
- const isFill=mode==='fi',isTF=mode==='tf',isLM=mode==='lm',isCL=mode==='cl',useTextPicker=isFill||isTF||isLM||isCL;
+ const isFill=mode==='fi',isTF=mode==='tf',isLM=mode==='lm',isCL=mode==='cl',isRD=mode==='rd',useTextPicker=isFill||isTF||isLM||isCL||isRD;
  $('#fill-text-range').classList.toggle('hidden',!isFill);
  $('#tf-text-range').classList.toggle('hidden',!isTF);
  $('#lm-text-range').classList.toggle('hidden',!isLM);
  $('#cl-text-range').classList.toggle('hidden',!isCL);
+ $('#rd-text-range').classList.toggle('hidden',!isRD);
  $('.range-inputs').classList.toggle('hidden',useTextPicker);
  $('#range-slider').classList.toggle('hidden',useTextPicker);
  $('#range-shuffle-label').classList.toggle('hidden',isFill||isTF);
  $('#range-shuffle-answers-label').classList.toggle('hidden',!canShuffleAnswers(mode));
+ if(isRD){
+   const selected=document.querySelector(`input[name="rd-text-choice"][value="${currentReadingText()}"]`);
+   if(selected)selected.checked=true;
+   $('#shuffle-toggle').checked=settings('rd').shuffle;
+   $('#shuffle-answers-toggle').checked=settings('rd').shuffleAnswers;
+   updateRangeDisplay();return;
+ }
  if(isCL){
    const selected=document.querySelector(`input[name="cl-text-choice"][value="${currentClozeText()}"]`);
    if(selected)selected.checked=true;
@@ -841,10 +888,22 @@ function syncRangeUI(){
  }
  const [lo,hi]=bounds(mode),c=settings(mode);for(const id of ['#range-from','#range-to','#range-from-number','#range-to-number']){$(id).min=lo;$(id).max=hi}$('#range-from').value=Math.min(c.from,c.to);$('#range-to').value=Math.max(c.from,c.to);$('#shuffle-toggle').checked=c.shuffle;$('#shuffle-answers-toggle').checked=canShuffleAnswers(mode)&&c.shuffleAnswers;updateRangeDisplay()}
 function rangeChange(which,value){const [lo,hi]=bounds(mode);const f=$('#range-from'),t=$('#range-to');const valueClamped=Math.max(lo,Math.min(hi,Math.round(Number(value))));if(!Number.isFinite(valueClamped))return;if(which==='from'){f.value=valueClamped;if(+f.value>+t.value)t.value=f.value}else{t.value=valueClamped;if(+t.value<+f.value)f.value=t.value}updateRangeDisplay()}
-document.querySelectorAll('input[name="fill-text-choice"],input[name="tf-text-choice"],input[name="lm-text-choice"],input[name="cl-text-choice"]').forEach(input=>input.addEventListener('change',updateRangeDisplay));
+document.querySelectorAll('input[name="fill-text-choice"],input[name="tf-text-choice"],input[name="lm-text-choice"],input[name="cl-text-choice"],input[name="rd-text-choice"]').forEach(input=>input.addEventListener('change',updateRangeDisplay));
 $('#range-from').addEventListener('input',e=>rangeChange('from',e.target.value));$('#range-to').addEventListener('input',e=>rangeChange('to',e.target.value));$('#range-from-number').addEventListener('change',e=>rangeChange('from',e.target.value));$('#range-to-number').addEventListener('change',e=>rangeChange('to',e.target.value));
 function applyRangeSelection({scroll=true}={}){
  if(mode==='sp')return;
+  if(mode==='rd'){
+    const which=document.querySelector('input[name="rd-text-choice"]:checked')?.value||String(currentReadingText());
+    const spec=readingByText(which),from=spec.from,to=from+4,prev=settings('rd');
+    const shuffle=$('#shuffle-toggle').checked,shuffleAnswers=$('#shuffle-answers-toggle').checked;
+    const qs=readingQuestions.filter(q=>num(q)>=from&&num(q)<=to);
+    const answerOrders=shuffleAnswers?{...prev.answerOrders}:{};
+    if(shuffleAnswers)for(const q of qs)answerOrders[q.id]=randomizedAnswerOrder(Object.keys(q.options));
+    selections.rd={from,to,shuffle,order:shuffle?randomize(qs.map(q=>q.id)):[],shuffleAnswers,answerOrders};
+    saveRange();filter='all';render();updateRangeDisplay();
+    if(scroll)$('#range-panel').scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
  if(mode==='cl'){
    const which=document.querySelector('input[name="cl-text-choice"]:checked')?.value||String(currentClozeText());
    const spec=clozeByText(which),from=spec.from,to=from+9,prev=settings('cl');
@@ -1377,7 +1436,7 @@ function renderSpeaking(){
    root.append(card);addSpeakingNav(i+1,card);
  });
 }
-function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.body.classList.remove('mode-mc','mode-wr','mode-fi','mode-cl','mode-tf','mode-lm','mode-sg','mode-sp');document.body.classList.add('mode-'+m);filter='all';syncListeningAudio();const sp=m==='sp';for(const el of document.querySelectorAll('.actions,.filters,footer'))el.classList.toggle('hidden',sp);$('#range-panel').classList.toggle('hidden',sp);$('#sp').classList.toggle('active',sp);if(sp)renderSpeaking();else{syncRangeUI();render()}updateStatistics();window.scrollTo({top:0,behavior:'smooth'})}$('#sp').onclick=()=>switchMode('sp');$('#mc').onclick=()=>switchMode('mc');$('#wr').onclick=()=>switchMode('wr');$('#fi').onclick=()=>switchMode('fi');$('#sg').onclick=()=>switchMode('sg');$('#tf').onclick=()=>switchMode('tf');$('#lm').onclick=()=>switchMode('lm');$('#cl').onclick=()=>switchMode('cl');function submit(){if(isSubmitted())return;const left=get().filter(q=>!val(q)).length;if(left&&!confirm(`Còn ${left} câu chưa làm. Nộp bài?`))return;setSubmitted(true);filter='all';save();render();window.scrollTo({top:0,behavior:'smooth'})}$('#submit').onclick=$('#bottom').onclick=submit;$('#reset').onclick=()=>{
+function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.body.classList.remove('mode-mc','mode-wr','mode-fi','mode-cl','mode-rd','mode-tf','mode-lm','mode-sg','mode-sp');document.body.classList.add('mode-'+m);filter='all';syncListeningAudio();const sp=m==='sp';for(const el of document.querySelectorAll('.actions,.filters,footer'))el.classList.toggle('hidden',sp);$('#range-panel').classList.toggle('hidden',sp);$('#sp').classList.toggle('active',sp);if(sp)renderSpeaking();else{syncRangeUI();render()}updateStatistics();window.scrollTo({top:0,behavior:'smooth'})}$('#sp').onclick=()=>switchMode('sp');$('#mc').onclick=()=>switchMode('mc');$('#wr').onclick=()=>switchMode('wr');$('#fi').onclick=()=>switchMode('fi');$('#sg').onclick=()=>switchMode('sg');$('#tf').onclick=()=>switchMode('tf');$('#lm').onclick=()=>switchMode('lm');$('#cl').onclick=()=>switchMode('cl');$('#rd').onclick=()=>switchMode('rd');function submit(){if(isSubmitted())return;const left=get().filter(q=>!val(q)).length;if(left&&!confirm(`Còn ${left} câu chưa làm. Nộp bài?`))return;setSubmitted(true);filter='all';save();render();window.scrollTo({top:0,behavior:'smooth'})}$('#submit').onclick=$('#bottom').onclick=submit;$('#reset').onclick=()=>{
  if(!confirm('Áp dụng phạm vi và chế độ trộn đang chọn, đồng thời xóa đáp án của các câu trong phạm vi mới để làm lại?'))return;
  if(mode!=='sp')applyRangeSelection({scroll:false});
  get().forEach(q=>delete state.answers[q.id]);
@@ -1399,7 +1458,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
  let lastFocus=null;
  let menuView='sections';
  let expanded='';
- const validSections=['mc','wr','fi','cl','tf','lm','sg','sp'];
+ const validSections=['mc','wr','fi','cl','rd','tf','lm','sg','sp'];
  const isMobile=()=>window.matchMedia('(max-width:720px)').matches;
  function saveLocation(){
    if(!isMobile())return;
@@ -1421,6 +1480,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
    heading.textContent=mode==='fi'?'Tiến độ · TEXT '+currentFillText():
        mode==='tf'?'Tiến độ · True/False TEXT '+currentTFText():
        mode==='cl'?'Tiến độ · Cloze Text '+currentClozeText():
+        mode==='rd'?'Tiến độ · Reading TEXT '+currentReadingText():
        mode==='lm'?'Tiến độ · Multiple Choice TEXT '+currentLMText():
        mode==='sp'?(speakingSection==='warm'?'Speaking · Warm-up':speakingSection==='topic4'?'Speaking · Topic 4':speakingSection==='topic5'?'Speaking · Topic 5':'Speaking · Topic 3'):'Tiến độ làm bài';
  }
@@ -1435,6 +1495,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
      const selected=section==='fi'?Number(text)===currentFillText():
        section==='tf'?Number(text)===currentTFText():
        section==='cl'?Number(text)===currentClozeText():
+        section==='rd'?Number(text)===currentReadingText():
        section==='lm'?Number(text)===currentLMText():
        section==='sp'?text===speakingSection:false;
      b.classList.toggle('is-current',section===mode&&selected);
@@ -1486,6 +1547,10 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
       const prev=settings('cl'),spec=clozeByText(which);
       selections.cl={...prev,from:spec.from,to:spec.from+9,order:[]};saveRange();
       switchMode('cl');
+    }else if(section==='rd'&&READING_TEXTS.some(item=>String(item.text)===which)){
+       const prev=settings('rd'),spec=readingByText(which);
+       selections.rd={...prev,from:spec.from,to:spec.from+4,order:[]};saveRange();
+       switchMode('rd');
    }else if(section==='tf'&&['2','18','54','55'].includes(which)){
       const from=which==='55'?26:which==='54'?21:which==='18'?11:1;
       selections.tf={from,to:from+(from>=21?4:9),shuffle:false,order:[]};saveRange();
@@ -1518,7 +1583,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
  }
  if(isMobile()&&previous&&validSections.includes(previous.mode)){
    if(['warm','topic','topic4','topic5'].includes(previous.speaking))speakingSection=previous.speaking;
-   expanded=['fi','cl','tf','lm','sp'].includes(previous.expanded)?previous.expanded:'';
+   expanded=['fi','cl','rd','tf','lm','sp'].includes(previous.expanded)?previous.expanded:'';
    if(expanded){ const old=expanded;expanded='';setExpanded(old); }
    switchMode(previous.mode);
    setView(previous.view==='progress'?'progress':'sections');
