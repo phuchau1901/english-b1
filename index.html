@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172b50">
-<meta name="english-b1-version" content="2026.12.01-speaking-eye-toggle">
+<meta name="english-b1-version" content="2026.12.03-speaking-topic5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English B1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -86,7 +86,7 @@ main>*{min-width:0}
 .fill-text-heading span{font-size:13px;font-weight:600;color:#52708e}
 #nav button{overflow:hidden;text-overflow:ellipsis}
 
-/* Topic 3 and Topic 4 speaking practice for beginner English */
+/* Topics 3, 4, 5 speaking practice for beginner English */
 .speak-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #dbe5f2}
 .speak-tabs button{flex:1 1 230px;text-align:center}
 .topic-hero{background:#fff;border:1px solid #dce2ed;border-radius:14px;padding:20px;margin:0 0 18px}
@@ -381,6 +381,7 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
       <button type="button" data-mobile-sub="sp:warm">Warm-up <small>6 câu hỏi &amp; trả lời</small></button>
        <button type="button" data-mobile-sub="sp:topic">Bốc thăm Topic 3 <small>Bài nói &amp; 6 câu hỏi</small></button>
        <button type="button" data-mobile-sub="sp:topic4">Bốc thăm Topic 4 <small>Cầu lông · 4 câu hỏi</small></button>
+      <button type="button" data-mobile-sub="sp:topic5">Bốc thăm Topic 5 <small>Gia đình · 4 câu hỏi</small></button>
     </div>
   </nav>
   <button type="button" id="mobile-statistics-button">📊 Xem thống kê kết quả các phần</button>
@@ -520,7 +521,7 @@ function norm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").rep
 function val(q){return String(state.answers[q.id]||'').trim()}function correct(q){return isChoiceMode()?val(q)===q.answer:q.answer.some(a=>norm(a)===norm(val(q)))}
 
 // Tổng quan: 100 trắc nghiệm + 30 viết lại + 30 điền từ + 70 Listening (30 True/False + 40 Multiple Choice) + 40 Signs.
-// Speaking có 3 bài tự đánh dấu hoàn thành; xem bài không tự tính là đã luyện.
+// Speaking có 4 mục tự đánh dấu hoàn thành; xem bài không tự tính là đã luyện.
 const STUDY_SPEAKING_KEY='english_b1_speaking_practice_done_v1';
 function readSpeakingProgress(){
   try {const x=JSON.parse(localStorage.getItem(STUDY_SPEAKING_KEY)||'{}');return x&&typeof x==='object'?x:{}} catch(e){return {}}
@@ -532,8 +533,8 @@ function updateStudyProgress(){
   ];
   const speaking=readSpeakingProgress();
   const results=groups.map(([name,questions])=>[name,questions.filter(q=>String(state.answers[q.id]??'').trim()!=='').length,questions.length]);
-  const speakingDone=Number(speaking.warm===true)+Number(speaking.topic===true)+Number(speaking.topic4===true);
-  results.push(['Speaking',speakingDone,3]);
+  const speakingDone=Number(speaking.warm===true)+Number(speaking.topic===true)+Number(speaking.topic4===true)+Number(speaking.topic5===true);
+  results.push(['Speaking',speakingDone,4]);
   const done=results.reduce((sum,r)=>sum+r[1],0);
   const total=results.reduce((sum,r)=>sum+r[2],0);
   const percent=total?Number((done*100/total).toFixed(1)):0;
@@ -584,7 +585,7 @@ const shortStat=s=>s.submitted?`${s.right}/${s.total}`:`—/${s.total}`;
 function updateStatistics(){
   const rows=STAT_SECTIONS.map(s=>({...statsFor(s.mode),label:s.name}));
   const speaking=readSpeakingProgress();
-  const speakingDone=Number(speaking.warm===true)+Number(speaking.topic===true)+Number(speaking.topic4===true);
+  const speakingDone=Number(speaking.warm===true)+Number(speaking.topic===true)+Number(speaking.topic4===true)+Number(speaking.topic5===true);
   const graded=rows.filter(x=>x.submitted);
   const right=graded.reduce((n,x)=>n+x.right,0);
   const count=rows.reduce((n,x)=>n+x.total,0);
@@ -606,12 +607,12 @@ function updateStatistics(){
       const ratio=row.submitted?`${row.right}/${row.total}`:`—/${row.total}`;
       const points=row.submitted?`${scoreText(row.right*row.weight)}/${scoreText(row.total*row.weight)}`:`—/${scoreText(row.total*row.weight)}`;
       return `<tr><td><span class="stat-title">${row.label}</span>${details}</td><td><span class="stats-range">${scope}</span></td><td>${row.answered}/${row.total}</td><td><span class="stats-main-number">${ratio}</span> <span class="stats-muted">${status}</span></td><td>${points}</td></tr>`;
-    }).join('')+`<tr><td><span class="stat-title">Speaking</span><span class="stats-text-breakdown">Warm-up: ${speaking.warm===true?'Đã luyện':'Chưa đánh dấu'} · Topic 3: ${speaking.topic===true?'Đã luyện':'Chưa đánh dấu'} · Topic 4: ${speaking.topic4===true?'Đã luyện':'Chưa đánh dấu'}</span></td><td><span class="stats-range">Tự đánh dấu</span></td><td>${speakingDone}/3 mục</td><td><span class="stats-main-number">${speakingDone}/3</span></td><td>—</td></tr>`;
+    }).join('')+`<tr><td><span class="stat-title">Speaking</span><span class="stats-text-breakdown">Warm-up: ${speaking.warm===true?'Đã luyện':'Chưa đánh dấu'} · Topic 3: ${speaking.topic===true?'Đã luyện':'Chưa đánh dấu'} · Topic 4: ${speaking.topic4===true?'Đã luyện':'Chưa đánh dấu'} · Topic 5: ${speaking.topic5===true?'Đã luyện':'Chưa đánh dấu'}</span></td><td><span class="stats-range">Tự đánh dấu</span></td><td>${speakingDone}/4 mục</td><td><span class="stats-main-number">${speakingDone}/4</span></td><td>—</td></tr>`;
   }
   const foot=document.getElementById('stats-foot');
   if(foot)foot.innerHTML=`<tr><td>Tổng các phần</td><td>Đã áp dụng</td><td>${answered}/${count}</td><td>${right}/${count}</td><td>${scoreText(earned)}/${scoreText(maximum)}</td></tr>`;
   const totals=document.getElementById('stats-totals');
-  if(totals)totals.innerHTML=`<span><b>Tổng câu đúng:</b> ${right}/${count}<br><small>Đã chấm ${graded.length}/6 phần · Speaking ${speakingDone}/3</small></span><span><b>Tổng điểm luyện tập</b><br><strong>${scoreText(earned)} / ${scoreText(maximum)}</strong></span>`;
+  if(totals)totals.innerHTML=`<span><b>Tổng câu đúng:</b> ${right}/${count}<br><small>Đã chấm ${graded.length}/6 phần · Speaking ${speakingDone}/4</small></span><span><b>Tổng điểm luyện tập</b><br><strong>${scoreText(earned)} / ${scoreText(maximum)}</strong></span>`;
   function badge(button,text,submitted){
     if(!button)return;
     let element=button.querySelector('.mobile-stat-badge');
@@ -633,10 +634,11 @@ function updateStatistics(){
     const x=statsFor('tf',from);badge(document.querySelector(`[data-mobile-sub="tf:${i}"]`),shortStat(x),x.submitted);
   }
   for(const {text,from} of LM_SPECS){const x=statsFor('lm',from);badge(document.querySelector(`[data-mobile-sub="lm:${text}"]`),shortStat(x),x.submitted);}
-  badge(document.querySelector('[data-expand="sp"]'),speakingDone+'/3',speakingDone===3);
+  badge(document.querySelector('[data-expand="sp"]'),speakingDone+'/4',speakingDone===4);
   badge(document.querySelector('[data-mobile-sub="sp:warm"]'),speaking.warm===true?'✓ Xong':'Chưa xong',speaking.warm===true);
   badge(document.querySelector('[data-mobile-sub="sp:topic"]'),speaking.topic===true?'✓ Xong':'Chưa xong',speaking.topic===true);
    badge(document.querySelector('[data-mobile-sub="sp:topic4"]'),speaking.topic4===true?'✓ Xong':'Chưa xong',speaking.topic4===true);
+   badge(document.querySelector('[data-mobile-sub="sp:topic5"]'),speaking.topic5===true?'✓ Xong':'Chưa xong',speaking.topic5===true);
 }
 (function setupStatsDashboard(){
   const trigger=document.getElementById('stats-toggle');
@@ -1003,6 +1005,40 @@ Cầu lông là môn thể thao yêu thích của tôi. Cảm ơn đã lắng ng
 };
 let topic4Edits={};try{topic4Edits=JSON.parse(localStorage.getItem(TOPIC4_KEY))||{}}catch(e){}
 function saveTopic4Edits(){try{localStorage.setItem(TOPIC4_KEY,JSON.stringify(topic4Edits))}catch(e){}}
+
+const TOPIC5_KEY='b1_speaking_topic5_beginner_v1';
+const topic5={
+ title:'Topic 5: Describe someone in your family who you love',
+ vi:'Miêu tả người thân trong gia đình mà bạn yêu quý',
+ speech:`Hello. Today I want to talk about my mother.
+
+I love my mother very much. She is not very tall. She has short black hair and brown eyes.
+
+My mother is kind and friendly. She gets up early and cooks for our family. She always helps me when I have a problem.
+
+I love her because she takes care of me. She listens to me when I feel sad. She makes me happy every day.
+
+My mother is very important to me. Thank you for listening.`,
+ translation:`Xin chào. Hôm nay tôi muốn nói về mẹ của tôi.
+
+Tôi yêu mẹ rất nhiều. Mẹ không cao lắm. Mẹ có mái tóc đen ngắn và đôi mắt nâu.
+
+Mẹ tôi tốt bụng và thân thiện. Mẹ dậy sớm và nấu ăn cho gia đình. Mẹ luôn giúp tôi khi tôi gặp vấn đề.
+
+Tôi yêu mẹ vì mẹ chăm sóc tôi. Mẹ lắng nghe khi tôi buồn. Mẹ làm tôi vui mỗi ngày.
+
+Mẹ rất quan trọng đối với tôi. Cảm ơn đã lắng nghe.`,
+ tags:['1. My mother','2. Not very tall','3. Short black hair · Brown eyes','4. Kind and friendly','5. Takes care of me'],
+ questions:[
+  {q:'How is this person related to you?',vi:'Người này có quan hệ gì với bạn?',a:'She is my mother.',v:'Đó là mẹ của tôi.'},
+  {q:'What does this person look like?',vi:'Người này trông như thế nào?',a:'She is not very tall. She has short black hair and brown eyes.',v:'Mẹ không cao lắm. Mẹ có tóc đen ngắn và mắt nâu.'},
+  {q:'What is she like?',vi:'Tính cách mẹ bạn như thế nào?',a:'She is kind and friendly. She always helps our family.',v:'Mẹ tốt bụng và thân thiện. Mẹ luôn giúp đỡ gia đình.'},
+  {q:'Why do you love this person?',vi:'Vì sao bạn yêu quý người này?',a:'I love my mother because she takes care of me and listens to me.',v:'Tôi yêu mẹ vì mẹ chăm sóc và lắng nghe tôi.'}
+ ]
+};
+let topic5Edits={};try{topic5Edits=JSON.parse(localStorage.getItem(TOPIC5_KEY))||{}}catch(e){}
+function saveTopic5Edits(){try{localStorage.setItem(TOPIC5_KEY,JSON.stringify(topic5Edits))}catch(e){}}
+
 let speakingSection='warm';
 // Learner can conceal every speaking question/answer but still hear the audio.
 const SPEAKING_VISIBILITY_KEY='english_b1_speaking_listen_only_v1';
@@ -1182,13 +1218,41 @@ function renderTopic4(root){
     root.append(card);addSpeakingNav(i+1,card);
   });
 }
+function renderTopic5(root){
+  const intro=document.createElement('div');intro.className='topic-hero';
+  intro.innerHTML='<h2>👩‍👦 Bốc thăm chủ đề nói – Topic 5</h2><p><b>Describe someone in your family who you love.</b></p><div class="topic-tags"></div><p class="muted">Bài mẫu nói về mẹ, dùng từ đơn giản. Bạn có thể sửa ngoại hình và tính cách cho đúng với người thân của mình.</p>';
+  const tags=intro.querySelector('.topic-tags');
+  topic5.tags.forEach(t=>{const span=document.createElement('span');span.textContent=t;tags.appendChild(span)});
+  root.append(intro);
+  const article=document.createElement('article');article.className='card';article.id='topic5-speech';article.dataset.listenLabel='Bài nói Topic 5';
+  article.innerHTML='<h3>1. Bài nói hoàn chỉnh – Easy English</h3><p class="muted">Bài nói màu xanh có thể sửa. Bạn có thể nghe thường hoặc nghe chậm để luyện phát âm.</p><div id="topic5-article-text" class="speaking-answer topic-main" contenteditable="true" role="textbox" aria-label="Bài nói mẫu Topic 5"></div><div class="speak-tools"><button class="topic5-listen" type="button">🔊 Nghe bài nói</button><button class="topic5-slow" type="button">🐢 Nghe chậm</button><button class="topic5-reset" type="button">↺ Khôi phục bài mẫu</button></div><details><summary class="muted" style="cursor:pointer;margin-top:14px">Xem nghĩa tiếng Việt của bài nói</summary><div class="topic-vietnamese" id="topic5-viet"></div></details>';
+  root.append(article);
+  const speechEl=article.querySelector('#topic5-article-text');speechEl.textContent=topic5Edits.speech??topic5.speech;
+  article.querySelector('#topic5-viet').textContent=topic5.translation;
+  speechEl.addEventListener('input',()=>{topic5Edits.speech=speechEl.textContent;saveTopic5Edits()});
+  article.querySelector('.topic5-listen').onclick=()=>speakEnglish(speechEl.textContent);
+  article.querySelector('.topic5-slow').onclick=()=>speakEnglish(speechEl.textContent,true);
+  article.querySelector('.topic5-reset').onclick=()=>{if(!confirm('Khôi phục bài nói mẫu Topic 5?'))return;delete topic5Edits.speech;speechEl.textContent=topic5.speech;saveTopic5Edits()};
+  addSpeakingNav('Bài',article);
+  const head=document.createElement('h2');head.className='topic-subtitle';head.textContent='2. Câu hỏi & trả lời mẫu (4 câu)';root.append(head);
+  const sub=document.createElement('p');sub.className='muted';sub.textContent='Trả lời theo 4 gợi ý trong ảnh. Nhấn 🔊 để nghe câu hỏi hoặc câu trả lời mẫu.';root.append(sub);
+  topic5.questions.forEach((item,i)=>{
+    const card=document.createElement('article');card.className='card topic-qa';card.id='topic5-qa-'+(i+1);card.dataset.listenLabel='Câu '+(i+1);
+    card.innerHTML=`<h3>${i+1}. ${esc(item.q)}</h3><p class="muted">${esc(item.vi)}</p><div class="speaking-answer topic-answer" contenteditable="true" role="textbox" aria-label="Câu trả lời Topic 5 số ${i+1}"></div><p class="topic-note">Nghĩa: ${esc(item.v)}</p><div class="speak-tools"><button class="listen-question" type="button">🔊 Nghe câu hỏi</button><button class="listen-answer" type="button">🔊 Nghe câu trả lời</button></div>`;
+    const a=card.querySelector('.topic-answer');a.textContent=topic5Edits['q'+i]??item.a;
+    a.addEventListener('input',()=>{topic5Edits['q'+i]=a.textContent;saveTopic5Edits()});
+    card.querySelector('.listen-question').onclick=()=>speakEnglish(item.q);
+    card.querySelector('.listen-answer').onclick=()=>speakEnglish(a.textContent,true);
+    root.append(card);addSpeakingNav(i+1,card);
+  });
+}
 function renderSpeaking(){
  $('#mc').classList.remove('active');$('#wr').classList.remove('active');$('#fi').classList.remove('active');$('#sg').classList.remove('active');$('#tf').classList.remove('active');$('#lm').classList.remove('active');$('#sp').classList.add('active');
- $('#status').textContent=speakingSection==='warm'?'6 câu hỏi · Warm-up (1 minute)':speakingSection==='topic4'?'Topic 4 · 1 bài nói + 4 câu hỏi & trả lời':'Topic 3 · 1 bài nói + 6 câu hỏi & trả lời';
+ $('#status').textContent=speakingSection==='warm'?'6 câu hỏi · Warm-up (1 minute)':speakingSection==='topic4'?'Topic 4 · 1 bài nói + 4 câu hỏi & trả lời':speakingSection==='topic5'?'Topic 5 · 1 bài nói + 4 câu hỏi & trả lời':'Topic 3 · 1 bài nói + 6 câu hỏi & trả lời';
  $('#bar').style.width='100%';$('#nav').innerHTML='';$('#result').classList.add('hidden');
  const root=$('#questions');root.innerHTML='';
  const nav=document.createElement('div');nav.className='speak-tabs';
- nav.innerHTML='<button id="btn-warm" type="button">Warm-up (6 câu)</button><button id="btn-topic" type="button">Bốc thăm · Topic 3</button><button id="btn-topic4" type="button">Bốc thăm · Topic 4</button>';
+ nav.innerHTML='<button id="btn-warm" type="button">Warm-up (6 câu)</button><button id="btn-topic" type="button">Bốc thăm · Topic 3</button><button id="btn-topic4" type="button">Bốc thăm · Topic 4</button><button id="btn-topic5" type="button">Bốc thăm · Topic 5</button>';
  root.append(nav);
  createSpeakingVisibilityControl(root);
   const practice=document.createElement('label');
@@ -1207,9 +1271,11 @@ function renderSpeaking(){
   nav.querySelector('#btn-warm').classList.toggle('active',speakingSection==='warm');
  nav.querySelector('#btn-topic').classList.toggle('active',speakingSection==='topic');
   nav.querySelector('#btn-topic4').classList.toggle('active',speakingSection==='topic4');
+  nav.querySelector('#btn-topic5').classList.toggle('active',speakingSection==='topic5');
  nav.querySelector('#btn-warm').onclick=()=>{speakingSection='warm';renderSpeaking()};
  nav.querySelector('#btn-topic').onclick=()=>{speakingSection='topic';renderSpeaking()};
   nav.querySelector('#btn-topic4').onclick=()=>{speakingSection='topic4';renderSpeaking()};
+  nav.querySelector('#btn-topic5').onclick=()=>{speakingSection='topic5';renderSpeaking()};
  if(speakingSection==='warm'){
   const intro=document.createElement('div');intro.className='speaking-intro';
   intro.innerHTML='<h2>Warm-up (1 minute)</h2><p>Giám khảo chọn ngẫu nhiên 2–3 câu hỏi. Luyện trả lời ngắn gọn, tự nhiên.</p><div class="rubric"><span>Content: 6</span><span>Grammar: 4</span><span>Pronunciation: 5</span><span>Fluency: 5</span><span>Total: 20</span></div><p class="muted">Câu trả lời màu xanh là mẫu luyện nói. Bấm vào để chỉnh sửa thông tin thật của bạn.</p>';
@@ -1226,6 +1292,7 @@ function renderSpeaking(){
   return;
  }
  if(speakingSection==='topic4'){renderTopic4(root);return;}
+ if(speakingSection==='topic5'){renderTopic5(root);return;}
  const intro=document.createElement('div');intro.className='topic-hero';
  intro.innerHTML='<h2>🎉 Bốc thăm chủ đề nói – Topic 3</h2><p><b>Describe the party that you enjoyed.</b></p><p class="muted">Mô tả bữa tiệc mà bạn yêu thích · Bài mẫu dùng từ đơn giản, câu ngắn và dễ đọc, dựa theo gợi ý ở trang cuối PDF.</p><div class="topic-tags"><span>1. Birthday party</span><span>2. Friend’s house</span><span>3. Last month</span><span>4. Ten friends</span><span>5. Food · Songs · Games</span><span>6. Cake and fun</span></div><p class="muted">Đây là tình huống mẫu để luyện thi, không phải sự kiện cá nhân đã được xác nhận. Bạn có thể sửa nội dung theo trải nghiệm thật.</p>';
  root.append(intro);
@@ -1295,7 +1362,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
    heading.textContent=mode==='fi'?'Tiến độ · TEXT '+currentFillText():
        mode==='tf'?'Tiến độ · True/False TEXT '+currentTFText():
        mode==='lm'?'Tiến độ · Multiple Choice TEXT '+currentLMText():
-       mode==='sp'?(speakingSection==='warm'?'Speaking · Warm-up':speakingSection==='topic4'?'Speaking · Topic 4':'Speaking · Topic 3'):'Tiến độ làm bài';
+       mode==='sp'?(speakingSection==='warm'?'Speaking · Warm-up':speakingSection==='topic4'?'Speaking · Topic 4':speakingSection==='topic5'?'Speaking · Topic 5':'Speaking · Topic 3'):'Tiến độ làm bài';
  }
  function setView(view){
    menuView=view==='progress'?'progress':'sections';
@@ -1362,7 +1429,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
        const prev=settings('lm'),spec=lmByText(which),from=spec.from;
        selections.lm={...prev,from,to:from+spec.length-1,order:[]};saveRange();
        switchMode('lm');
-   }else if(section==='sp'&&['warm','topic','topic4'].includes(which)){
+   }else if(section==='sp'&&['warm','topic','topic4','topic5'].includes(which)){
       speakingSection=which;
       switchMode('sp');
    }else return;
@@ -1385,7 +1452,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
    try{previous=JSON.parse(localStorage.getItem('english_b1_mobile_nav_v2')||'null')}catch(e){}
  }
  if(isMobile()&&previous&&validSections.includes(previous.mode)){
-   if(['warm','topic','topic4'].includes(previous.speaking))speakingSection=previous.speaking;
+   if(['warm','topic','topic4','topic5'].includes(previous.speaking))speakingSection=previous.speaking;
    expanded=['fi','tf','lm','sp'].includes(previous.expanded)?previous.expanded:'';
    if(expanded){ const old=expanded;expanded='';setExpanded(old); }
    switchMode(previous.mode);
