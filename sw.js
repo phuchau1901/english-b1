@@ -1,5 +1,5 @@
 // English B1 PWA - fast start for iPhone; never touches saved quiz answers.
-const APP_CACHE='english-b1-iphone-v25-selective-word-export';
+const APP_CACHE='english-b1-iphone-v27-word-inline-blank-boxes';
 const AUDIO_CACHE='english-b1-audio-v1';
 const HOME=new URL('./index.html',self.registration.scope).href;
 const MEDIA=['listening-text2.mp3','listening-text18.mp3','listening-text7.mp3','listening-text10.mp3','listening-text54.mp3','listening-text55.mp3','listening-text33.mp3','listening-text34.mp3'];

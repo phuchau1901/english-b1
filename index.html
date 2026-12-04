@@ -357,6 +357,15 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
 .word-choice{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;min-height:30px}
 .word-choice small{font-size:12px;color:#617898}
 .word-export-group input{width:18px;height:18px;accent-color:#2859c5;flex:none}
+.word-print-mode{padding:13px 19px;border-top:1px solid #dce4f1;background:#f8fbff;display:grid;gap:9px}
+.word-print-mode>strong{color:#203e70;font-size:15px}
+.word-print-mode-options{display:flex;flex-wrap:wrap;gap:10px 20px}
+.word-print-mode-options label{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}
+.word-print-mode-options input{width:18px;height:18px;accent-color:#2859c5}
+.word-answer-source{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.word-answer-source[hidden]{display:none!important}
+.word-answer-source label{font-size:13px;color:#506786;font-weight:700}
+.word-answer-source select{border-radius:8px;border:1px solid #bbcce4;background:white;color:#193358;padding:9px;max-width:100%;font-size:14px}
+.word-answer-note{font-size:12px;color:#59718d;margin:0;line-height:1.5}
 .word-export-foot{padding:14px 18px;border-top:1px solid #dce4f1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .word-export-foot small{font-size:13px;color:#60728d}
 .word-export-foot button:disabled{opacity:.5;cursor:not-allowed}
@@ -471,8 +480,20 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
 </div><div id="result" class="result hidden"></div><div class="filters"><button data-filter="all" class="active">Tất cả</button><button data-filter="wrong">Sai / chưa khớp</button><button data-filter="blank">Chưa làm</button></div><div id="questions"></div><footer><button class="primary" id="bottom">Nộp phần này</button></footer></section></main>
 <div id="word-export-dialog" class="word-export-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="word-export-title">
  <div class="word-export-window">
-  <div class="word-export-head"><div><h2 id="word-export-title">🖨️ Chọn bài để xuất Word</h2><p>Chọn một hoặc nhiều phần và TEXT. Word chỉ in đáp án bạn đã làm; chỗ chưa làm giữ trống để luyện trên giấy.</p></div><button type="button" class="word-export-close" data-word-close aria-label="Đóng">×</button></div>
+  <div class="word-export-head"><div><h2 id="word-export-title">🖨️ Chọn bài để xuất Word</h2><p>Chọn một hoặc nhiều phần và TEXT, sau đó chọn cách in đáp án.</p></div><button type="button" class="word-export-close" data-word-close aria-label="Đóng">×</button></div>
   <div id="word-export-options" class="word-export-grid"></div>
+  <div class="word-print-mode" role="group" aria-label="Chế độ in đáp án">
+   <strong>Chế độ in</strong>
+   <div class="word-print-mode-options">
+    <label><input type="radio" name="word-answer-mode" value="blank" checked> Không có đáp án – để trống hoàn toàn</label>
+    <label><input type="radio" name="word-answer-mode" value="answers"> Có đáp án</label>
+   </div>
+   <div id="word-answer-source-wrap" class="word-answer-source" hidden>
+    <label for="word-answer-source">Lấy đáp án từ:</label>
+    <select id="word-answer-source"><option value="mine">Bài đã làm trên web (chưa làm vẫn trống)</option><option value="correct">Đáp án đúng theo dữ liệu bộ đề</option></select>
+   </div>
+   <p class="word-answer-note">Fill in the blanks: các ô điền có viền nằm ngay trong dòng văn bản, giữ chỗ trống để viết tay khi in không đáp án.</p>
+  </div>
   <div class="word-export-foot"><small id="word-export-count">0 bài/phần đã chọn</small><button type="button" data-word-close>Đóng</button><button type="button" id="word-export-start" class="primary">📄 Tải file Word (.docx)</button><div id="word-export-status" role="status" aria-live="polite"></div></div>
  </div>
 </div>
@@ -1624,12 +1645,20 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
 })();
 
 // English B1: multi-section export to a local, editable Word document.
-// The student's saved choices are printed; correct-answer keys are NEVER inserted.
+// Explicit answer mode: none, saved submissions, or bank answer key.
 (function enableWordPrinting(){
  const dialog=document.getElementById('word-export-dialog');
  const opts=document.getElementById('word-export-options');
  const status=document.getElementById('word-export-status');
  const btn=document.getElementById('word-export-start');
+ const modeRadios=[...dialog.querySelectorAll('input[name="word-answer-mode"]')];
+ const answerSourceControl=document.getElementById('word-answer-source');
+ const sourceWrap=document.getElementById('word-answer-source-wrap');
+ function answerMode(){return modeRadios.find(r=>r.checked)?.value||'blank'}
+ function selectedAnswerSource(){return answerSourceControl.value}
+ function syncPrintControls(){sourceWrap.hidden=answerMode()!=='answers'}
+ modeRadios.forEach(r=>r.addEventListener('change',syncPrintControls));
+ syncPrintControls();
  const config=[
    {id:'mc',label:'Vocabulary & Grammar',children:[['range','Phạm vi đã áp dụng']]},
    {id:'wr',label:'Sentence Transformation · Viết lại câu',children:[['range','Phạm vi đã áp dụng']]},
@@ -1680,7 +1709,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
     updateChoices();
   }));
   opts.querySelectorAll('input[data-word-child]').forEach(child=>child.addEventListener('change',updateChoices));
-  status.textContent='';updateChoices();dialog.hidden=false;
+  status.textContent='';updateChoices();syncPrintControls();dialog.hidden=false;
   document.body.classList.add('word-export-open');
   dialog.querySelector('.word-export-close').focus();
  }
@@ -1690,17 +1719,25 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
  dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()});
  document.addEventListener('keydown',e=>{if(!dialog.hidden&&e.key==='Escape')closeDialog()});
  const xe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
- function txtRun(content,{bold=false,green=false,size=21}={}){
-  const pr=`<w:rPr>${bold?'<w:b/>':''}${green?'<w:color w:val="12613A"/>':''}<w:sz w:val="${size}"/><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial"/></w:rPr>`;
+ function txtRun(content,{bold=false,green=false,size=21,box=false,answered=false}={}){
+  const boxStyle=box?`<w:bdr w:val="single" w:sz="10" w:color="${answered?'16854C':'8398BA'}" w:space="5"/><w:shd w:val="clear" w:color="auto" w:fill="${answered?'E1F5E8':'F6F9FE'}"/>`:'';
+  const pr=`<w:rPr>${bold?'<w:b/>':''}${green?'<w:color w:val="12613A"/>':''}${boxStyle}<w:sz w:val="${size}"/><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial"/></w:rPr>`;
   return `<w:r>${pr}<w:t xml:space="preserve">${xe(content)}</w:t></w:r>`;
  }
  function para(runs,{size=21,bold=false,heading=false,breakPage=false,after=115,before=0,keepNext=false,indent=0}={}){
   const parts=Array.isArray(runs)?runs:[{text:String(runs),bold}];
-  return `<w:p><w:pPr>${breakPage?'<w:pageBreakBefore/>':''}${keepNext?'<w:keepNext/>':''}<w:spacing w:before="${before}" w:after="${after}" w:line="292" w:lineRule="auto"/>${indent?`<w:ind w:left="${indent}"/>`:''}${heading?'<w:outlineLvl w:val="1"/>':''}</w:pPr>${parts.map(r=>txtRun(r.text,{size:r.size||size,bold:r.bold??bold,green:r.green})).join('')}</w:p>`;
+  return `<w:p><w:pPr>${breakPage?'<w:pageBreakBefore/>':''}${keepNext?'<w:keepNext/>':''}<w:spacing w:before="${before}" w:after="${after}" w:line="292" w:lineRule="auto"/>${indent?`<w:ind w:left="${indent}"/>`:''}${heading?'<w:outlineLvl w:val="1"/>':''}</w:pPr>${parts.map(r=>txtRun(r.text,{size:r.size||size,bold:r.bold??bold,green:r.green,box:r.box,answered:r.answered})).join('')}</w:p>`;
  }
  const hardBlank='____________________________';
  const getVal=q=>String(state.answers[q.id]??'').trim();
- const chosenText=(q)=>q.options?.[getVal(q)]||'';
+ function answerForPrint(q){
+   if(answerMode()!=='answers'||!q)return '';
+   if(selectedAnswerSource()==='mine')return getVal(q);
+   const key=q.answer;
+   return String(Array.isArray(key)?key[0]??'':key??'').trim();
+ }
+ const chosenText=q=>q.options?.[answerForPrint(q)]||'';
+ const speakingAnswer=(saved,fallback)=>answerMode()==='blank'?hardBlank:(selectedAnswerSource()==='mine'?saved??fallback:fallback);
  const originalOptions=(group,q)=>{
    const keys=Object.keys(q.options||{}),s=settings(group);
    const saved=s.shuffleAnswers&&s.answerOrders?.[String(q.id)];
@@ -1723,8 +1760,8 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
  function questionBlock(group,q,{question=true,numLabel=null}={}){
    if(question)documentParts.push(para(`${numLabel??q.displayNo??num(q)}. ${q.question||''}`,{bold:true,after:65,keepNext:true}));
    if(q.sign)documentParts.push(para('Biển báo: '+q.sign,{size:19,after:55}));
-   const choices=originalOptions(group,q),saved=getVal(q);
-   // [X] marks the learner's own selection, never the answer key.
+   const choices=originalOptions(group,q),saved=answerForPrint(q);
+   // [X] marks the chosen answer source; no-answer mode leaves every box empty.
    for(const option of choices){
      const marked=option.original===saved;
      documentParts.push(para([{text:`${marked?'[X]':'[ ]'}  ${option.label}.  `,bold:marked},{text:option.text,bold:marked}],{size:19,after:45,indent:260}));
@@ -1732,8 +1769,31 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
    documentParts.push(para('',{after:135}));
  }
  const fillNumberFrom=(t)=>t===3?0:t===17?10:20;
- function passageWithAnswers(parts,lookup,emptyText='____________'){
-    return parts.map(x=>typeof x==='number'?`(${x}) ${lookup(x)||emptyText}`:x).join('');
+ // Fill in the blanks uses bordered, editable inline Word runs in the SAME paragraph,
+ // matching the boxes placed inside the original web passage.
+ function writeFillPassage(parts,offset){
+   let runs=[];
+   const flush=()=>{
+     if(runs.some(r=>r.text.trim()))documentParts.push(para(runs,{size:19,after:145}));
+     runs=[];
+   };
+   const appendText=value=>{
+      const sections=String(value).split(/(\n\s*\n)/);
+      sections.forEach(part=>{
+        if(/^\n\s*\n$/.test(part))flush();
+        else if(part)runs.push({text:part.replace(/\n/g,' ')});
+      });
+   };
+   for(const item of parts){
+     if(typeof item==='number'){
+       const answer=answerForPrint(fi[offset+item-1]);
+       runs.push({text:`\u00a0(${item})\u00a0`,bold:true});
+       const padded=answer?'\u00a0\u00a0'+answer.replace(/\s+/g,'\u00a0')+'\u00a0\u00a0':'\u00a0'.repeat(13);
+       runs.push({text:padded,box:true,answered:!!answer,bold:!!answer,green:!!answer});
+       runs.push({text:' '});
+     }else appendText(item);
+   }
+   flush();
  }
  function sectionContent(group,id){
    const t=id==='range'?null:Number(id);
@@ -1754,7 +1814,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
       docSection('Sentence Transformation · Viết lại câu',`Câu ${settings(group).from}–${settings(group).to} · ${a.length} câu`);
       for(const q of a){
        documentParts.push(para(`${num(q)}. ${q.question}`,{bold:true,after:55,keepNext:true}));
-       const v=getVal(q)||hardBlank;
+       const v=answerForPrint(q)||hardBlank;
        const base=q.stem||'Viết lại câu: …';
        const stem=/…|_{3,}|\.{3,}/.test(base)?base.replace(/…|_{3,}|\.{3,}/,v):base+' '+v;
        documentParts.push(para([{text:'Viết lại:  ',bold:true},{text:stem}],{size:20,after:210,indent:250}));
@@ -1762,11 +1822,10 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
       return;
    }
    if(group==='fi'){
-      docSection(`Fill in the blanks · TEXT ${t}`,'10 chỗ trống · phần đã làm giữ nội dung, phần chưa làm để trống');
+      docSection(`Fill in the blanks · TEXT ${t}`,'10 ô điền trực tiếp trong đoạn văn');
       for(const p of passages.filter(x=>x.text===t)){
-         documentParts.push(para(p.name,{size:23,bold:true,after:70,keepNext:true}));
-         const content=passageWithAnswers(p.parts,n=>getVal(fi[p.offset+n-1]));
-         documentParts.push(...content.split(/\n\s*\n/).map(x=>para(x,{after:175})));
+         documentParts.push(para(p.name,{size:23,bold:true,after:75,keepNext:true}));
+         writeFillPassage(p.parts,p.offset);
       }
       return;
    }
@@ -1811,17 +1870,22 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
       if(warm){
          speaking.forEach((q,i)=>{
            documentParts.push(para(`${i+1}. ${q[0]}`,{bold:true,after:50}));
-           documentParts.push(para(speakingEdits[i]??q[1],{after:155,indent:260}));
+           documentParts.push(para(speakingAnswer(speakingEdits[i],q[1]),{after:155,indent:260}));
          });
       }else{
          const obj=id==='topic'?topic3:id==='topic4'?topic4:topic5;
          const edits=id==='topic'?topicEdits:id==='topic4'?topic4Edits:topic5Edits;
          documentParts.push(para(obj.title||'Speaking Topic',{bold:true,after:120}));
-         (edits.speech??obj.speech).split(/\n\s*\n/).forEach(x=>documentParts.push(para(x,{after:160})));
+         if(answerMode()==='blank'){
+           for(let n=0;n<6;n++)documentParts.push(para(hardBlank+'   '+hardBlank,{after:200}));
+         }else{
+           const sample=selectedAnswerSource()==='mine'?(edits.speech??obj.speech):obj.speech;
+           sample.split(/\n\s*\n/).forEach(x=>documentParts.push(para(x,{after:160})));
+         }
          documentParts.push(para('Câu hỏi và trả lời',{bold:true,size:24,after:100}));
          obj.questions.forEach((q,i)=>{
            documentParts.push(para(`${i+1}. ${q.q}`,{bold:true,after:50}));
-           documentParts.push(para(edits['q'+i]??q.a,{after:155,indent:260}));
+           documentParts.push(para(speakingAnswer(edits['q'+i],q.a),{after:155,indent:260}));
          });
       }
    }
@@ -1853,7 +1917,7 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
  }
  function createDocx(){
    const zip=new JSZip();
-   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${documentParts.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1050" w:right="1100" w:bottom="1050" w:left="1100" w:header="700" w:footer="700" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${documentParts.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1050" w:right="850" w:bottom="1050" w:left="850" w:header="700" w:footer="700" w:gutter="0"/></w:sectPr></w:body></w:document>`;
    zip.file('[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
    zip.file('_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
    zip.file('word/document.xml',doc);
@@ -1870,13 +1934,19 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
      await prepareImages(selected);
      documentParts=[];sectionsAdded=0;images=[];docRel=[];
      documentParts.push(para('ENGLISH B1 · PHIẾU LUYỆN TẬP',{size:23,bold:true,after:120}));
-     documentParts.push(para('Dấu [X]: đáp án đã chọn trên web · [ ]: chưa chọn. Các chỗ trống chưa làm không được tự điền đáp án.',{size:17,after:180}));
+     const helpText=answerMode()==='blank'
+       ?'KHÔNG CÓ ĐÁP ÁN · Tất cả ô lựa chọn và ô điền đều trống để làm bài trên giấy.'
+       :selectedAnswerSource()==='mine'
+        ?'CÓ ĐÁP ÁN · Chỉ in những câu đã làm trên web; câu chưa làm giữ trống.'
+        :'CÓ ĐÁP ÁN · Dùng đáp án lưu trong ngân hàng đề; các đáp án tham khảo chưa chắc trùng đáp án chính thức.';
+     documentParts.push(para(helpText,{size:17,after:180}));
      for(const chosen of selected){const colon=chosen.indexOf(':');sectionContent(chosen.slice(0,colon),chosen.slice(colon+1))}
      const blob=await createDocx();
-     const filename=`English_B1_Bai_Da_Chon_${new Date().toISOString().slice(0,10)}.docx`;
+     const suffix=answerMode()==='blank'?'Khong_Dap_An':selectedAnswerSource()==='mine'?'Dap_An_Da_Lam':'Dap_An_Bo_De';
+     const filename=`English_B1_${suffix}_${new Date().toISOString().slice(0,10)}.docx`;
      const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=filename;
      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-     status.textContent=`Đã tạo Word: ${selected.length} bài/phần. Nếu iPhone chưa thấy file, hãy mở mục Tệp (Files) → Downloads.`;
+     status.textContent=`Đã xuất Word ${answerMode()==='blank'?'không có đáp án':'có đáp án'}: ${selected.length} bài/phần. Nếu iPhone chưa thấy, mở Tệp (Files) → Downloads.`;
    }catch(e){console.error('Word export',e);status.textContent='Chưa xuất được Word: '+(e?.message||String(e))}
    finally{btn.disabled=false}
  });
