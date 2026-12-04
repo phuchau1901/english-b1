@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172b50">
-<meta name="english-b1-version" content="2026.12.03-reading-16-22-24-25">
+<meta name="english-b1-version" content="2026.12.04-selective-word-export">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English B1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -339,13 +339,36 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
 
 .reading-source{margin:8px 0 14px;color:#526987;font-size:14px;line-height:1.6}.reading-source a{color:#2859c5;font-weight:700;text-underline-offset:3px}.reading-title{font-size:18px;margin:0 0 5px;color:#203a62}
 @media(max-width:720px){#rd-text-range{display:none!important}}
+
+/* Export selected B1 sections as editable Word (.docx), with saved answers only. */
+.word-export-toolbar{max-width:1120px;margin:12px auto 0;padding:0 14px}
+.word-export-button{display:inline-flex;align-items:center;gap:8px;border-radius:10px;background:#fff;border:1px solid #a9c4ed;color:#1e4e97;font-size:14px;font-weight:800;padding:11px 16px}
+.word-export-overlay[hidden]{display:none!important}
+.word-export-overlay{position:fixed;inset:0;z-index:450;background:#09162b9c;display:grid;place-items:center;padding:14px;overflow:auto}
+.word-export-open{overflow:hidden}
+.word-export-window{width:min(850px,100%);max-height:min(90dvh,940px);display:flex;flex-direction:column;background:#fff;color:#193358;border-radius:17px;box-shadow:0 20px 75px #0004;overflow:hidden}
+.word-export-head{padding:17px 20px;border-bottom:1px solid #dde5f1;display:flex;align-items:start;justify-content:space-between;gap:10px}
+.word-export-head h2{margin:0;font-size:21px}.word-export-head p{font-size:13px;color:#59708d;margin:4px 0 0}
+.word-export-close{border:none;font-size:25px;min-width:43px;min-height:43px;padding:3px}
+.word-export-grid{padding:12px 16px 20px;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.word-export-group{border:1px solid #d2dfee;border-radius:11px;padding:12px;min-width:0;background:#f9fbff}
+.word-parent{display:flex;align-items:center;gap:9px;color:#203e70;font-size:15px;cursor:pointer}
+.word-subchoices{display:grid;gap:6px;margin:9px 0 0 6px;padding-left:16px;border-left:2px solid #dce6f4}
+.word-choice{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;min-height:30px}
+.word-choice small{font-size:12px;color:#617898}
+.word-export-group input{width:18px;height:18px;accent-color:#2859c5;flex:none}
+.word-export-foot{padding:14px 18px;border-top:1px solid #dce4f1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.word-export-foot small{font-size:13px;color:#60728d}
+.word-export-foot button:disabled{opacity:.5;cursor:not-allowed}
+#word-export-status{width:100%;font-size:13px;color:#245e44}
+@media(max-width:720px){.word-export-toolbar{padding:0 12px}.word-export-button{width:100%;justify-content:center}.word-export-grid{grid-template-columns:1fr}.word-export-window{max-height:94dvh}.word-export-foot button{flex:1 1 180px}}
 </style></head><body><header><div class="mobile-topbar"><button id="progress-open" type="button" aria-label="Mở menu phần thi và tiến độ" aria-controls="progress-sidebar" aria-expanded="false">☰</button><h1>English B1 · Luyện thi</h1></div><div id="study-progress" class="study-progress" role="group" aria-label="Thanh tiến độ luyện thi English B1">
   <div class="study-progress-heading"><strong>Tiến độ luyện thi</strong><span id="study-progress-value" aria-live="polite">0/334 mục · 0%</span></div>
   <div class="study-progress-rail" id="study-progress-rail" role="progressbar" aria-label="Tiến độ luyện tập tổng hợp" aria-valuemin="0" aria-valuemax="334" aria-valuenow="0"><div class="study-progress-fill" id="study-progress-fill"></div></div>
   <div class="study-progress-groups" id="study-progress-groups" aria-label="Tiến độ từng phần"></div>
 </div></header>
 <div class="stats-toggle-area"><button id="stats-toggle" class="stats-toggle-button" type="button" aria-expanded="false" aria-controls="stats-dashboard">📊 Thống kê đúng / tổng theo phạm vi đã áp dụng <span aria-hidden="true">▾</span></button></div>
-<section id="stats-dashboard" class="stats-dashboard" hidden aria-label="Thống kê kết quả học tập">
+<div class="word-export-toolbar"><button type="button" id="word-export-open" class="word-export-button">🖨️ In / Xuất Word – Chọn nhiều phần thi</button></div><section id="stats-dashboard" class="stats-dashboard" hidden aria-label="Thống kê kết quả học tập">
   <h2>📊 Thống kê kết quả từng phần</h2>
   <p class="stats-desc">Dựa trên <b>phạm vi đã áp dụng</b> của mỗi phần. TEXT được chọn tính một lần trong tổng kết. Chỉ hiện số đúng sau khi nộp bài.</p>
   <table class="stats-table"><thead><tr><th>Phần luyện thi</th><th>Phạm vi / TEXT</th><th>Đã trả lời</th><th>Đúng / tổng</th><th>Điểm luyện tập</th></tr></thead><tbody id="stats-rows"></tbody><tfoot id="stats-foot"></tfoot></table>
@@ -445,7 +468,15 @@ body.mode-sp.speaking-listen-only #questions article.card .speak-tools{margin-to
   <div class="audio-heading"><div><h2 id="listening-track-title">🎧 Bài nghe Listening – TEXT 2</h2><p>Nghe trực tiếp đoạn MP3 đã gửi, sau đó trả lời câu hỏi bên dưới.</p></div><span class="audio-label" id="listening-track-length">Audio gốc</span></div>
   <audio preload="none" id="listening-audio" controls preload="metadata" aria-label="Phát hoặc tạm dừng bài nghe">Trình duyệt của bạn không hỗ trợ phát MP3.</audio>
   <div class="audio-tools"><button type="button" id="audio-rewind">↶ Lùi 10 giây</button><button type="button" id="audio-forward">Tới 10 giây ↷</button><button type="button" id="audio-replay">↺ Nghe từ đầu</button><label for="audio-speed">Tốc độ <select id="audio-speed" aria-label="Chọn tốc độ nghe"><option value="0.75">0.75× (chậm)</option><option value="1" selected>1× (bình thường)</option><option value="1.25">1.25× (nhanh)</option></select></label></div>
-</div><div id="result" class="result hidden"></div><div class="filters"><button data-filter="all" class="active">Tất cả</button><button data-filter="wrong">Sai / chưa khớp</button><button data-filter="blank">Chưa làm</button></div><div id="questions"></div><footer><button class="primary" id="bottom">Nộp phần này</button></footer></section></main><button id="scroll-top" type="button" aria-label="Về đầu trang" title="Về đầu trang">↑</button><script>
+</div><div id="result" class="result hidden"></div><div class="filters"><button data-filter="all" class="active">Tất cả</button><button data-filter="wrong">Sai / chưa khớp</button><button data-filter="blank">Chưa làm</button></div><div id="questions"></div><footer><button class="primary" id="bottom">Nộp phần này</button></footer></section></main>
+<div id="word-export-dialog" class="word-export-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="word-export-title">
+ <div class="word-export-window">
+  <div class="word-export-head"><div><h2 id="word-export-title">🖨️ Chọn bài để xuất Word</h2><p>Chọn một hoặc nhiều phần và TEXT. Word chỉ in đáp án bạn đã làm; chỗ chưa làm giữ trống để luyện trên giấy.</p></div><button type="button" class="word-export-close" data-word-close aria-label="Đóng">×</button></div>
+  <div id="word-export-options" class="word-export-grid"></div>
+  <div class="word-export-foot"><small id="word-export-count">0 bài/phần đã chọn</small><button type="button" data-word-close>Đóng</button><button type="button" id="word-export-start" class="primary">📄 Tải file Word (.docx)</button><div id="word-export-status" role="status" aria-live="polite"></div></div>
+ </div>
+</div>
+<button id="scroll-top" type="button" aria-label="Về đầu trang" title="Về đầu trang">↑</button><script>
 const [mc,wr]=[[{"id": 101, "question": "Andrew managed ______ a promotion.", "options": {"A": "in getting", "B": "to get", "C": "getting", "D": "get"}, "answer": "B"}, {"id": 102, "question": "I’d rather ______ with my cousin for the weekend.", "options": {"A": "stay", "B": "to stay", "C": "staying", "D": "to staying"}, "answer": "A"}, {"id": 103, "question": "They suggested ______ the children to the new aquarium.", "options": {"A": "to take", "B": "in taking", "C": "taking", "D": "to taking"}, "answer": "C"}, {"id": 104, "question": "Don't forget ______ off the computer when you finish.", "options": {"A": "turning", "B": "to turning", "C": "turn", "D": "to turn"}, "answer": "D"}, {"id": 105, "question": "I'm sorry, but I don't really feel like ______ them tonight.", "options": {"A": "seeing", "B": "to see", "C": "see", "D": "to seeing"}, "answer": "A"}, {"id": 106, "question": "Charles ______ his car washed for two months.", "options": {"A": "hadn't been", "B": "hasn't had", "C": "hasn't", "D": "hadn't been having"}, "answer": "B"}, {"id": 107, "question": "Could I ______ by fax, please?", "options": {"A": "have been sent", "B": "have sent it", "C": "had it sent", "D": "have it sent"}, "answer": "D"}, {"id": 108, "question": "You ______ checked the report twice.", "options": {"A": "should have been", "B": "could", "C": "should have", "D": "could have been"}, "answer": "C"}, {"id": 109, "question": "They ______ come back from the shopping centre by now.", "options": {"A": "must have", "B": "must have to", "C": "might be", "D": "may have been"}, "answer": "A"}, {"id": 110, "question": "I'm not sure, but I think he ______ used your coffee mug.", "options": {"A": "can have been", "B": "might have to", "C": "can be", "D": "may have"}, "answer": "D"}, {"id": 111, "question": "I was cooking and talking on the phone ______.", "options": {"A": "at once", "B": "at random", "C": "at a glance", "D": "at the same time"}, "answer": "D"}, {"id": 112, "question": "They're having a lesson ______.", "options": {"A": "at random", "B": "at a glance", "C": "at the moment", "D": "at once"}, "answer": "C"}, {"id": 113, "question": "______ of six, he wanted to become an astronaut.", "options": {"A": "At a glance", "B": "At the age", "C": "At the moment", "D": "At the same time"}, "answer": "B"}, {"id": 114, "question": "The headmaster told them to go to their classroom ______.", "options": {"A": "at once", "B": "at the age", "C": "at his own speed", "D": "at a glance"}, "answer": "A"}, {"id": 115, "question": "I'm really sorry, but I didn't have ______ that your mother was so seriously ill.", "options": {"A": "the chance", "B": "an argument", "C": "a lot in common", "D": "the slightest idea"}, "answer": "D"}, {"id": 116, "question": "The chief editor had ______ at the whole magazine before it was printed.", "options": {"A": "an effect", "B": "a look", "C": "a lot in common", "D": "an argument"}, "answer": "B"}, {"id": 117, "question": "I'm sure that he had ______ leaving you here all by yourself.", "options": {"A": "a look at", "B": "the chance", "C": "no intention of", "D": "an effect on"}, "answer": "C"}, {"id": 118, "question": "Unfortunately, they had a big ______ their supervisor yesterday morning.", "options": {"A": "effect on", "B": "intention of", "C": "look at", "D": "argument with"}, "answer": "D"}, {"id": 119, "question": "Gregory never ______ what his mother tells him.", "options": {"A": "informs", "B": "is used to", "C": "pays attention to", "D": "makes his way to"}, "answer": "C"}, {"id": 120, "question": "Mona's teacher ______ her from taking the exams.", "options": {"A": "informed", "B": "discouraged", "C": "waited", "D": "made"}, "answer": "B"}, {"id": 121, "question": "The plans for the new hospital ______ soon.", "options": {"A": "will make", "B": "will be made", "C": "will be making", "D": "are made"}, "answer": "B"}, {"id": 122, "question": "All the bills ______ by my father.", "options": {"A": "have paid", "B": "be paid", "C": "been paid", "D": "have been paid"}, "answer": "D"}, {"id": 123, "question": "The Spanish language ______ in many countries.", "options": {"A": "is spoken", "B": "speaks", "C": "are spoken", "D": "spoken"}, "answer": "A"}, {"id": 124, "question": "I didn't turn on the light ______ I didn't want to wake the baby up.", "options": {"A": "because of", "B": "as", "C": "despite", "D": "so as not"}, "answer": "B"}, {"id": 125, "question": "Our flight wasn't cancelled ______ the heavy storm.", "options": {"A": "although", "B": "in spite", "C": "despite", "D": "even though"}, "answer": "C"}, {"id": 126, "question": "They took a taxi ______ catch their flight.", "options": {"A": "so as", "B": "so that", "C": "as to", "D": "in order to"}, "answer": "D"}, {"id": 127, "question": "Is tomorrow's newspaper ______ right now?", "options": {"A": "been printed", "B": "be printing", "C": "being printed", "D": "been printing"}, "answer": "C"}, {"id": 128, "question": "George ______ at 5 o'clock yesterday.", "options": {"A": "has been interviewed", "B": "was interviewing", "C": "interviewed", "D": "was being interviewed"}, "answer": "D"}, {"id": 129, "question": "Samuel ______ to be responsible for the accident.", "options": {"A": "is believed", "B": "believed", "C": "has believed", "D": "has been believed"}, "answer": "A"}, {"id": 130, "question": "He ______ a bike by his grandparents.", "options": {"A": "gave", "B": "was given", "C": "was giving", "D": "will give"}, "answer": "B"}, {"id": 131, "question": "The new bridge is still under ______.", "options": {"A": "supervision", "B": "age", "C": "the same roof", "D": "construction"}, "answer": "D"}, {"id": 132, "question": "Barry worked on this project under the ______ of Mr Thomson.", "options": {"A": "supervision", "B": "repair", "C": "age", "D": "consideration"}, "answer": "A"}, {"id": 133, "question": "The company's offer is under ______.", "options": {"A": "construction", "B": "consideration", "C": "repair", "D": "the same roof"}, "answer": "B"}, {"id": 134, "question": "Tim and Matt argue all the time. They can't live under ______.", "options": {"A": "the same roof", "B": "age", "C": "consideration", "D": "construction"}, "answer": "A"}, {"id": 135, "question": "Mr Pitt doesn't have a credit card and always pays ______.", "options": {"A": "in common", "B": "in fact", "C": "in cash", "D": "in detail"}, "answer": "C"}, {"id": 136, "question": "The guests will be here in twenty minutes. In ______, we can lay the table.", "options": {"A": "detail", "B": "common", "C": "danger", "D": "the meantime"}, "answer": "D"}, {"id": 137, "question": "I'm afraid we have nothing ______ with Philip and his brother.", "options": {"A": "in common", "B": "in detail", "C": "in the meantime", "D": "in danger"}, "answer": "A"}, {"id": 138, "question": "Isn't Mark here? In ______, we'll have to start the meeting without him.", "options": {"A": "detail", "B": "that case", "C": "cash", "D": "common"}, "answer": "B"}, {"id": 139, "question": "Why don't you ask him to put you ______ to Mr Robinson?", "options": {"A": "up", "B": "out", "C": "through", "D": "up with"}, "answer": "C"}, {"id": 140, "question": "Since he missed the last bus, I can put him ______ for the night.", "options": {"A": "forward", "B": "through", "C": "up with", "D": "up"}, "answer": "D"}, {"id": 141, "question": "I was very tired yesterday because I ______ for two nights.", "options": {"A": "haven't been sleeping", "B": "hadn't slept", "C": "didn't sleep", "D": "was sleeping"}, "answer": "B"}, {"id": 142, "question": "How long had you been standing there before I ______ you?", "options": {"A": "see", "B": "had seen", "C": "was seeing", "D": "saw"}, "answer": "D"}, {"id": 143, "question": "When Jill heard the alarm, she ran out of the house, but the thieves ______ her car.", "options": {"A": "had already stolen", "B": "were already stolen", "C": "already stole", "D": "had already been stealing"}, "answer": "A"}, {"id": 144, "question": "Mark ______ to learn Spanish on his own for three years, but last year he decided to go to a language school.", "options": {"A": "was trying", "B": "had been trying", "C": "has tried", "D": "has been trying"}, "answer": "B"}, {"id": 145, "question": "Eric said that he had lost his mobile phone ______.", "options": {"A": "yesterday", "B": "previous day", "C": "the day until", "D": "the day before"}, "answer": "D"}, {"id": 146, "question": "Carl told ______ that Tom couldn't be there on time.", "options": {"A": "me", "B": "to me", "C": "for me", "D": "at me"}, "answer": "A"}, {"id": 147, "question": "His secretary told them ______ in the office.", "options": {"A": "not wait", "B": "not to wait", "C": "to not wait", "D": "don't wait"}, "answer": "B"}, {"id": 148, "question": "Mr. Taylor ______ to the hotel manager about the service in the hotel.", "options": {"A": "said", "B": "explained", "C": "accused", "D": "complained"}, "answer": "D"}, {"id": 149, "question": "Mike asked me ______ abroad before.", "options": {"A": "whether I travel", "B": "had I travelled", "C": "if I travelled", "D": "whether I had travelled"}, "answer": "D"}, {"id": 150, "question": "The police officer asked me ______.", "options": {"A": "where are you from", "B": "whether you are from", "C": "where I was from", "D": "where was I from"}, "answer": "C"}, {"id": 151, "question": "Both my brother and I are still ______ our old friends from Dover.", "options": {"A": "in place of", "B": "in touch with", "C": "in answer to", "D": "in addition to"}, "answer": "B"}, {"id": 152, "question": "Could you tell me who is ______ of the marketing department?", "options": {"A": "in charge", "B": "in answer", "C": "in agreement", "D": "in comparison"}, "answer": "A"}, {"id": 153, "question": "In ______ painting the whole house, he built a new garage.", "options": {"A": "charge of", "B": "front of", "C": "addition to", "D": "touch with"}, "answer": "C"}, {"id": 154, "question": "The children were telling stories ______ the fireplace.", "options": {"A": "in place of", "B": "in touch with", "C": "in addition to", "D": "in front of"}, "answer": "D"}, {"id": 155, "question": "The teacher asked me when World War II ______.", "options": {"A": "broke out", "B": "broke in", "C": "broke into", "D": "broke down"}, "answer": "A"}, {"id": 156, "question": "Joe was late because his car had ______.", "options": {"A": "broken out", "B": "broken in", "C": "broken down", "D": "broken through"}, "answer": "C"}, {"id": 157, "question": "Somebody ______ my best friend's house a week ago.", "options": {"A": "broke out", "B": "broke into", "C": "broke through", "D": "broke down"}, "answer": "B"}, {"id": 158, "question": "I'm sorry for ______ on your conversation but we have to leave soon.", "options": {"A": "breaking in", "B": "breaking down", "C": "breaking through", "D": "breaking out"}, "answer": "A"}, {"id": 159, "question": "He was caught ______ stealing money from my purse.", "options": {"A": "off guard", "B": "sight of", "C": "a cold", "D": "red-handed"}, "answer": "D"}, {"id": 160, "question": "Don't walk in the rain without your anorak or you'll ______.", "options": {"A": "catch a cold", "B": "catch sight of it", "C": "catch your eye", "D": "catch it off guard"}, "answer": "A"}, {"id": 161, "question": "The children are looking ______ seeing their cousins from Mexico.", "options": {"A": "forward to", "B": "after", "C": "out", "D": "over"}, "answer": "A"}, {"id": 162, "question": "Peter’s job interview turned ______ to be a total disaster.", "options": {"A": "up", "B": "off", "C": "out", "D": "down"}, "answer": "C"}, {"id": 163, "question": "I really wish you wouldn’t comment ______ everything I do. It’s really annoying.", "options": {"A": "with", "B": "at", "C": "for", "D": "on"}, "answer": "D"}, {"id": 164, "question": "The new project is under Mr. Benson’s ______.", "options": {"A": "supervision", "B": "construction", "C": "consideration", "D": "repair"}, "answer": "A"}, {"id": 165, "question": "Could you please inform me ______ the changes which have occurred in the new program?", "options": {"A": "on", "B": "with", "C": "for", "D": "about"}, "answer": "D"}, {"id": 166, "question": "My father was raised in great ______ so he doesn’t like to waste money on silly things.", "options": {"A": "luxury", "B": "poverty", "C": "consideration", "D": "supervision"}, "answer": "B"}, {"id": 167, "question": "We were asked to pay ______.", "options": {"A": "with regard to", "B": "at convenience", "C": "in advance", "D": "into consideration"}, "answer": "C"}, {"id": 168, "question": "We’ll discuss the matter in ______.", "options": {"A": "detail", "B": "conclusion", "C": "meantime", "D": "fact"}, "answer": "A"}, {"id": 169, "question": "We finally found tickets for the match so we will go ______.", "options": {"A": "at all", "B": "all over", "C": "all in all", "D": "after all"}, "answer": "D"}, {"id": 170, "question": "We can arrange an appointment ______.", "options": {"A": "with regard to", "B": "into consideration", "C": "at all", "D": "at your convenience"}, "answer": "D"}, {"id": 171, "question": "My sister helped me give ______ the invitations.", "options": {"A": "up", "B": "out", "C": "off", "D": "away"}, "answer": "B"}, {"id": 172, "question": "Take ______. There’s no need to shout.", "options": {"A": "no notice", "B": "part in", "C": "it easy", "D": "your time"}, "answer": "C"}, {"id": 173, "question": "The doctor would like to look ______ your results one more time.", "options": {"A": "out", "B": "up", "C": "after", "D": "over"}, "answer": "D"}, {"id": 174, "question": "You ______ see a doctor about that cough.", "options": {"A": "had better", "B": "would better", "C": "could better", "D": "should better"}, "answer": "A"}, {"id": 175, "question": "What ______ between 5 and 6 o’clock last night?", "options": {"A": "had you done", "B": "were you doing", "C": "have you done", "D": "had you been doing"}, "answer": "B"}, {"id": 176, "question": "We have an upset stomach this morning. The fish we ate last night ______ have been fresh.", "options": {"A": "shouldn’t", "B": "wouldn’t", "C": "needn’t", "D": "couldn’t"}, "answer": "D"}, {"id": 177, "question": "You should ______ your hair cut. It has grown really long.", "options": {"A": "had", "B": "having", "C": "have", "D": "to have"}, "answer": "C"}, {"id": 178, "question": "My father said that he ______ about buying me a scooter.", "options": {"A": "would think", "B": "will think", "C": "is thinking", "D": "has thought"}, "answer": "A"}, {"id": 179, "question": "“Can I have some more cake?” “Help yourself. You ______ ask.”", "options": {"A": "can’t", "B": "needn’t", "C": "couldn’t", "D": "wouldn’t"}, "answer": "B"}, {"id": 180, "question": "Mandy ______ them not to touch the wire.", "options": {"A": "suggested", "B": "apologised", "C": "warned", "D": "denied"}, "answer": "C"}, {"id": 181, "question": "The electrician ______ a new camera at the bank right now.", "options": {"A": "installs", "B": "was installing", "C": "is installing", "D": "had installed"}, "answer": "C"}, {"id": 182, "question": "I ______ to sort out this situation once and for all.", "options": {"A": "will", "B": "am going", "C": "shall", "D": "will be going"}, "answer": "B"}, {"id": 183, "question": "As Liam ______ down the street, a flower pot fell on his head.", "options": {"A": "walks", "B": "was walking", "C": "is walking", "D": "walking"}, "answer": "B"}, {"id": 184, "question": "This time next week we ______ our final exam.", "options": {"A": "are taking", "B": "take", "C": "will be taking", "D": "will have taken"}, "answer": "C"}, {"id": 185, "question": "You can have ______ the cheese cake or the coconut tart.", "options": {"A": "either", "B": "neither", "C": "both", "D": "none"}, "answer": "A"}, {"id": 186, "question": "It’s difficult for me ______ right now. I need more time to think about it.", "options": {"A": "decide", "B": "deciding", "C": "to be decided", "D": "to decide"}, "answer": "D"}, {"id": 187, "question": "Oliver speaks Japanese really ______.", "options": {"A": "well", "B": "good", "C": "better", "D": "best"}, "answer": "A"}, {"id": 188, "question": "He warned me ______ on that chair because it was broken.", "options": {"A": "not sitting", "B": "never sitting", "C": "don’t sit", "D": "not to sit"}, "answer": "D"}, {"id": 189, "question": "There’s ______ carrot cake left but not enough for all of your friends.", "options": {"A": "few", "B": "some", "C": "a few", "D": "a little"}, "answer": "B"}, {"id": 190, "question": "Did you know that ______ reptiles are cold-blooded?", "options": {"A": "all", "B": "every", "C": "neither", "D": "none"}, "answer": "A"}, {"id": 191, "question": "______ the train was late, he got to work on time.", "options": {"A": "Despite", "B": "Although", "C": "In spite", "D": "In spite of"}, "answer": "B"}, {"id": 192, "question": "Dad was right! I really wish I ______ his advice!", "options": {"A": "take", "B": "took", "C": "had taken", "D": "have taken"}, "answer": "C"}, {"id": 193, "question": "I couldn’t fall asleep last night, so I tried ______ a book, but that didn’t help either.", "options": {"A": "to read", "B": "reading", "C": "read", "D": "to have read"}, "answer": "B"}, {"id": 194, "question": "If I ______ you, I’d call him right now.", "options": {"A": "am", "B": "have been", "C": "will be", "D": "were"}, "answer": "D"}, {"id": 195, "question": "This exercise isn’t as easy ______ it may seem.", "options": {"A": "as", "B": "so", "C": "than", "D": "from"}, "answer": "A"}, {"id": 196, "question": "Last Saturday they visited the village ______ their father was born.", "options": {"A": "which", "B": "where", "C": "whose", "D": "when"}, "answer": "B"}, {"id": 197, "question": "Give me a call when you ______ to the office.", "options": {"A": "go", "B": "will go", "C": "are going", "D": "went"}, "answer": "A"}, {"id": 198, "question": "I’m a bit tired so I’d rather ______ in tonight.", "options": {"A": "staying", "B": "am staying", "C": "to stay", "D": "stay"}, "answer": "D"}, {"id": 199, "question": "Unless you start taking your medication, you ______ feel better.", "options": {"A": "will", "B": "won’t", "C": "would", "D": "wouldn’t"}, "answer": "B"}, {"id": 200, "question": "When I arrived at the airport, I realized that I ______ my ticket.", "options": {"A": "have forgotten", "B": "forget", "C": "had forgotten", "D": "was forgetting"}, "answer": "C"}], [{"id": "w51", "question": "Don’t just put your batteries in the bin – recycle them! (away)", "stem": "Don’t just … – recycle them!", "answer": ["throw away your batteries"]}, {"id": "w52", "question": "It took a long time for scientists to discover what stars are made of. (find)", "stem": "It took a long time for scientists ….", "answer": ["to find out what stars are made of"]}, {"id": "w53", "question": "I found some old coins in a drawer while I was looking for a pen. (across)", "stem": "I came … while I was looking for a pen.", "answer": ["across some old coins in a drawer"]}, {"id": "w54", "question": "If your watch doesn’t work, return it to the shop. (back)", "stem": "If your watch doesn’t work, ….", "answer": ["give it back to the shop"]}, {"id": "w55", "question": "Our car stopped working last weekend, and I don’t know why. (down)", "stem": "Our car …, and I don’t know why.", "answer": ["broke down last weekend"]}, {"id": "w56", "question": "Did you give Mark the money you borrowed from him? (pay)", "stem": "Did you … Mark lent you?", "answer": ["pay back the money"]}, {"id": "w57", "question": "The magazine is published every Friday. (out)", "stem": "The magazine ….", "answer": ["comes out every Friday"]}, {"id": "w58", "question": "Could you complete this application form, please? (in)", "stem": "Could you …?", "answer": ["fill in this application form, please"]}, {"id": "w59", "question": "I am writing with regard to your advertisement for a part-time shop assistant. (response)", "stem": "I am writing … for a part-time shop assistant.", "answer": ["in response to your advertisement"]}, {"id": "w60", "question": "I don’t want to say anything about that. (comment)", "stem": "I don’t want to ….", "answer": ["comment on that"]}, {"id": "w61", "question": "You’ll be caught! (away)", "stem": "You won’t ….", "answer": ["get away with it"]}, {"id": "w62", "question": "I didn’t do anything wrong! (guilty)", "stem": "I’m not …!", "answer": ["guilty of anything"]}, {"id": "w63", "question": "I was talking to Jo on the phone when we were disconnected. (off)", "stem": "Jo and I were … when we were talking on the phone.", "answer": ["cut off"]}, {"id": "w64", "question": "You can have half of this pizza. (share)", "stem": "I’ll ….", "answer": ["share half of this pizza with you"]}, {"id": "w65", "question": "I was so ill that I didn’t go to school. (too)", "stem": "I was ….", "answer": ["too ill to go to school"]}, {"id": "w66", "question": "I’m much better at this job than Gordo is. (than)", "stem": "Gordo is … I am at this job.", "answer": ["much worse than"]}, {"id": "w67", "question": "There were such a lot of customers that I didn’t get a break all day. (many)", "stem": "There were … that I didn’t get a break all day.", "answer": ["so many customers"]}, {"id": "w68", "question": "I’ve never done a job more difficult than this. (most)", "stem": "This is … I’ve ever done.", "answer": ["the most difficult job"]}, {"id": "w69", "question": "The hospital was so big that I couldn’t find my cousin’s bed. (such)", "stem": "It was … I couldn’t find my cousin’s bed.", "answer": ["such a big hospital that"]}, {"id": "w70", "question": "Tim caught a cold on holiday, but I was lucky and I didn’t. (than)", "stem": "I was … and didn’t catch a cold on holiday.", "answer": ["luckier than Tim"]}, {"id": "w71", "question": "You became ill because the fish wasn’t cooked properly. (have)", "stem": "You wouldn’t … if the fish had been cooked properly.", "answer": ["have become ill"]}, {"id": "w72", "question": "You didn’t get better because you didn’t take your pills. (have)", "stem": "You would … if you had taken your pills.", "answer": ["have got better"]}, {"id": "w73", "question": "The price of bread has increased again. (in)", "stem": "There has been another ….", "answer": ["increase in the price of bread"]}, {"id": "w74", "question": "What were you wearing when it started snowing? (on)", "stem": "What did … when it started snowing?", "answer": ["you have on"]}, {"id": "w75", "question": "This painting is like that one. (similar)", "stem": "This painting ….", "answer": ["is similar to that one"]}, {"id": "w76", "question": "This wall keeps the animals in. (prevents)", "stem": "This wall ….", "answer": ["prevents the animals from escaping", "prevents the animals from leaving"]}, {"id": "w77", "question": "Snakes don’t frighten Carol. (afraid)", "stem": "Carol isn’t ….", "answer": ["afraid of snakes"]}, {"id": "w78", "question": "You didn’t write the final paragraph of your composition. (left)", "stem": "You … the final paragraph of your composition.", "answer": ["left out"]}, {"id": "w79", "question": "Would you like to help produce a school magazine? (involved)", "stem": "Would you like to … a school magazine?", "answer": ["be involved in producing"]}, {"id": "w80", "question": "I didn’t know that. (aware)", "stem": "I wasn’t ….", "answer": ["aware of that"]}]];
 const sg=[{"id":"s1","question":"Read the sign and choose the best answer.","sign":"PLEASE KEEP THIS DRIVEWAY ENTRANCE CLEAR","options":{"A":"Always keep this door open.","B":"Do not park in front of this entrance.","C":"Permission is needed to park here.","D":"Only use this entrance in an emergency."},"answer":"B","image":""},{"id":"s2","question":"Read the sign and choose the best answer.","sign":"MACHINE OUT OF ORDER. DRINKS AVAILABLE AT BAR","options":{"A":"Drinks cannot be ordered at the bar.","B":"Use this machine when the bar is closed.","C":"There is a drinks machine in the bar.","D":"This machine is not working at the moment."},"answer":"D","image":""},{"id":"s3","question":"Read the sign and choose the best answer.","sign":"Please show the librarian all books when you leave the library","options":{"A":"The librarian needs to see your books before you leave the library.","B":"Make sure you take all of your books with you.","C":"Return your books before you leave the library.","D":"The librarian will show you where to put your books."},"answer":"A","image":""},{"id":"s4","question":"Read the sign and choose the best answer.","sign":"Keep this door locked when room not in use","options":{"A":"This room cannot be used at present.","B":"This door must always be kept locked.","C":"Lock the room when it is not being used.","D":"Keep the key to this door in the room."},"answer":"C","image":""},{"id":"s5","question":"Read the sign and choose the best answer.","sign":"Supersaver Tickets cannot be used on Fridays","options":{"A":"Supersaver tickets can be used every day except Friday.","B":"You need a special ticket to travel on a Friday.","C":"Supersaver tickets cannot be bought before Friday.","D":"You can save money by travelling on a Friday."},"answer":"A","image":""},{"id":"s6","question":"Read the sign and choose the best answer.","sign":"DO NOT LEAVE YOUR BAGS IN THE CORRIDOR","options":{"A":"Do not forget to put your luggage outside your room.","B":"Keep the corridor clear of luggage.","C":"Bags left in the corridor will be removed.","D":"Bags will be collected from the corridor."},"answer":"B","image":""},{"id":"s7","question":"Read the sign and choose the best answer.","sign":"PLEASE USE THE UPSTAIRS WAITING ROOM IF YOU HAVE AN APPOINTMENT WITH THE NURSE","options":{"A":"Wait upstairs to see the nurse.","B":"Go upstairs to make an appointment with the nurse.","C":"The nurse will tell you when it is your turn.","D":"The nurse can only see patients with appointments."},"answer":"D","image":""},{"id":"s8","question":"Read the sign and choose the best answer.","sign":"PICK YOUR OWN FRUIT AND PAY INSIDE SHOP","options":{"A":"Do not touch the fruit before paying for it.","B":"Damaged fruit must be paid for.","C":"Self-service fruit is cheaper.","D":"Choose your fruit and then pay for it."},"answer":"D","image":""},{"id":"s9","question":"Read the sign and choose the best answer.","sign":"SILENCE. EXAMINATION IN PROGRESS. NO ENTRY","options":{"A":"Please be quiet while people are taking their examinations.","B":"Do not talk to the examiner.","C":"Do not speak during the examination.","D":"The examiner will tell you when you can talk."},"answer":"A","image":""},{"id":"s10","question":"Read the sign and choose the best answer.","sign":"WE ONLY REPAIR COMPUTERS WHICH WERE BOUGHT HERE","options":{"A":"Bring your computer here for repairs.","B":"We will not mend computers bought from other shops.","C":"We charge to repair computers not bought here.","D":"Computers bought here never need repairing."},"answer":"B","image":""},{"id":"s11","question":"Read the sign and choose the best answer.","sign":"BRIGHTSON'S TRAVEL AGENCY. Our new entrance is between the bank and the library","options":{"A":"The entrance to the bank is through the library.","B":"The travel agency has moved its entrance.","C":"The library is now a travel agency.","D":"The travel agency is no longer open."},"answer":"B","image":""},{"id":"s12","question":"Read the sign and choose the best answer.","sign":"Add your name to this list if you want to go on the trip","options":{"A":"This list shows who has been chosen to go on the trip.","B":"This list should be signed by people wanting to go on the trip.","C":"Check the list for information if you are going on the trip.","D":"If you find your name on this list, you can go on the trip."},"answer":"B","image":""},{"id":"s13","question":"Read the sign and choose the best answer.","sign":"FROM 17 SEPTEMBER PLEASE USE THE NEW TICKET OFFICE","options":{"A":"The new ticket office is now open.","B":"There will be two ticket offices after 17 September.","C":"This ticket office will be closed for one day.","D":"This ticket office will be closed on 16 September."},"answer":"D","image":""},{"id":"s14","question":"Read the sign and choose the best answer.","sign":"WE REGRET WE CANNOT ACCEPT PAYMENT BY CREDIT CARD FOR SALE UNDER £10","options":{"A":"If you spend less than £10, you cannot pay by credit card.","B":"We prefer cash for large sales.","C":"We make a charge if you pay by credit card.","D":"If you spend more than £10, you must pay by credit card."},"answer":"A","image":""},{"id":"s15","question":"Read the sign and choose the best answer.","sign":"SORRY NO DOGS UNLESS CARRIED","options":{"A":"Dogs must wait outside.","B":"Dogs must walk with their owners.","C":"Dogs must be kept on a chain.","D":"Dogs must be held."},"answer":"D","image":""},{"id":"s16","question":"Read the sign and choose the best answer.","sign":"ALL PRICES REDUCED THIS WEEK","options":{"A":"Everything is cheaper this week.","B":"No extra charges next week.","C":"Usual prices this week.","D":"Cheaper prices next week."},"answer":"A","image":""},{"id":"s17","question":"Read the sign and choose the best answer.","sign":"WE CAN DELIVER YOUR GROCERIES","options":{"A":"You can send your groceries from here.","B":"You can store your groceries here.","C":"You can get your free groceries here.","D":"You can have your groceries sent to you."},"answer":"D","image":""},{"id":"s18","question":"Read the sign and choose the best answer.","sign":"TWO JACKETS CLEANED FOR THE PRICE OF ONE","options":{"A":"Cleaning now costs twice as much.","B":"Cleaning costs are now cheaper.","C":"Cleaning costs are going up.","D":"Cleaning costs will stay the same."},"answer":"B","image":""},{"id":"s19","question":"Read the sign and choose the best answer.","sign":"PARKING SPACE FOR STATION USERS ONLY","options":{"A":"You must pay to park here.","B":"If you use the train you can park here.","C":"This space is for railway officials.","D":"No one is allowed to park here."},"answer":"B","image":""},{"id":"s20","question":"Read the sign and choose the best answer.","sign":"PASSENGERS MUST BE IN POSSESSION OF A TICKET BEFORE TRAVELLING","options":{"A":"You can buy your ticket during the journey.","B":"You pay when you get off.","C":"You have to book a seat before travelling.","D":"You have to buy a ticket before your journey."},"answer":"D","image":""},{"id":"s21","question":"Read the sign and choose the best answer.","sign":"BUS RULES: Fasten seat belt; Use inside voice; Hand ticket to self; Respect queue signs; Save snacks for later","options":{"A":"Passengers are allowed to change their seats.","B":"Passengers are allowed to eat snacks on the bus.","C":"Passengers can make noise on the bus.","D":"Passengers have to follow the bus rules."},"answer":"D","image":""},{"id":"s22","question":"Read the sign and choose the best answer.","sign":"IF DOOR DOES NOT OPEN DO NOT ENTER","options":{"A":"Knock on the door if you want to enter when it does not open.","B":"Open the door when you want to enter.","C":"You are not allowed to enter when the door does not open.","D":"You are not allowed to enter if the door is open."},"answer":"C","image":""},{"id":"s23","question":"Read the sign and choose the best answer.","sign":"FLOODING AHEAD. TURN AROUND. DON'T DROWN","options":{"A":"It's unsafe to go ahead because the area is flooded.","B":"You will be drowned if you turn around.","C":"You should go ahead if you want to avoid flooding.","D":"If you can swim, you can go ahead."},"answer":"A","image":""},{"id":"s24","question":"Read the sign and choose the best answer.","sign":"Children's play area. No dogs allowed","options":{"A":"This is dogs' play area.","B":"Children can play with dogs in this area.","C":"Dogs are not allowed to enter this area.","D":"People can take their dogs with them in this area."},"answer":"C","image":""},{"id":"s25","question":"Read the sign and choose the best answer.","sign":"LONG SLEEVE SHIRT AND TROUSERS MUST BE WORN","options":{"A":"People must wear long sleeve shirt and trousers in this area.","B":"People must wear casual clothes in this area except long sleeve shirt and trousers.","C":"People have to wear formal clothes in this area except long sleeve shirt and trousers.","D":"Long sleeve shirt and trousers should be worn in this area."},"answer":"A","image":""},{"id":"s26","question":"Read the sign and choose the best answer.","sign":"SLOW. CHILDREN AT PLAY","options":{"A":"Pay attention to the kids when you are playing.","B":"You have to slow down your speed and be careful when you are driving in this area.","C":"You are not allowed to drive in this area.","D":"Driving is prohibited in this area."},"answer":"B","image":""},{"id":"s27","question":"Read the sign and choose the best answer.","sign":"NO SMOKING EATING OR DRINKING","options":{"A":"This area is for smoking only.","B":"This area is for eating only.","C":"This area is for drinking only.","D":"You are not allowed to smoke, eat and drink in this area."},"answer":"D","image":""},{"id":"s28","question":"Read the sign and choose the best answer.","sign":"NO ALCOHOL PERMITTED ON THIS SITE","options":{"A":"Only adults are permitted to drink alcohol on this site.","B":"People under 18 are not allowed to drink alcohol on this site.","C":"No one can drink alcohol on this site.","D":"You are permitted to buy alcohol on this site."},"answer":"C","image":""},{"id":"s29","question":"Read the sign and choose the best answer.","sign":"NO HITCH HIKING","options":{"A":"People will give you a free drive when they see this sign.","B":"Drivers won't stop when you want to hitchhike here.","C":"You are allowed to hitchhike when you see this sign.","D":"Hitch hiking is accepted here."},"answer":"B","image":""},{"id":"s30","question":"Read the sign and choose the best answer.","sign":"FOR YOUR CHILD'S SAFETY, ALL PARENTS & VISITORS MUST SIGN IN AT THE OFFICE & RECEIVE A PASS IN ORDER TO ENTER THE SCHOOL","options":{"A":"Parents and visitors are free to enter the school.","B":"Visitors have to sign in at the office to enter the school.","C":"Parents don't have to sign in at the office to enter the school.","D":"All parents and visitors have to sign in to receive a pass at the office in order to enter the school."},"answer":"D","image":""},{"id":"s31","question":"Read the sign and choose the best answer.","sign":"NOTICE. STUDENT MUST TURN OFF CELLULAR PHONES BEFORE ENTERING SCHOOL BUILDING","options":{"A":"Students can use their cell phones outside the school building.","B":"Students are allowed to use cell phones on the school campus.","C":"Students have to submit their cell phones at the gate before they enter the school campus.","D":"Parents should keep their children's cell phones when their children enter the school."},"answer":"A","image":""},{"id":"s32","question":"Read the sign and choose the best answer.","sign":"NO PARKING. BUS LOADING ZONE","options":{"A":"There is no parking left in this area.","B":"This parking zone is used only for buses.","C":"Bus drivers are not allowed to stop here.","D":"This parking zone is used only for loading."},"answer":"B","image":""},{"id":"s33","question":"Read the sign and choose the best answer.","sign":"DANGER. Falling hazard. Work at a safe distance. Use safety belt.","options":{"A":"It won't hurt if you are falling down.","B":"This area of work is safe.","C":"You will be in danger of falling if you don't keep a safe distance and don't use a safety belt.","D":"You don't need to use a safety belt when you work on this site."},"answer":"C","image":""},{"id":"s34","question":"Read the sign and choose the best answer.","sign":"NO PARKING 7AM–6PM MON THRU FRI. CONSTRUCTION","options":{"A":"Drivers can park in this area after 6 PM on Sunday.","B":"Parking time in this area is from 7 AM to 6 PM Monday through Friday.","C":"Drivers are allowed to park their cars in this area before 7 AM and after 6 PM.","D":"Parking is not allowed in this area from 7 AM to 6 PM Monday through Friday."},"answer":"D","image":""},{"id":"s35","question":"Read the sign and choose the best answer.","sign":"Danger. Highly flammable. No smoking. No naked lights.","options":{"A":"Avoid smoking and naked lights because the area is highly flammable.","B":"This is a non-smoker area.","C":"Naked lights aren't allowed to be used in this area.","D":"Smokers should use naked lights to light their cigarettes in this area."},"answer":"A","image":""},{"id":"s36","question":"Read the sign and choose the best answer.","sign":"TO STOP DAILY PAPER DELIVERIES FIVE DAYS WARNING MUST BE GIVEN","options":{"A":"We cannot deliver papers over the weekend.","B":"We plan to stop delivering papers five days from now.","C":"You must tell us five days early if you don't want the papers delivered.","D":"Please tell us if you don't want papers at the weekend."},"answer":"C","image":""},{"id":"s37","question":"Read the sign and choose the best answer.","sign":"THIS HOSPITAL HAS NO EMERGENCY DEPARTMENT","options":{"A":"Accident patients are not admitted here.","B":"The emergency department is closed.","C":"This hospital only accepts accident patients.","D":"Contact this hospital in an emergency."},"answer":"A","image":""},{"id":"s38","question":"Read the sign and choose the best answer.","sign":"A FAMILY TICKET CUTS COST","options":{"A":"Family tickets save time.","B":"Family tickets save money.","C":"Family tickets may be more expensive.","D":"Family tickets have gone down in price."},"answer":"B","image":""},{"id":"s39","question":"Read the sign and choose the best answer.","sign":"PUBLIC MEETING TO DISCUSS PROPOSED MOTORWAY","options":{"A":"Many people don't want a motorway.","B":"Building the motorway starts today.","C":"People are going to talk about building a motorway.","D":"Everyone travelling on the motorway should meet here."},"answer":"C","image":""},{"id":"s40","question":"Read the sign and choose the best answer.","sign":"THE MANAGEMENT DOES NOT ACCEPT RESPONSIBILITY FOR PROPERTY LEFT IN THE DINING ROOM","options":{"A":"You cannot bring your luggage into the dining room.","B":"You must look after your things yourself.","C":"You should give your things to the manager.","D":"You should lock things in your suitcase."},"answer":"B","image":""}];
 const fi=["backpack","either","diamond","lose","basket","appreciate","least","unusual","old-fashioned","leather","mattresses","discounts","prescription","ripe","stock","florist’s","location","purchases","bracelet","service","depressing","miserable","enormous","hallway","stone","actually","darkness","corner","scared","through"].map((answer,i)=>({id:'f'+(i+1),answer:[answer]}));
@@ -1591,6 +1622,266 @@ function switchMode(m){if(mode==='sp'&&m!=='sp')stopSpeaking();mode=m;document.b
  // Light page render. Audio and sign images are requested/decoded on demand.
  syncTop();
 })();
+
+// English B1: multi-section export to a local, editable Word document.
+// The student's saved choices are printed; correct-answer keys are NEVER inserted.
+(function enableWordPrinting(){
+ const dialog=document.getElementById('word-export-dialog');
+ const opts=document.getElementById('word-export-options');
+ const status=document.getElementById('word-export-status');
+ const btn=document.getElementById('word-export-start');
+ const config=[
+   {id:'mc',label:'Vocabulary & Grammar',children:[['range','Phạm vi đã áp dụng']]},
+   {id:'wr',label:'Sentence Transformation · Viết lại câu',children:[['range','Phạm vi đã áp dụng']]},
+   {id:'fi',label:'Fill in the blanks',children:[[3,'TEXT 3'],[17,'TEXT 17'],[18,'TEXT 18']]},
+   {id:'cl',label:'Cloze Text',children:[[8,'TEXT 8'],[17,'TEXT 17'],[19,'TEXT 19'],[20,'TEXT 20']]},
+   {id:'rd',label:'Reading Comprehension',children:[[16,'TEXT 16'],[22,'TEXT 22'],[24,'TEXT 24'],[25,'TEXT 25']]},
+   {id:'tf',label:'Listening True/False',children:[[2,'TEXT 2'],[18,'TEXT 18'],[54,'TEXT 54'],[55,'TEXT 55']]},
+   {id:'lm',label:'Multiple Choice',children:[[2,'TEXT 2'],[7,'TEXT 7'],[10,'TEXT 10'],[33,'TEXT 33'],[34,'TEXT 34']]},
+   {id:'sg',label:'Signs',children:[['range','Phạm vi đã áp dụng']]},
+   {id:'sp',label:'Speaking',children:[['warm','Warm-up'],['topic','Topic 3'],['topic4','Topic 4'],['topic5','Topic 5']]}
+ ];
+ let lastChoices=null;
+ const choiceName=(group,id)=>group+':'+id;
+ const activeChoice=()=>{
+  if(mode==='fi')return choiceName('fi',currentFillText());
+  if(mode==='cl')return choiceName('cl',currentClozeText());
+  if(mode==='rd')return choiceName('rd',currentReadingText());
+  if(mode==='tf')return choiceName('tf',currentTFText());
+  if(mode==='lm')return choiceName('lm',currentLMText());
+  if(mode==='sp')return choiceName('sp',speakingSection);
+  return choiceName(mode,'range');
+ };
+ function updateChoices(){
+  lastChoices=[...opts.querySelectorAll('input[data-word-child]:checked')].map(c=>c.value);
+  for(const group of config){
+   const parent=opts.querySelector(`input[data-word-parent="${group.id}"]`);
+   const children=[...opts.querySelectorAll(`input[data-word-group="${group.id}"]`)];
+   const count=children.filter(c=>c.checked).length;
+   parent.checked=count===children.length;parent.indeterminate=count>0&&count<children.length;
+  }
+  const chosen=lastChoices.length;
+  btn.disabled=!chosen;
+  document.getElementById('word-export-count').textContent=chosen+' bài/phần đã chọn';
+ }
+ function openDialog(){
+  const defaultChoice=activeChoice();
+  const selected=lastChoices===null?[defaultChoice]:lastChoices;
+  opts.innerHTML=config.map(group=>{
+    const sub=group.children.map(([id,title])=>{
+      const value=choiceName(group.id,id);
+      const span=id==='range'?` <small>(${settings(group.id).from}–${settings(group.id).to})</small>`:'';
+      return `<label class="word-choice"><input type="checkbox" data-word-child data-word-group="${group.id}" value="${value}" ${selected.includes(value)?'checked':''}><span>${title}${span}</span></label>`;
+    }).join('');
+    return `<div class="word-export-group"><label class="word-parent"><input type="checkbox" data-word-parent="${group.id}"><strong>${group.label}</strong></label><div class="word-subchoices">${sub}</div></div>`;
+  }).join('');
+  opts.querySelectorAll('input[data-word-parent]').forEach(parent=>parent.addEventListener('change',()=>{
+    opts.querySelectorAll(`input[data-word-group="${parent.dataset.wordParent}"]`).forEach(c=>c.checked=parent.checked);
+    updateChoices();
+  }));
+  opts.querySelectorAll('input[data-word-child]').forEach(child=>child.addEventListener('change',updateChoices));
+  status.textContent='';updateChoices();dialog.hidden=false;
+  document.body.classList.add('word-export-open');
+  dialog.querySelector('.word-export-close').focus();
+ }
+ function closeDialog(){dialog.hidden=true;document.body.classList.remove('word-export-open')}
+ document.getElementById('word-export-open').addEventListener('click',openDialog);
+ dialog.querySelectorAll('[data-word-close]').forEach(x=>x.addEventListener('click',closeDialog));
+ dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()});
+ document.addEventListener('keydown',e=>{if(!dialog.hidden&&e.key==='Escape')closeDialog()});
+ const xe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ function txtRun(content,{bold=false,green=false,size=21}={}){
+  const pr=`<w:rPr>${bold?'<w:b/>':''}${green?'<w:color w:val="12613A"/>':''}<w:sz w:val="${size}"/><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial"/></w:rPr>`;
+  return `<w:r>${pr}<w:t xml:space="preserve">${xe(content)}</w:t></w:r>`;
+ }
+ function para(runs,{size=21,bold=false,heading=false,breakPage=false,after=115,before=0,keepNext=false,indent=0}={}){
+  const parts=Array.isArray(runs)?runs:[{text:String(runs),bold}];
+  return `<w:p><w:pPr>${breakPage?'<w:pageBreakBefore/>':''}${keepNext?'<w:keepNext/>':''}<w:spacing w:before="${before}" w:after="${after}" w:line="292" w:lineRule="auto"/>${indent?`<w:ind w:left="${indent}"/>`:''}${heading?'<w:outlineLvl w:val="1"/>':''}</w:pPr>${parts.map(r=>txtRun(r.text,{size:r.size||size,bold:r.bold??bold,green:r.green})).join('')}</w:p>`;
+ }
+ const hardBlank='____________________________';
+ const getVal=q=>String(state.answers[q.id]??'').trim();
+ const chosenText=(q)=>q.options?.[getVal(q)]||'';
+ const originalOptions=(group,q)=>{
+   const keys=Object.keys(q.options||{}),s=settings(group);
+   const saved=s.shuffleAnswers&&s.answerOrders?.[String(q.id)];
+   const ordered=Array.isArray(saved)&&saved.length===keys.length&&keys.every(k=>saved.includes(k))?saved:keys;
+   return ordered.map((orig,i)=>({label:keys[i],text:q.options[orig],original:orig}));
+ };
+ function sortedGroup(group,arr){
+   const s=settings(group),scope=arr.filter(q=>num(q)>=s.from&&num(q)<=s.to);
+   if(!s.shuffle||!Array.isArray(s.order))return scope;
+   const map=new Map(scope.map(q=>[String(q.id),q]));
+   const sorted=s.order.map(k=>map.get(String(k))).filter(Boolean),already=new Set(sorted.map(q=>q.id));
+   return [...sorted,...scope.filter(q=>!already.has(q.id))];
+ }
+ function docSection(title,subtitle){
+   const separator=sectionsAdded>0;
+   sectionsAdded++;
+   documentParts.push(para(title,{size:34,bold:true,after:115,breakPage:separator,keepNext:true}));
+   documentParts.push(para(subtitle,{size:19,after:230,keepNext:true}));
+ }
+ function questionBlock(group,q,{question=true,numLabel=null}={}){
+   if(question)documentParts.push(para(`${numLabel??q.displayNo??num(q)}. ${q.question||''}`,{bold:true,after:65,keepNext:true}));
+   if(q.sign)documentParts.push(para('Biển báo: '+q.sign,{size:19,after:55}));
+   const choices=originalOptions(group,q),saved=getVal(q);
+   // [X] marks the learner's own selection, never the answer key.
+   for(const option of choices){
+     const marked=option.original===saved;
+     documentParts.push(para([{text:`${marked?'[X]':'[ ]'}  ${option.label}.  `,bold:marked},{text:option.text,bold:marked}],{size:19,after:45,indent:260}));
+   }
+   documentParts.push(para('',{after:135}));
+ }
+ const fillNumberFrom=(t)=>t===3?0:t===17?10:20;
+ function passageWithAnswers(parts,lookup,emptyText='____________'){
+    return parts.map(x=>typeof x==='number'?`(${x}) ${lookup(x)||emptyText}`:x).join('');
+ }
+ function sectionContent(group,id){
+   const t=id==='range'?null:Number(id);
+   if(group==='mc'||group==='sg'){
+      const a=sortedGroup(group,group==='mc'?mc:sg);
+      docSection(group==='mc'?'Vocabulary & Grammar':'Signs',`Câu ${settings(group).from}–${settings(group).to} · ${a.length} câu`);
+      for(const q of a){
+        if(group==='sg'&&q.image&&q.image.startsWith('data:image/')){
+           documentParts.push(para(`${num(q)}. Read the sign and choose the best answer.`,{bold:true,after:65,keepNext:true}));
+           addPicture(q.image);
+           questionBlock(group,q,{question:false});
+        }else questionBlock(group,q);
+      }
+      return;
+   }
+   if(group==='wr'){
+      const a=sortedGroup(group,wr);
+      docSection('Sentence Transformation · Viết lại câu',`Câu ${settings(group).from}–${settings(group).to} · ${a.length} câu`);
+      for(const q of a){
+       documentParts.push(para(`${num(q)}. ${q.question}`,{bold:true,after:55,keepNext:true}));
+       const v=getVal(q)||hardBlank;
+       const base=q.stem||'Viết lại câu: …';
+       const stem=/…|_{3,}|\.{3,}/.test(base)?base.replace(/…|_{3,}|\.{3,}/,v):base+' '+v;
+       documentParts.push(para([{text:'Viết lại:  ',bold:true},{text:stem}],{size:20,after:210,indent:250}));
+      }
+      return;
+   }
+   if(group==='fi'){
+      docSection(`Fill in the blanks · TEXT ${t}`,'10 chỗ trống · phần đã làm giữ nội dung, phần chưa làm để trống');
+      for(const p of passages.filter(x=>x.text===t)){
+         documentParts.push(para(p.name,{size:23,bold:true,after:70,keepNext:true}));
+         const content=passageWithAnswers(p.parts,n=>getVal(fi[p.offset+n-1]));
+         documentParts.push(...content.split(/\n\s*\n/).map(x=>para(x,{after:175})));
+      }
+      return;
+   }
+   if(group==='cl'){
+      const unit=clozeByText(t);
+      docSection(`Cloze Text · TEXT ${t}`,`${unit.title} · 10 câu`);
+      for(const p of unit.passage.split(/\n\s*\n/)){
+        const content=p.replace(/\[\[(\d+)\]\]/g,(_m,n)=>{
+          const q=clozeQuestions.find(q=>q.text===t&&q.displayNo===Number(n));
+          return '('+n+') '+(q?chosenText(q)||hardBlank:hardBlank);
+        });
+        documentParts.push(para(content,{after:165}));
+      }
+      for(const q of clozeQuestions.filter(q=>q.text===t))questionBlock('cl',q,{numLabel:q.displayNo});
+      return;
+   }
+   if(group==='rd'){
+      const unit=readingByText(t);
+      docSection(`Reading Comprehension · TEXT ${t}`,`${unit.title} · 5 câu`);
+      documentParts.push(para('Bài đọc gốc chưa có trong dữ liệu web. Phiếu này chỉ chứa câu hỏi và lựa chọn.',{size:18,after:130}));
+      for(const q of readingQuestions.filter(q=>q.text===t))questionBlock('rd',q,{numLabel:q.displayNo});
+      return;
+   }
+   if(group==='tf'||group==='lm'){
+      const questions=(group==='tf'?listeningTF:lmAll()).filter(q=>q.text===t);
+      docSection(`${group==='tf'?'Listening True/False':'Multiple Choice'} · TEXT ${t}`,`${questions.length} câu · ${questions.length*0.5} điểm`);
+      if(group==='lm'&&t===2){
+        for(const p of listeningMC2Passage){
+          const text=p.replace(/\[\[(\d+)\]\]/g,(_m,n)=>{
+             const q=listeningMC2.find(q=>q.no===Number(n));
+             return '('+n+') '+(q?chosenText(q)||hardBlank:hardBlank);
+          });
+          documentParts.push(para(text,{after:155}));
+        }
+      }
+      for(const q of questions)questionBlock(group,q,{numLabel:q.displayNo});
+      return;
+   }
+   if(group==='sp'){
+      const warm=id==='warm';
+      docSection(`Speaking · ${warm?'Warm-up':'Topic '+(id==='topic'?'3':id.replace('topic',''))}`,warm?'6 câu hỏi – trả lời mẫu':'Bài nói mẫu và phần hỏi – đáp');
+      if(warm){
+         speaking.forEach((q,i)=>{
+           documentParts.push(para(`${i+1}. ${q[0]}`,{bold:true,after:50}));
+           documentParts.push(para(speakingEdits[i]??q[1],{after:155,indent:260}));
+         });
+      }else{
+         const obj=id==='topic'?topic3:id==='topic4'?topic4:topic5;
+         const edits=id==='topic'?topicEdits:id==='topic4'?topic4Edits:topic5Edits;
+         documentParts.push(para(obj.title||'Speaking Topic',{bold:true,after:120}));
+         (edits.speech??obj.speech).split(/\n\s*\n/).forEach(x=>documentParts.push(para(x,{after:160})));
+         documentParts.push(para('Câu hỏi và trả lời',{bold:true,size:24,after:100}));
+         obj.questions.forEach((q,i)=>{
+           documentParts.push(para(`${i+1}. ${q.q}`,{bold:true,after:50}));
+           documentParts.push(para(edits['q'+i]??q.a,{after:155,indent:260}));
+         });
+      }
+   }
+ }
+ let documentParts=[],sectionsAdded=0,images=[],docRel=[];
+ async function imageSize(src){
+   return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve([img.naturalWidth||600,img.naturalHeight||250]);img.onerror=()=>resolve([600,250]);img.src=src});
+ }
+ async function prepareImages(selected){
+   if(selected.includes('sg:range')){
+     try{await ensureSignImages()}catch(err){console.warn('Signs Word images:',err)}
+   }
+ }
+ function addPicture(data){
+   const match=/^data:image\/(png|jpe?g);base64,(.+)$/i.exec(data);
+   if(!match)return;
+   const format=match[1].toLowerCase()==='png'?'png':'jpeg';
+   const index=images.length+1,filename=`sign-${index}.${format==='png'?'png':'jpg'}`;
+   images.push({filename,format,data:match[2]});
+   const relId=`rId${index+1}`;
+   docRel.push(`<Relationship Id="${relId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${filename}"/>`);
+   const cx=2250000,cy=1320000; // Print sign area with comfortable spacing.
+   documentParts.push(`<w:p><w:pPr><w:spacing w:after="125"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${index}" name="Sign ${index}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${index}" name="${filename}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${relId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`);
+ }
+ async function ensureZipLib(){
+   if(window.JSZip)return;
+   await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='./jszip.min.js';s.onload=resolve;s.onerror=()=>reject(Error('Thiếu jszip.min.js trên GitHub'));document.head.appendChild(s)});
+   if(!window.JSZip)throw Error('Không thể mở thư viện xuất Word');
+ }
+ function createDocx(){
+   const zip=new JSZip();
+   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${documentParts.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1050" w:right="1100" w:bottom="1050" w:left="1100" w:header="700" w:footer="700" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+   zip.file('[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+   zip.file('_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
+   zip.file('word/document.xml',doc);
+   zip.file('word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${docRel.join('')}</Relationships>`);
+   for(const img of images)zip.file('word/media/'+img.filename,img.data,{base64:true});
+   return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6},mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+ }
+ btn.addEventListener('click',async()=>{
+   const selected=[...opts.querySelectorAll('input[data-word-child]:checked')].map(c=>c.value);
+   if(!selected.length)return;
+   btn.disabled=true;status.textContent='Đang tạo file Word theo các phần đã chọn...';
+   try{
+     await ensureZipLib();
+     await prepareImages(selected);
+     documentParts=[];sectionsAdded=0;images=[];docRel=[];
+     documentParts.push(para('ENGLISH B1 · PHIẾU LUYỆN TẬP',{size:23,bold:true,after:120}));
+     documentParts.push(para('Dấu [X]: đáp án đã chọn trên web · [ ]: chưa chọn. Các chỗ trống chưa làm không được tự điền đáp án.',{size:17,after:180}));
+     for(const chosen of selected){const colon=chosen.indexOf(':');sectionContent(chosen.slice(0,colon),chosen.slice(colon+1))}
+     const blob=await createDocx();
+     const filename=`English_B1_Bai_Da_Chon_${new Date().toISOString().slice(0,10)}.docx`;
+     const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=filename;
+     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+     status.textContent=`Đã tạo Word: ${selected.length} bài/phần. Nếu iPhone chưa thấy file, hãy mở mục Tệp (Files) → Downloads.`;
+   }catch(e){console.error('Word export',e);status.textContent='Chưa xuất được Word: '+(e?.message||String(e))}
+   finally{btn.disabled=false}
+ });
+})();
+
 
 // Register offline support without force-reloading the iPhone PWA while studying.
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
